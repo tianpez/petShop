@@ -20,6 +20,9 @@
             </tr>
         </thead>
         <tbody>
+            <form action="index.php" method="post">
+                <input type="hidden" name="controlador" value="ProductoAuto">
+                <input type="hidden" name="accion" value="actualizar">
             <?php
             foreach ($productos as $item) {
             ?>
@@ -31,7 +34,7 @@
                     <td><?php echo $item->getStock() ?></td>
                     <td>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" <?php echo $item->getActivo() ? 'checked' : ''; ?> aria-label="Activo" name="activo">
+                            <input class="form-check-input" type="checkbox" name="<?php echo $item->getCodigo() ?>" id="<?php echo $item->getCodigo() ?>" <?php echo $item->getActivo() ? 'checked' : '' ?>>
                         </div>
                     </td>
                     <td>
@@ -52,7 +55,8 @@
         </tbody>
     </table>
     <a href="index.php?controlador=ProductoAuto&accion=nuevo" class="btn btn-success">Nuevo</a>
-
+    <button type="submit" class="btn btn-success">Actualizar Activos</button>
+            </form>
     </div>
 
 <!-- //incluimos el footer de la pagina -->

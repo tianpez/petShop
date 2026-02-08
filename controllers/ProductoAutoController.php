@@ -181,19 +181,26 @@ class ProductoAutoController {
     }
 
     public function actualizar() {
-        //Incluye el modelo que corresponde
-        require_once 'models/ProductoAutoModel.php';
-
-        //Creamos una instancia de nuestro "modelo"
+       
+        require 'models/ProductoAutoModel.php';
         $productos = new ProductoAutoModel();
+        $listado = $productos->getAll();
+ var_dump($_REQUEST[$codigo]); // Para depuración, muestra los datos recibidos
+        foreach ($listado as $item) {
+            $codigo = $item->getCodigo();
+            $activo = isset($_REQUEST[$codigo]) ? 1 : 0;
+        
+            $item->setActivo($activo);
+            $item->save();
+        }
 
-        // Llama al método actualizar desde el modelo
-        $productos->updateActivo($_REQUEST['codigo'], isset($_REQUEST['activo']) ? 1 : 0);
+        var_dump($_REQUEST[$codigo]); // Para depuración, muestra los datos recibidos
 
-        // Vuelve al listado de productos
         header("Location: index.php?controlador=ProductoAuto&accion=listar");
-        exit;   
+        exit;
     }
+
+
 
 }
 ?>

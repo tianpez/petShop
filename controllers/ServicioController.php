@@ -100,52 +100,72 @@ class ServicioController
     }
   }
 
-  // // Método que procesa la petición para editar un item
-  // public function editar()
-  // {
-  //   require "models/ServicioModel.php";
-  //   $errores = [];
+  // Método que procesa la petición para editar un item
+  public function editar()
+  {
+    require "models/ServicioModel.php";
+    $errores = [];
 
-  //   $categorias = new ServicioModel();
-  //   // Recuperar el item con el código recibido
-  //   $categoriaItem = $categorias->getById($_REQUEST["id_categoria"]);
+    $servicio = new ServicioModel();
+    // Recuperar el item con el código recibido
+    $serviciosItem = $servicio->getById($_REQUEST["id_servicio"]);
 
 
-  //   if ($categoriaItem == null) {
-  //     $this->view->show("errorView.php", ["error" => "No existe codigo"]);
-  //   }
+    if ($serviciosItem == null) {
+      $this->view->show("errorView.php", ["error" => "No existe codigo"]);
+    }
 
-  //   // Si se ha pulsado el botón de actualizar
-  //   if (isset($_REQUEST["submit"])) {
-  //     // Comprobamos si se ha recibido el nombre
-  //     if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
-  //       $errores["nombre"] = "* Nombre: es obligatorio el nombre.";
-  //     }
-  //     if (!isset($_REQUEST["descripcion"]) || empty($_REQUEST["descripcion"])) {
-  //       $errores["descripcion"] =
-  //         "* Descripcion: es obligatorio la descripcion.";
-  //     }
-  //     // Si no hay errores actualizamos en la BD
-  //     if (empty($errores)) {
-  //       // Cambia el valor del item y lo guarda en BD
-  //       $categorias->setIdCategoria($_REQUEST["id_categoria"]);
-  //       $categorias->setNombre($_REQUEST["nombre"]);
-  //       $categorias->setDescripcion($_REQUEST["descripcion"]);
-  //       $categorias->save();
+    // Si se ha pulsado el botón de actualizar
+    if (isset($_REQUEST["submit"])) {
+      // Comprobamos si se ha recibido el nombre
+      if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
+        $errores["nombre"] = "* Nombre: es obligatorio el nombre.";
+      }
+      if (!isset($_REQUEST["descripcion"]) || empty($_REQUEST["descripcion"])) {
+        $errores["descripcion"] =
+          "* Descripcion: es obligatorio la descripcion.";
+      }
+      if (!isset($_REQUEST["precio"]) || empty($_REQUEST["precio"])) {
+        $errores["precio"] = "* Precio: es obligatorio el precio.";
+      }
 
-  //       // Reenvía a la aplicación a la lista de items
-  //       header("Location: index.php?controlador=Categoria&accion=listar");
+      if (!isset($_REQUEST["duracion"]) || empty($_REQUEST["duracion"])) 
+        {
+        $errores["duracion"] = "* Duracion: es obligatorio la duracion.";
+          "* Categoria: es obligatorio la categoria.";
+      }
+       //si existe un nombre en la base de datos igual no lo dejamos insertar de nuevo
+        //usar el metodo comprobarName y trim para evitar espacios asi como mayusculas y minusculas
+        if ($servicio->comprobarName(trim($_REQUEST["nombre"]), $_REQUEST["id_servicio"])) 
+        {
+          $errores["nombre"] =
+            "* Nombre: ya existe ese nombre en la base de datos.";
+        }
+      // Si no hay errores actualizamos en la BD
+      if (empty($errores)) {
+   
+        $servicio->setNombre($_REQUEST["nombre"]);
+        $servicio->setDescripcion($_REQUEST["descripcion"]);
+        $servicio->setPrecio($_REQUEST["precio"]);
+        $servicio->setDuracionMin($_REQUEST["duracion"]);
+        $servicio->setActivo(
+          isset($_REQUEST["activo"]) ? 1 : 0
+        );
+        $servicio->save();
 
-  //       exit();
-  //     }
-  //   }
+        // Reenvía a la aplicación a la lista de items
+        header("Location: index.php?controlador=Categoria&accion=listar");
 
-  //   // Si no se ha pulsado el botón de actualizar se carga la vista para editar el item
-  //   $this->view->show("admin/categoriaEditarView.php", [
-  //     "categoria" => $categoriaItem,
-  //     "errores" => $errores,
-  //   ]);
-  // }
+        exit();
+      }
+    }
+
+    // Si no se ha pulsado el botón de actualizar se carga la vista para editar el item
+    $this->view->show("admin/servicioEditarView.php", [
+      "servicio" => $serviciosItem,
+      "errores" => $errores,
+    ]);
+  }
 
   // // Método para borrar un item
   // public function borrar()

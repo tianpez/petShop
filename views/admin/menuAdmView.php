@@ -19,6 +19,25 @@
                         <i class="fa-solid fa-concierge-bell"></i> Servicios
                     </a>
                 </li>
+
+                     <li class="nav-item">
+                    <a class="btn-menu" href="index.php?controlador=Pedido&accion=listarPedidosAdmin">
+                        <i class="fa-solid fa-cube"></i> Listar pedidos
+                    </a>
+                </li>
+
+                     <li class="nav-item">
+                    <a class="btn-menu" href="index.php?controlador=Cita&accion=listarCitasAdmin">
+                        <i class="fa-solid fa-calendar"></i> Listar Citas
+                    </a>
+                </li>
+
+                     <li class="nav-item">
+                    <a class="btn-menu" href="index.php?controlador=Usuario&accion=listarUsuariosAdmin">
+                        <i class="fa-solid fa-people-group"></i> Listar Usuarios
+                    </a>
+                </li>
+
                 <li class="nav-item">
                     <a id="loginBtn" class="btn-menu" href="index.php?controlador=App&accion=login">
                         <i class="fa-regular fa-user"></i> Iniciar Sesión

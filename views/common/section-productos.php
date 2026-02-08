@@ -4,7 +4,12 @@
     <div class="productos-grid">
 
         <?php if (!empty($listadoProd)): ?>
-            <?php foreach ($listadoProd as $item): ?>
+            <?php foreach ($listadoProd as $item)
+
+                 /// mostramos solo los productos activos y cambiamos la clase del card para los productos inactivos
+                    if ($item->getActivo()) {
+                        
+                ?>
                 <div class="card-product">
                     
                         <div class="card-body">
@@ -33,8 +38,8 @@
                         </div>
 
                 </div>
-            <?php endforeach; ?>
-        <?php else: ?>
+            <?php } ?>
+        <?php else:?>
             <p>No hay productos disponibles.</p>
         <?php endif; ?>
 
