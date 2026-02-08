@@ -43,8 +43,9 @@
 			</br>
 
 			<input class="btn btn-primary" type="submit" name="submit" value="Guardar">
+			
 
-
+			<a href="index.php?controlador=Servicio&accion=borrar&id_servicio=<?php echo $servicio->getId(); ?>" class="btn btn-danger"onclick="return confirm('¿Estás seguro de que deseas borrar este servicio?');">Eliminar</a>
 			<a href="index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin" class="btn btn-secondary">Cancelar</a>
 
 		</form>

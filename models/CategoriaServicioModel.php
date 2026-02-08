@@ -6,8 +6,6 @@ class CategoriaServicioModel
   // Conexión a la BD
   protected $db;
 
-  // Atributos del objeto Categoria que coinciden con los campos de la tabla CategoriaS
-
   private $id_categoria_servicio;
   private $nombre;
   private $descripcion;
@@ -111,22 +109,16 @@ class CategoriaServicioModel
     $consulta->bindParam(1, $this->id_categoria_servicio);
     $consulta->execute();
   }
-  public function comprobarName($nombre)
-  {
-    $gsent = $this->db->prepare(
-      "SELECT * FROM CATEGORIAS_SERVICIOS WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?)) COLLATE utf8mb4_general_ci"
-    );
-    $gsent->bindParam(1, $nombre);
-    $gsent->execute();
 
-    $gsent->setFetchMode(PDO::FETCH_CLASS, "CategoriaServicioModel");
-    $resultado = $gsent->fetch();
+public function comprobarName($nombre)
+{
+  $gsent = $this->db->prepare(
+    "SELECT 1 FROM CATEGORIAS_SERVICIOS WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?))"
+  );
+  $gsent->bindParam(1, $nombre);
+  $gsent->execute();
 
-    if ($resultado) {
-      return true;
-    } else {
-      return false;
-    }
-  }
+  return $gsent->fetch() !== false;
+}
   
 }

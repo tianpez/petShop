@@ -1,7 +1,5 @@
 <?php
 require_once "libs/Auth.php";
-// Controlador para el modelo ProductoModel (puede haber más controladores en la aplicación)
-// Un controlador no tiene porque estar asociado a un objeto del modelo
 class ServicioController
 {
   // Atributo con el motor de plantillas del microframework
@@ -179,29 +177,29 @@ class ServicioController
     ]);
   }
 
-  // // Método para borrar un item
-  // public function borrar()
-  // {
-  //   // Comprobamos si el usuario está autenticado
-  //   // include_once('views/common/autentificacion.php');
+  // Método para borrar un item
+  public function borrar()
+  {
+    // Comprobamos si el usuario está autenticado
+    // include_once('views/common/autentificacion.php');
 
-  //   //Incluye el modelo que corresponde
-  //   require_once "models/ServicioModel.php";
+    //Incluye el modelo que corresponde
+    require_once "models/ServicioModel.php";
 
-  //   //Creamos una instancia de nuestro "modelo"
-  //   $categorias = new ServicioModel();
+    //Creamos una instancia de nuestro "modelo"
+    $categorias = new ServicioModel();
 
-  //   // Recupera el item con el código recibido por GET o por POST
-  //   $categoriaItem = $categorias->getById($_REQUEST["id_categoria"]);
-  //   if ($categoriaItem == null) {
-  //     $this->view->show("errorView.php", ["error" => "No existe codigo"]);
-  //   } else {
-  //     // Si existe lo elimina de la base de datos y vuelve al inicio de la aplicación
-  //     $categoriaItem->delete();
-  //     header("Location: index.php?controlador=Categoria&accion=listar");
-  //     exit();
-  //   }
-  // }
+    // Recupera el item con el código recibido por GET o por POST
+    $categoriaItem = $categorias->getById($_REQUEST["id_servicio"]);
+    if ($categoriaItem == null) {
+      $this->view->show("errorView.php", ["error" => "No existe codigo"]);
+    } else {
+      // Si existe lo elimina de la base de datos y vuelve al inicio de la aplicación
+      $categoriaItem->delete();
+      header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
+      exit();
+    }
+  }
 
 
 }

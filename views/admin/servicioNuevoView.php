@@ -13,9 +13,6 @@
 			<input type="hidden" name="controlador" value="Servicio">
 			<input type="hidden" name="accion" value="nuevo">
 			<input type="hidden" name="id_categoria_servicio" value="<?php echo $_REQUEST['id_categoria_servicio']; ?>">
-
-
-			</br>
 			<div class="form-group mb-3">
 				<label for="nombre">Nombre</label>
 				<input type="text" class="form-control" name="nombre" value="">
@@ -27,7 +24,11 @@
 			<div class="container d-flex gap-5">
 				<div class="col form-group mb-3">
 					<label for="precio">Precio</label>
-					<input type="number" step="0.01" class="form-control" name="precio" value="">
+					<input type="number" step="1" class="form-control" name="precio" value="">
+				</div>
+				<div class="col form-group mb-3">
+					<label for="duracion">Duracion en minutos</label>
+					<input type="number" class="form-control" name="duracion" value="" min="30" step="30">
 				</div>
 				<div class="col form-check mt-4">
 					<label for="id_categoria_servicio">Activo</label>
