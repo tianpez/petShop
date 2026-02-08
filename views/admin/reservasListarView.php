@@ -1,0 +1,58 @@
+
+<!-- Incluimos la header -->
+<?php include_once __DIR__ . "/../common/header.php"; ?>
+ <body>
+     <?php include_once __DIR__ . "/menuAdmView.php"; ?>
+        <div class="container-fluid">
+            <h2>Listado de Categorias</h2>
+     <table class="table table-striped table-bordered table-hover">
+         <thead class="table-dark">
+             <tr>
+                 <th>Nombre</th>
+                 <th>Descripcion</th>
+                    <th>Editar</th>
+                    <th>Borrar</th>
+             </tr>
+         </thead>
+         <tbody>
+             <?php
+                foreach ($categorias as $item) {
+                ?>
+                 <tr>
+
+                     <td>
+
+                         <a href="index.php?controlador=Categoria&accion=listarPorCategoria&id_categoria=<?php echo $item->getIdCategoria() ?>"><?php echo $item->getNombre() ?></a>
+                     </td>
+
+                     <td>
+                         <?php echo $item->getDescripcion() ?>
+                     <td>
+                         <a href="index.php?controlador=Categoria&accion=editar&id_categoria=<?php echo $item->getIdCategoria(); ?>"
+                             class="btn btn-primary btn-xs">
+                             <i class="fa-regular fa-pen-to-square"></i>
+                         </a>
+                     </td>
+                     <td>
+                         <!-- //establecer un alert de confirmacion antes de borrar -->
+                         <a href="index.php?controlador=Categoria&accion=borrar&id_categoria=<?php echo $item->getIdCategoria() ?>" class="btn btn-danger btn-xs" onclick="return confirm('¿Estás seguro de que deseas borrar esta categoria?');">
+                             <i class="fa-regular fa-trash-can"></i>
+                         </a>
+                     </td>
+                 </tr>
+             <?php
+                }
+                ?>
+         </tbody>
+     </table>
+     <a href="index.php?controlador=Categoria&accion=nuevo" class="btn btn-success">Nuevo</a>
+     <!-- Incluimos el pie de la página -->
+        </div>
+        
+     <?php include_once(__DIR__ . "/../common/footer.php"); ?>
+
+     <!-- fin de pie de página -->
+ </body>
+
+
+ </html>

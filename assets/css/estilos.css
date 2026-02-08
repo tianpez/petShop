@@ -1,0 +1,376 @@
+/* ============================================
+   VARIABLES & ESTILOS GENERALES
+   ============================================ */
+:root {
+    /* Paleta de colores */
+    --clr-primary: #243aff;
+    --clr-secondary: #6c757d;
+    --clr-success: #28a745;
+    --clr-warning: #ffc107;
+
+    --clr-light: #f8f9fa;
+    --clr-dark: #343a40;
+
+    /* Sombras */
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    /* Tipografías */
+    --font-main: 'Poppins', sans-serif;
+    --font-alt: 'Arial', sans-serif;
+
+    /* Tamaños base */
+    --font-size-base: 16px;
+    --radius: 12px;
+}
+
+body {
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+    background: #f2f2f2;
+    color: var(--clr-dark);
+}
+
+
+/* ============================================
+   NAV SUPERIOR / ICONOS
+   ============================================ */
+.menu-iconos {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    padding: 0;
+}
+
+.menu-iconos .nav-item a.btn-menu {
+    color: #555;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.25s ease;
+}
+
+.menu-iconos .nav-item a.btn-menu:hover {
+    background: rgba(67, 67, 67, 0.247);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.menu-iconos i {
+    font-size: 17px;
+}
+.btn-menu.active {
+    background-color: rgba(36, 58, 255, 0.15);
+    color: var(--clr-primary);
+    border-color: var(--clr-primary);
+}
+
+.show-dropdown {
+    display: block;
+}
+.hide-dropdown {
+    display: none;
+}
+
+.showProfileMenu {
+    display: block;
+}
+
+
+/* ============================================
+   BANNERS PROMOCIONALES
+   ============================================ */
+.banner-promo {
+    width: 100%;
+    max-width: 1200px;
+    margin: 25px auto;
+    display: grid;
+    gap: 15px;
+}
+
+.banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: 1.5s ease;
+}
+
+.banner:hover {
+
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.banner:hover img {
+    transform: scale(1.12);
+}
+
+.banner-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 22px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.banner-text h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.banner-text p {
+    margin-top: 4px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Tamaños */
+.banner.full {
+    height: 320px;
+}
+
+.banner-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.banner.half {
+    height: 260px;
+}
+
+
+/* ============================================
+   PRODUCTOS
+   ============================================ */
+.productos {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.productos h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+
+/* === TARJETA DE PRODUCTO === */
+.card-product {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: 0.25s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 340px;
+    padding: 0 3px 3px 3px;
+}
+
+.card-product:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Contenido */
+ .card-body {
+    padding: 12px 16px;
+     display: flex;
+    flex-grow: 1;
+   
+    flex-direction: column;
+    
+} 
+
+.card-body img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+
+/* producto marca */
+.card-body title h3 {
+    font-size: 1.05rem;
+    margin: 0 ;
+    font-weight: 600;
+}
+/* producto nombre */
+.card-body span {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* producto descripcion */
+.card-body p {
+    font-size: 0.9rem;
+    color: #555;
+   
+    flex-grow: 1; 
+}
+
+/* producto precio */
+.card-body text span {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--clr-primary);
+}
+
+
+/* === Botón Favorito === */
+.add-to-favorite {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: #000000;
+    background: rgba(255, 255, 255, 0.336);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 60%;
+    transition: 0.25s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.add-to-favorite:hover {
+    color: red;
+    transform: scale(1.15);
+}
+
+.favorite-active {
+    color: red;
+}
+
+
+/* === Botón agregar al carrito === */
+.add-to-car{
+   
+    margin: auto;
+    align-self: stretch;
+    padding: 12px;
+    /* background: var(--clr-primary); */
+    color: rgb(53, 53, 53);
+    /* border: 1px solid var(--clr-primary); */
+    /* border-radius: 0 0 var(--radius) var(--radius); */
+    cursor: pointer;
+    
+    font-size: 1.2rem; 
+    transition: 0.25s ease;
+}
+.add-to-car:hover {
+    color:var(--clr-primary);
+    font-weight: 900;
+   font-size: 1.3rem; 
+    transform: translateY(-2px);
+   
+}
+
+
+
+/* ============================================
+   SERVICIOS
+   ============================================ */
+.card-container-servicio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+
+.servicio-card {
+    min-width: 220px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.servicio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,.1);
+}
+
+.servicio-card.selected {
+    border: 2px solid #198754;
+    background: #eafaf1;
+    transform:scale(1.04);
+}
+
+
+
+.servicio-card.hidden {
+  display: none;
+}
+
+
+/* ============================================
+   DASHBOARD / ANALÍTICAS
+   ============================================ */
+  .card { box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+  .div-dash:hover { box-shadow:var(--shadow-hover); transform: translateY(-2px);transition: 0.25s ease; }
+    .kpi { font-size:1.6rem; font-weight:700; }
+    .kpi-sub { color:#6b7280; }
+    .chart-wrap { height:320px; }
+   
+   
+    
+    /*-----------------------------------------------------------------------------------------------*/
+    /*      MOBILE       */
+    /*-----------------------------------------------------------------------------------------------*/
+ 
+@media (max-width: 768px) {
+
+    .servicios-carousel {
+        gap: 0.75rem;
+        padding: 0.75rem;
+        scroll-snap-type: x mandatory;
+    }
+
+    .servicio-card {
+        min-width: 75%;
+        scroll-snap-align: center;
+        font-size: 0.95rem;
+    }
+
+    .categoria-header img {
+        max-height: 180px;
+        object-fit: cover;
+    }
+
+    .categoria-card {
+        margin-bottom: 1rem;
+    }
+}

@@ -1,0 +1,63 @@
+
+<!-- Incluimos la header -->
+<?php include_once __DIR__ . "/../common/header.php"; ?>
+<body>
+<?php include_once __DIR__ . "/menuAdmView.php"; ?>
+    <div class="container-fluid">
+    <h2>Listado de Productos</h2>
+<input type="hidden" id="id_usuario" name="id_usuario" value="<?php echo $_SESSION['usr_app']['usr_codigo']; ?>">
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Marca</th>
+                <th>Precio/Unidad</th>
+                <th>Stock<span></span></th>
+                <th>Activo</th>
+                <th>Editar</th>
+                <th>Borrar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php
+            foreach ($productos as $item) {
+            ?>
+                <tr>
+                    <td><?php echo $item->getNombre() ?></td>
+                    <td><?php echo $item->getCategoriaNombre() ?></td>
+                    <td><?php echo $item->getMarca() ?></td>
+                    <td><?php echo $item->getPrecio() ?></td>
+                    <td><?php echo $item->getStock() ?></td>
+                    <td>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" <?php echo $item->getActivo() ? 'checked' : ''; ?> aria-label="Activo" name="activo">
+                        </div>
+                    </td>
+                    <td>
+                        <a href="index.php?controlador=ProductoAuto&accion=editar&codigo=<?php echo $item->getCodigo() ?>" class="btn btn-primary btn-xs">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <!-- //establecer un alert de confirmacion antes de borrar -->
+                        <a href="index.php?controlador=ProductoAuto&accion=borrar&codigo=<?php echo $item->getCodigo() ?>" class="btn btn-danger btn-xs" onclick="return confirm('¿Estás seguro de que deseas borrar este producto?');">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </a>
+                    </td>
+                </tr>
+            <?php
+            }
+            ?>
+        </tbody>
+    </table>
+    <a href="index.php?controlador=ProductoAuto&accion=nuevo" class="btn btn-success">Nuevo</a>
+
+    </div>
+
+<!-- //incluimos el footer de la pagina -->
+    <?php include_once(__DIR__ . "/../common/footer.php"); ?>
+<!-- //fin footer de la pagina -->
+</body>
+
+</html>
