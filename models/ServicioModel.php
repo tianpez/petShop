@@ -206,12 +206,31 @@ class ServicioModel
         $consulta->execute();
     }
 
-    public function comprobarName($nombre)
+    // public function comprobarName($nombre)
+    // {
+    //     $consulta = $this->db->prepare(
+    //         "SELECT 1 FROM servicios WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?))"
+    //     );
+    //     $consulta->bindParam(1, $nombre);
+    //     $consulta->execute();
+
+    //     return $consulta->fetch() !== false;
+    // }
+
+    public function comprobarName($nombre, $id_servicio = null)
     {
-        $consulta = $this->db->prepare(
-            "SELECT 1 FROM servicios WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?))"
-        );
-        $consulta->bindParam(1, $nombre);
+        if ($id_servicio === null) {
+            $consulta = $this->db->prepare(
+                "SELECT 1 FROM servicios WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?))"
+            );
+            $consulta->bindParam(1, $nombre);
+        } else {
+            $consulta = $this->db->prepare(
+                "SELECT 1 FROM servicios WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?)) AND id_servicio != ?"
+            );
+            $consulta->bindParam(1, $nombre);
+            $consulta->bindParam(2, $id_servicio);
+        }
         $consulta->execute();
 
         return $consulta->fetch() !== false;

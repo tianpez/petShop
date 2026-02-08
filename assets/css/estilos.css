@@ -33,6 +33,15 @@ body {
 }
 
 
+/* ///ESTILOS DE LOS FORMULARIOS */
+
+
+
+.form-group label {
+
+    color: #00000075;
+
+}
 /* ============================================
    NAV SUPERIOR / ICONOS
    ============================================ */

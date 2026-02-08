@@ -108,10 +108,13 @@ class ServicioController
 
     $servicio = new ServicioModel();
     // Recuperar el item con el código recibido
-    $serviciosItem = $servicio->getById($_REQUEST["id_servicio"]);
+    $servicioItem = $servicio->getById($_REQUEST["id_servicio"]);
 
 
-    if ($serviciosItem == null) {
+    // $data["servicio"] = $servicioItem;
+
+
+    if ($servicioItem == null) {
       $this->view->show("errorView.php", ["error" => "No existe codigo"]);
     }
 
@@ -122,8 +125,7 @@ class ServicioController
         $errores["nombre"] = "* Nombre: es obligatorio el nombre.";
       }
       if (!isset($_REQUEST["descripcion"]) || empty($_REQUEST["descripcion"])) {
-        $errores["descripcion"] =
-          "* Descripcion: es obligatorio la descripcion.";
+        $errores["descripcion"] ="* Descripcion: es obligatorio la descripcion.";
       }
       if (!isset($_REQUEST["precio"]) || empty($_REQUEST["precio"])) {
         $errores["precio"] = "* Precio: es obligatorio el precio.";
@@ -132,8 +134,14 @@ class ServicioController
       if (!isset($_REQUEST["duracion"]) || empty($_REQUEST["duracion"])) 
         {
         $errores["duracion"] = "* Duracion: es obligatorio la duracion.";
-          "* Categoria: es obligatorio la categoria.";
+          $errores["duracion"] = "* Duracion: debe ser un numero mayor o igual a 30 y un multiplo de 30.";
       }
+
+      if(!isset($_REQUEST["id_categoria_servicio"]) && (!is_numeric($_REQUEST["id_categoria_servicio"]))) 
+        {
+          $errores["id_categoria_servicio"] = "* No existe id de categoria servicio.";
+      }
+
        //si existe un nombre en la base de datos igual no lo dejamos insertar de nuevo
         //usar el metodo comprobarName y trim para evitar espacios asi como mayusculas y minusculas
         if ($servicio->comprobarName(trim($_REQUEST["nombre"]), $_REQUEST["id_servicio"])) 
@@ -143,7 +151,11 @@ class ServicioController
         }
       // Si no hay errores actualizamos en la BD
       if (empty($errores)) {
-   
+
+
+
+        $servicio->setId($_REQUEST["id_servicio"]);
+        $servicio->setIdCategoriaServicio($_REQUEST["id_categoria_servicio"]);
         $servicio->setNombre($_REQUEST["nombre"]);
         $servicio->setDescripcion($_REQUEST["descripcion"]);
         $servicio->setPrecio($_REQUEST["precio"]);
@@ -152,9 +164,9 @@ class ServicioController
           isset($_REQUEST["activo"]) ? 1 : 0
         );
         $servicio->save();
-
+      
         // Reenvía a la aplicación a la lista de items
-        header("Location: index.php?controlador=Categoria&accion=listar");
+        header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
 
         exit();
       }
@@ -162,7 +174,7 @@ class ServicioController
 
     // Si no se ha pulsado el botón de actualizar se carga la vista para editar el item
     $this->view->show("admin/servicioEditarView.php", [
-      "servicio" => $serviciosItem,
+      "servicio" => $servicioItem,
       "errores" => $errores,
     ]);
   }

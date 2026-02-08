@@ -19,11 +19,11 @@
 
 			</br>
 			<label class="form-label" for="nombre">Nombre</label>
-			<div class="form-floating mb-3">
+			<div class="form-group mb-3">
 				<input type="text" class="form-control" name="nombre" value="<?php echo $categoria->getNombre(); ?>" required>
 			</div>
 			<label  class="form-label" for="descripcion">Descripcion</label>
-			<div class=" form-floating mb-3">
+			<div class=" form-group mb-3">
 				
 				<input type="text" class="form-control" name="descripcion" value="<?php echo $categoria->getDescripcion(); ?>">
 			</div>

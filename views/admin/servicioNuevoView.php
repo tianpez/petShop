@@ -16,16 +16,16 @@
 
 
 			</br>
-			<div class="form-floating mb-3">
+			<div class="form-group mb-3">
 				<label for="nombre">Nombre</label>
 				<input type="text" class="form-control" name="nombre" value="">
 			</div>
-			<div class=" form-floating mb-3">
+			<div class=" form-group mb-3">
 				<label for="descripcion">Descripcion</label>
 				<input type="text" class="form-control" name="descripcion" value="">
 			</div>
 			<div class="container d-flex gap-5">
-				<div class="col form-floating mb-3">
+				<div class="col form-group mb-3">
 					<label for="precio">Precio</label>
 					<input type="number" step="0.01" class="form-control" name="precio" value="">
 				</div>

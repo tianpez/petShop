@@ -185,7 +185,7 @@ class ProductoAutoController {
         require 'models/ProductoAutoModel.php';
         $productos = new ProductoAutoModel();
         $listado = $productos->getAll();
- var_dump($_REQUEST[$codigo]); // Para depuración, muestra los datos recibidos
+// Para depuración, muestra los datos recibidos
         foreach ($listado as $item) {
             $codigo = $item->getCodigo();
             $activo = isset($_REQUEST[$codigo]) ? 1 : 0;
@@ -194,7 +194,7 @@ class ProductoAutoController {
             $item->save();
         }
 
-        var_dump($_REQUEST[$codigo]); // Para depuración, muestra los datos recibidos
+
 
         header("Location: index.php?controlador=ProductoAuto&accion=listar");
         exit;

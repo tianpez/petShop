@@ -11,17 +11,17 @@
 		<form action="index.php" method="post">
 			<input type="hidden" name="controlador" value="ProductoAuto">
 			<input type="hidden" name="accion" value="editar">
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="codigo">Codigo</label>
 				<input type="text" class="form-control" name="codigo" value="<?php echo $producto->getCodigo(); ?>" readonly>
 			</div>
 
 
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="nombre">Nombre</label>
 				<input type="text" class="form-control" name="nombre" value="<?php echo $producto->getNombre(); ?>">
 			</div>
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="categoria">Categoria</label>
 				<select class="form-control" name="id_categoria">
 					<?php
@@ -47,23 +47,23 @@
 
 				</select>
 			</div>
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="marca">Marca</label>
 				<input type="text" class="form-control" name="marca" value="<?php echo $producto->getMarca(); ?>">
 			</div>
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="descripcion">Descripcion</label>
 				<input type="text" class="form-control" name="descripcion" value="<?php echo $producto->getDescripcion(); ?>">
 			</div>
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="precio">Precio</label>
 				<input type="number" step="0.01" class="form-control" name="precio" value="<?php echo $producto->getPrecio(); ?>" required>
 			</div>
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="stock">Stock</label>
 				<input type="number" class="form-control" name="stock" value="<?php echo $producto->getStock(); ?>" required>
 			</div>
-			<div class="form-floating-mb-3">
+			<div class="form-group-mb-3">
 				<label for="imagen">Imagen</label>
 				<input type="file" class="form-control" name="imagen" value="<?php echo $producto->getImagen(); ?>">
 				<!-- <label for="activo">Activo</label>
