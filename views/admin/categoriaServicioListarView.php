@@ -4,9 +4,17 @@
 
 <?php include_once __DIR__ . "/menuAdmView.php"; ?>
 
-<div class="container-fluid">
 
-    <h2>Listado de Categorías de Servicios</h2>
+        <div class="container d-flex flex-row">
+            <div>
+                <h2>Listado de Categorías de Servicios</h2>
+            </div>
+            <div class="ms-auto">
+                <a class="btn-submenu" href="index.php?controlador=CategoriaServicio&accion=nuevo" class="btn btn-success">
+                    <i class="fa-solid fa-square-plus"></i>Nueva categoria</a>
+              
+            </div>
+        </div>
 
     <input type="hidden" id="id_usuario" name="id_usuario"
            value="<?php echo $_SESSION['usr_app']['usr_codigo']; ?>">
@@ -72,11 +80,6 @@
         <?php endforeach; ?>
         </tbody>
     </table>
-
-    <a href="index.php?controlador=CategoriaServicio&accion=nuevo"
-       class="btn btn-success">
-        Nueva categoría
-    </a>
 
 </div>
 

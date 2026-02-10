@@ -37,11 +37,20 @@ body {
 
 
 
-.form-group label {
-
-    color: #00000075;
-
+.btn-submenu {
+    color: var(--clr-primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.25s ease;
 }
+
+
 /* ============================================
    NAV SUPERIOR / ICONOS
    ============================================ */

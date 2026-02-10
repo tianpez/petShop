@@ -4,12 +4,23 @@
 <body>
 <?php include_once __DIR__ . "/menuAdmView.php"; ?>
     <div class="container-fluid">
-    <h2>Listado de Productos</h2>
+        <div class="container d-flex flex-row">
+            <div>
+                <h2>Listado de Productos</h2>
+            </div>
+        <div class="ms-auto">
+                <a class="btn-submenu" href="index.php?controlador=ProductoAuto&accion=nuevo" class="btn btn-success">
+                    <i class="fa-solid fa-square-plus"></i>Nuevo</a>
+                <a class="btn-submenu" type="submit">
+                    <i class="fa-solid fa-floppy-disk"></i>Guardar
+                </a>
+            </div>
+        </div>
 <input type="hidden" id="id_usuario" name="id_usuario" value="<?php echo $_SESSION['usr_app']['usr_codigo']; ?>">
     <table class="table table-striped table-bordered table-hover">
         <thead class="table-dark">
             <tr>
-                <th>Nombre</th>
+                <th>Nombre Producto</th>
                 <th>Categoria</th>
                 <th>Marca</th>
                 <th>Precio/Unidad</th>
@@ -54,8 +65,7 @@
             ?>
         </tbody>
     </table>
-    <a href="index.php?controlador=ProductoAuto&accion=nuevo" class="btn btn-success">Nuevo</a>
-    <button type="submit" class="btn btn-success">Actualizar Activos</button>
+ 
             </form>
     </div>
 
