@@ -10,7 +10,7 @@
                 <h2>Listado de Usuarios</h2>
             </div>
             <div class="ms-auto sub">
-                <a class="btn-submenu" href="index.php?controlador=Usuario&accion=nuevo" class="btn btn-success">
+                <a class="btn-submenu" href="index.php?controlador=Usuario&accion=nuevo">
                     <i class="fa-solid fa-square-plus"></i>Nuevo</a>
                 <a class="btn-submenu" type="submit">
                     <i class="fa-solid fa-floppy-disk"></i>Guardar

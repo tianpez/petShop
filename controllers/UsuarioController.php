@@ -31,71 +31,95 @@ class UsuarioController
   }
 
   // // Método del controlador para crear un nuevo item
-  // public function nuevo()
-  // {
-  //   require "models/UsuarioModel.php";
-  //   $usuarios = new UsuarioModel();
-  //   $lstUsuarios = $usuarios->getAll();
+  public function nuevo()
+  {
+    require "models/UsuarioModel.php";
+    $usuario = new UsuarioModel();
+  
 
-  //   $errores = [];
+    $errores = [];
 
-  //   try {
-  //     if (isset($_REQUEST["submit"])) {
-  //       // Comprobamos si se ha recibido el nombre
-  //       if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
-  //         $errores["nombre"] = "* Nombre: debes indicar un nombre.";
-  //       }
-  //       if (
-  //         !isset($_REQUEST["descripcion"]) ||
-  //         empty($_REQUEST["descripcion"])
-  //       ) {
-  //         $errores["descripcion"] =
-  //           "* Descripcion: es obligatorio la descripcion.";
-  //       }
-  //       if (
-  //         !isset($_REQUEST["precio"]) ||
-  //         empty($_REQUEST["precio"])
-  //       ) {
-  //         $errores["precio"] =
-  //           "* Precio: es obligatorio el precio.";
-  //       }
+    try {
+      if (isset($_REQUEST["submit"])) {
+        // Comprobamos si se ha recibido el nombre
+        if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
+          $errores["nombre"] = "* Nombre: debes indicar un nombre.";
+        }
+        if (!isset($_REQUEST["apellido"]) || empty($_REQUEST["apellido"])) {
+          $errores["apellido"] = "* Apellido: es obligatorio el apellido.";
+        }
+        if (
+          !isset($_REQUEST["email"]) ||
+          empty($_REQUEST["email"])
+        ) {
+          $errores["email"] =
+            "* Email: es obligatorio el email.";
+        }
+        if (
+          !isset($_REQUEST["password"]) ||
+          empty($_REQUEST["password"])
+        ) {
+          $errores["password"] =
+            "* Password: es obligatorio el password.";
+        }
+        if(!isset($_REQUEST["direccion"]) || empty($_REQUEST["direccion"])) {
+          $errores["direccion"] = "* Direccion: es obligatorio el direccion.";
+        }
+
+        if(!isset($_REQUEST["ciudad"]) || empty($_REQUEST["ciudad"])) {
+          $errores["ciudad"] = "* Ciudad: es obligatorio el ciudad.";
+        }
+        if(!isset($_REQUEST["codigo_postal"]) || empty($_REQUEST["codigo_postal"])) {
+          $errores["codigo_postal"] = "* Codigo postal: es obligatorio el codigo postal.";
+        }
+
+
+        if(!isset($_REQUEST["telefono"]) || empty($_REQUEST["telefono"])) {
+          $errores["telefono"] = "* Telefono: es obligatorio el telefono.";
+        }
+      
+        if(!isset($_REQUEST["id_rol"]) || empty($_REQUEST["id_rol"])) {
+          $errores["id_rol"] = "* Rol: es obligatorio el rol.";
+        }
+
+        if(!isset($_REQUEST["fecha"]) || !is_numeric($_REQUEST["fecha"])) {
+          $errores["fecha"] = "* Fecha: error en el campo fecha o formato no valido.";
+        }
 
 
 
-  //       //si existe un nombre en la base de datos igual no lo dejamos insertar de nuevo
-  //       //usar el metodo comprobarName y trim para evitar espacios asi como mayusculas y minusculas
-  //       if ($servicios->comprobarName(trim($_REQUEST["nombre"]))) {
-  //         $errores["nombre"] =
-  //           "* Nombre: ya existe ese nombre en la base de datos.";
-  //       }
-  //       // Si no hay errores actualizamos en la BD
-  //       if (empty($errores)) {
-  //         $servicios->setNombre($_REQUEST["nombre"]);
-  //         $servicios->setDescripcion($_REQUEST["descripcion"]);
-  //         $servicios->setPrecio($_REQUEST["precio"]);
-  //           $servicios->setActivo(
-  //           isset($_REQUEST["activo"]) ? 1 : 0
-  //         );
-  //         $servicios->setIdCategoriaServicio(
-  //           $_REQUEST["id_categoria_servicio"]
-  //         );
+   /// uso del metodo comprobarEmail para evitar que se inserte un email que ya existe en la base de datos
+        if ($usuario->comprobarEmail(trim($_REQUEST["email"]))) {
+          $errores["email"] =
+            "* Email: ya existe ese email en la base de datos.";
+        }
+        // Si no hay errores actualizamos en la BD
+        if (empty($errores)) {
+          $usuario->setNombre($_REQUEST["nombre"]);
+          $usuario->setEmail($_REQUEST["email"]);
+          $usuario->setPassword($_REQUEST["password"]);
+      
+          $usuario->setDireccion($_REQUEST["direccion"]);
+          $usuario->setCiudad($_REQUEST["ciudad"]);
+          $usuario->setCodigoPostal($_REQUEST["codigo_postal"]);
+              $usuario->setTelefono($_REQUEST["telefono"]);
+          $usuario->setRol($_REQUEST["id_rol"]);
+          $usuario->setFechaRegistro($_REQUEST["fecha"]);
+          $usuario->save();
+          // Finalmente llama al método listar para que devuelva vista con listado
+          header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
+          exit();
+        }
+      }
 
-  //         $servicios->save();
-  //         // Finalmente llama al método listar para que devuelva vista con listado
-  //         header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
-  //         exit();
-  //       }
-  //     }
-
-  //     // Si no recibe el item para añadir, devuelve la vista para añadir un nuevo item
-  //     $this->view->show("admin/servicioNuevoView.php", [
-  //       "categorias" => $lstServicios,
-  //       "errores" => $errores,
-  //     ]);
-  //   } catch (Exception $e) {
-  //     echo "Error: " . $e->getMessage();
-  //   }
-  // }
+      // Si no recibe el item para añadir, devuelve la vista para añadir un nuevo item
+      $this->view->show("admin/UsuarioNuevoView.php", [
+        "errores" => $errores,
+      ]);
+    } catch (Exception $e) {
+      echo "Error: " . $e->getMessage();
+    }
+  }
 
   // // Método que procesa la petición para editar un item
   // public function editar()

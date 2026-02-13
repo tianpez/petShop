@@ -4,14 +4,14 @@
 
 <?php include_once __DIR__ . "/menuAdmView.php"; ?>
 
-
+<div class="container-fluid">
         <div class="container d-flex flex-row">
             <div>
                 <h2>Listado de Categorías de Servicios</h2>
             </div>
             <div class="ms-auto">
-                <a class="btn-submenu" href="index.php?controlador=CategoriaServicio&accion=nuevo" class="btn btn-success">
-                    <i class="fa-solid fa-square-plus"></i>Nueva categoria</a>
+                <a class="btn-submenu" href="index.php?controlador=CategoriaServicio&accion=nuevo">
+                    <i class="fa-solid fa-square-plus"></i>Nueva categoria de Servicios</a>
               
             </div>
         </div>
@@ -81,6 +81,7 @@
         </tbody>
     </table>
 
+</div>
 </div>
 
 <?php include_once __DIR__ . "/../common/footer.php"; ?>
