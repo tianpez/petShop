@@ -235,4 +235,6 @@ class ServicioModel
 
         return $consulta->fetch() !== false;
     }
+
+
 }
