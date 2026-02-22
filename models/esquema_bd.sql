@@ -1,5 +1,5 @@
 -- =====================================================
--- BASE DE DATOS FINAL LIMPIA - PETSHOP 2026
+-- BASE DE DATO- PETSHOP 2026
 -- =====================================================
 
 DROP DATABASE IF EXISTS petshopdb2026;
@@ -16,7 +16,7 @@ CREATE TABLE usuarios (
     email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     rol ENUM('admin','cliente') DEFAULT 'cliente',
-    activo BOOLEAN DEFAULT TRUE,
+    activo UNSIGNED INTEGER DEFAULT 1,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -27,7 +27,8 @@ CREATE TABLE usuarios (
 CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
-    );
+    activo UNSIGNED INTEGER DEFAULT 1
+);
 
 
 CREATE TABLE categorias_productos (
@@ -43,7 +44,7 @@ CREATE TABLE categorias_productos (
 CREATE TABLE categorias_servicios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
-    activo BOOLEAN DEFAULT TRUE,
+    activo UNSIGNED INTEGER DEFAULT 1,
     descripcion TEXT
 );
 
@@ -60,7 +61,7 @@ CREATE TABLE productos (
     identificador VARCHAR(50) NOT NULL UNIQUE,
     categoria_id INT,
     fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    activo BOOLEAN DEFAULT TRUE,
+    activo UNSIGNED INTEGER DEFAULT 1,
     CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id)
         REFERENCES categorias(id) ON DELETE SET NULL
 );
@@ -140,6 +141,7 @@ CREATE TABLE valoraciones (
     puntuacion INT NOT NULL CHECK (puntuacion BETWEEN 1 AND 5),
     comentario TEXT,
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    activo UNSIGNED INTEGER DEFAULT 1,
     UNIQUE KEY unique_valoracion (usuario_id, producto_id),
     CONSTRAINT fk_valoracion_usuario FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id) ON DELETE CASCADE,
