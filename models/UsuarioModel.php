@@ -11,11 +11,8 @@ class UsuarioModel
     private $apellido;
     private $email;
     private $password;
-    private $direccion;
-    private $ciudad;
-    private $codigo_postal;
-    private $telefono;
     private $rol;
+    private $activo;
     private $fecha_registro;
 
     public function __construct()
@@ -31,10 +28,6 @@ class UsuarioModel
     public function getApellido() { return $this->apellido; }
     public function getEmail() { return $this->email; }
     public function getPassword() { return $this->password; }
-    public function getDireccion() { return $this->direccion; }
-    public function getCiudad() { return $this->ciudad; }
-    public function getCodigoPostal() { return $this->codigo_postal; }
-    public function getTelefono() { return $this->telefono; }
     public function getRol() { return $this->rol; }
     public function getFechaRegistro() { return $this->fecha_registro; }
 
@@ -46,10 +39,7 @@ class UsuarioModel
     public function setApellido($v) { $this->apellido = $v; }
     public function setEmail($v) { $this->email = $v; }
     public function setPassword($v) { $this->password = $v; }
-    public function setDireccion($v) { $this->direccion = $v; }
-    public function setCiudad($v) { $this->ciudad = $v; }
-    public function setCodigoPostal($v) { $this->codigo_postal = $v; }
-     public function setTelefono($v) { $this->telefono = $v; }
+    public function setActivo($v) { $this->activo = $v; }
     public function setRol($v) { $this->rol = $v; }
     public function setFechaRegistro($v) { $this->fecha_registro = $v; }
 

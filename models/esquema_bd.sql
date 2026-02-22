@@ -13,11 +13,30 @@ USE petshopdb2026;
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     rol ENUM('admin','cliente') DEFAULT 'cliente',
-    activo UNSIGNED INTEGER DEFAULT 1,
+    activo TINYINT DEFAULT 1,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =====================================================
+-- TABLA INFO_USUARIO
+-- =====================================================
+
+CREATE TABLE info_usuario (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    telefono VARCHAR(20) NOT NULL,
+    direccion VARCHAR(255) NOT NULL,
+    ciudad VARCHAR(100) NOT NULL,
+    provincia VARCHAR(100) NOT NULL,
+    codigo_postal VARCHAR(10) NOT NULL,
+    pais VARCHAR(100) DEFAULT 'España',
+    UNIQUE (usuario_id),
+    CONSTRAINT fk_info_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -26,8 +45,7 @@ CREATE TABLE usuarios (
 
 CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL UNIQUE,
-    activo UNSIGNED INTEGER DEFAULT 1
+    nombre VARCHAR(100) NOT NULL UNIQUE
 );
 
 
@@ -44,7 +62,7 @@ CREATE TABLE categorias_productos (
 CREATE TABLE categorias_servicios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
-    activo UNSIGNED INTEGER DEFAULT 1,
+   activo TINYINT DEFAULT 1,
     descripcion TEXT
 );
 
@@ -61,7 +79,7 @@ CREATE TABLE productos (
     identificador VARCHAR(50) NOT NULL UNIQUE,
     categoria_id INT,
     fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    activo UNSIGNED INTEGER DEFAULT 1,
+    activo TINYINT DEFAULT 1,
     CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id)
         REFERENCES categorias(id) ON DELETE SET NULL
 );
@@ -141,7 +159,6 @@ CREATE TABLE valoraciones (
     puntuacion INT NOT NULL CHECK (puntuacion BETWEEN 1 AND 5),
     comentario TEXT,
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-    activo UNSIGNED INTEGER DEFAULT 1,
     UNIQUE KEY unique_valoracion (usuario_id, producto_id),
     CONSTRAINT fk_valoracion_usuario FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -153,17 +170,7 @@ CREATE TABLE valoraciones (
 -- TABLA DIRECCIONES
 -- =====================================================
 
-CREATE TABLE direcciones (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NOT NULL,
-    direccion VARCHAR(255) NOT NULL,
-    ciudad VARCHAR(100) NOT NULL,
-    provincia VARCHAR(100) NOT NULL,
-    codigo_postal VARCHAR(10) NOT NULL,
-    pais VARCHAR(100) DEFAULT 'España',
-    CONSTRAINT fk_direccion_usuario FOREIGN KEY (usuario_id)
-        REFERENCES usuarios(id) ON DELETE CASCADE
-);
+
 
 -- =====================================================
 -- TABLA HISTORIAL_STOCK
@@ -215,31 +222,32 @@ INSERT INTO categorias (nombre) VALUES
 ('Accesorios');
 
 INSERT INTO usuarios (nombre, email, password, rol, activo) VALUES 
-('Admin Petshop', 'admin@petshop.com', SHA2('admiN', 256), 'admin', TRUE), 
-('Sebastian Lopez', 'sebastian@petshop.com', SHA2('123456', 256), 'admin', TRUE),
-('Maria Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), 'cliente', TRUE),
-('Carlos Martinez', 'carlos.martinez@example,com', SHA2('carlosPass', 256), 'cliente', TRUE);
+('Admin Petshop', 'admin@petshop.com', SHA2('admiN', 256), 'admin', 1), 
+('Sebastian Lopez', 'sebastian@petshop.com', SHA2('123456', 256), 'admin', 1),
+('Maria Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), 'cliente', 1),
+('Carlos Martinez', 'carlos.martinez@example,com', SHA2('carlosPass', 256), 'cliente', 1);
 
 INSERT INTO productos (nombre, descripcion, precio, stock, identificador, categoria_id,activo) VALUES
-('Pienso Premium Perro 10kg', 'Alimento premium para perros adultos.', 49.99, 50, 'DOG-001', 1, TRUE),
-('Juguete Mordedor Resistente', 'Mordedor de alta resistencia.', 9.99, 100, 'DOG-002', 1, TRUE),
-('Arena para Gato 5kg', 'Arena absorbente y sin olor.', 12.50, 80, 'CAT-001', 2, TRUE),
-('Rascador para Gato', 'Rascador con plataforma superior.', 39.99, 30, 'CAT-002', 2, TRUE),
-('Jaula para Pájaros', 'Jaula amplia con accesorios incluidos.', 59.90, 20, 'BIRD-001', 3, TRUE),
-('Pecera Acuario 100L', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, TRUE),
-('Comedero Automático para Mascotas', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, TRUE);
+('Pienso Premium Perro 10kg', 'Alimento premium para perros adultos.', 49.99, 50, 'DOG-001', 1, 1),
+('Juguete Mordedor Resistente', 'Mordedor de alta resistencia.', 9.99, 100, 'DOG-002', 1, 1),
+('Arena para Gato 5kg', 'Arena absorbente y sin olor.', 12.50, 80, 'CAT-001', 2, 1),
+('Rascador para Gato', 'Rascador con plataforma superior.', 39.99, 30, 'CAT-002', 2, 1),
+('Jaula para Pájaros', 'Jaula amplia con accesorios incluidos.', 59.90, 20, 'BIRD-001', 3, 1),
+('Pecera Acuario 100L', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, 1),
+('Comedero Automático para Mascotas', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1);
 INSERT INTO categorias_productos (nombre, descripcion) VALUES
 ('Alimentos', 'Productos alimenticios para mascotas.'),
 ('Juguetes', 'Juguetes para el entretenimiento de las mascotas.'),
 ('Higiene', 'Productos de higiene y cuidado.'),
 ('Accesorios', 'Accesorios variados para mascotas.');
 INSERT INTO categorias_servicios (nombre, activo, descripcion) VALUES
-('Peluquería', TRUE, 'Servicios de peluquería para mascotas.'),
-('Veterinaria', TRUE, 'Servicios veterinarios para el cuidado de las mascotas.'),
-('Adiestramiento', TRUE, 'Servicios de adiestramiento para mascotas.'),
-('Guardería', TRUE, 'Servicios de guardería para mascotas.');
+('Peluquería', 1, 'Servicios de peluquería para mascotas.'),
+('Veterinaria', 1, 'Servicios veterinarios para el cuidado de las mascotas.'),
+('Adiestramiento', 1, 'Servicios de adiestramiento para mascotas.'),
+('Guardería', 1, 'Servicios de guardería para mascotas.');
 
 INSERT INTO pedidos (pedido_id,usuario_id, total, estado, fecha) VALUES 
+(1, 2, 69.97, 'pendiente', '2025-12-01 09:00:00'),
 (2, 1, 125.20, 'pendiente','2025-12-01 10:00:00'),
 (3, 2, 12.50, 'pagado', '2025-12-02 14:30:00'),
 (4, 3, 39.99, 'enviado', '2025-12-03 09:15:00'),
@@ -261,27 +269,16 @@ INSERT INTO favoritos (usuario_id, producto_id) VALUES
 (2, 2),
 (2, 3),
 (3, 1),
-(3, 4),
-(4, 5);
-(2, 3),
-(3, 4);
+(3, 2);
 
 
 INSERT INTO carrito (usuario_id, producto_id, cantidad) VALUES
 (2, 4, 1);
 
-INSERT INTO valoraciones (usuario_id, producto_id, puntuacion, comentario) VALUES
-(2, 1, 5, 'Excelente calidad, totalmente recomendado.');
 
-INSERT INTO direcciones (usuario_id, direccion, ciudad, provincia, codigo_postal) VALUES
-(2, 'Calle Mayor 12', 'Murcia', 'Murcia', '30001'),
-(3, 'Avenida Central 45', 'Madrid', 'Madrid', '28001'),
-(4, 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001'),
-(5, 'Calle Luna 20', 'Valencia', 'Valencia', '46001');
+INSERT INTO info_usuario (usuario_id, telefono,direccion, ciudad, provincia, codigo_postal,pais) VALUES
+(2, '667885451', 'Calle Mayor 12', 'Murcia', 'Murcia', '30001', 'España'),
+(3, '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España'),
+(4, '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España');
 
-
-
-
-
-
-
+------------------------------------------------------ 
