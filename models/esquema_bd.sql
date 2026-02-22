@@ -1,389 +1,285 @@
--- =========================
--- 1. USUARIOS
--- =========================
+-- =====================================================
+-- BASE DE DATOS FINAL LIMPIA - PETSHOP 2026
+-- =====================================================
 
+DROP DATABASE IF EXISTS petshopdb2026;
+CREATE DATABASE petshopdb2026 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE petshopdb2026;
 
-DROP TABLE IF EXISTS usuarios;
+-- =====================================================
+-- TABLA USUARIOS
+-- =====================================================
+
 CREATE TABLE usuarios (
-    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    telefono VARCHAR(20),
-    direccion VARCHAR(255),
-    rol ENUM('cliente','admin') DEFAULT 'cliente',
+    rol ENUM('admin','cliente') DEFAULT 'cliente',
+    activo BOOLEAN DEFAULT TRUE,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- =========================
--- 2. CATEGORÍAS DE ESPECIES (Nueva Tabla)
--- =========================
+-- =====================================================
+-- TABLA CATEGORIAS
+-- =====================================================
 
-DROP TABLE IF EXISTS categorias_especies;
-CREATE TABLE categorias_especies (
-    id_especie INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    descripcion TEXT
-);
+CREATE TABLE categorias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    );
 
--- =========================
--- 3. MASCOTAS (relación con categorias_especies)
--- =========================
-CREATE TABLE mascotas (
-    id_mascota INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_especie INT NOT NULL,   -- reemplaza el ENUM
-    nombre VARCHAR(100) NOT NULL,
-    raza VARCHAR(100),
-    edad INT,
-    peso DECIMAL(5,2),
-    observaciones TEXT,
-    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
-    FOREIGN KEY (id_especie) REFERENCES categorias_especies(id_especie) ON DELETE CASCADE
-);
 
--- =========================
--- 4. CATEGORÍAS DE PRODUCTOS
--- =========================
 CREATE TABLE categorias_productos (
-    id_categoria INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    descripcion TEXT
-);
-
--- =========================
--- 5. PRODUCTOS (1 producto → 1 especie)
--- =========================
-CREATE TABLE productos (
-    id_producto INT AUTO_INCREMENT PRIMARY KEY,
-    id_categoria INT,
-    id_especie INT,  
-    marca VARCHAR(150) NOT NULL,
-    nombre VARCHAR(150) NOT NULL,
-    descripcion TEXT,
-    precio DECIMAL(10,2) NOT NULL,
-    stock INT DEFAULT 0,
-    imagen VARCHAR(255),
-    activo BOOLEAN DEFAULT TRUE,
-    FOREIGN KEY (id_categoria) REFERENCES categorias_productos(id_categoria) ON DELETE SET NULL,
-    FOREIGN KEY (id_especie) REFERENCES categorias_especies(id_especie) ON DELETE SET NULL
-);
-
--- =========================
--- 6. PEDIDOS
--- =========================
-CREATE TABLE pedidos (
-    id_pedido INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    fecha_pedido DATETIME DEFAULT CURRENT_TIMESTAMP,
-    estado ENUM('pendiente','pagado','enviado','entregado','cancelado') DEFAULT 'pendiente',
-    total DECIMAL(10,2) NOT NULL DEFAULT 0,
-    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
-);
-
--- =========================
--- 7. DETALLE DE PEDIDOS
--- =========================
-CREATE TABLE detalle_pedido (
-    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
-    id_pedido INT NOT NULL,
-    id_producto INT NOT NULL,
-    cantidad INT NOT NULL,
-    precio_unitario DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido) ON DELETE CASCADE,
-    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE RESTRICT
-);
-
--- =========================
--- 8. PAGOS
--- =========================
-CREATE TABLE pagos (
-    id_pago INT AUTO_INCREMENT PRIMARY KEY,
-    id_pedido INT NOT NULL,
-    metodo_pago ENUM('tarjeta','paypal','transferencia','efectivo') NOT NULL,
-    monto DECIMAL(10,2) NOT NULL,
-    fecha_pago DATETIME DEFAULT CURRENT_TIMESTAMP,
-    estado ENUM('pendiente','completado','fallido') DEFAULT 'pendiente',
-    FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido) ON DELETE CASCADE
-);
-
--- =========================
--- 9. CUPONES
--- =========================
-CREATE TABLE cupones (
-    id_cupon INT AUTO_INCREMENT PRIMARY KEY,
-    codigo VARCHAR(50) NOT NULL UNIQUE,
-    descripcion VARCHAR(255),
-    descuento DECIMAL(5,2) NOT NULL,
-    tipo ENUM('porcentaje','valor') DEFAULT 'porcentaje',
-    fecha_inicio DATE,
-    fecha_fin DATE,
-    activo BOOLEAN DEFAULT TRUE
-);
-
--- =========================
--- 10. CARRITO
--- =========================
-CREATE TABLE carrito (
-    id_carrito INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_producto INT NOT NULL,
-    cantidad INT DEFAULT 1,
-    fecha_agregado DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
-    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
-);
-
--- =========================
--- 11. CATEGORÍAS DE SERVICIOS
--- =========================
-
-
-DROP TABLE IF EXISTS servicios,reservas_servicios,categorias_servicios;
-
-CREATE TABLE categorias_servicios (
-    id_categoria_servicio INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
     descripcion TEXT
 );
 
--- =========================
--- 12. SERVICIOS
--- =========================
+-- =====================================================
+-- TABLA CATEGORIAS SERVICIOS
+-- =====================================================
 
-CREATE TABLE servicios (
-    id_servicio INT AUTO_INCREMENT PRIMARY KEY,
-    id_categoria_servicio INT NOT NULL,
+CREATE TABLE categorias_servicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    activo BOOLEAN DEFAULT TRUE,
+    descripcion TEXT
+);
+
+-- =====================================================
+-- TABLA PRODUCTO
+-- =====================================================
+
+CREATE TABLE productos (
+    producto_id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(150) NOT NULL,
     descripcion TEXT,
     precio DECIMAL(10,2) NOT NULL,
-    duracion_min INT DEFAULT 30,
+    stock INT NOT NULL DEFAULT 0,
+    identificador VARCHAR(50) NOT NULL UNIQUE,
+    categoria_id INT,
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
     activo BOOLEAN DEFAULT TRUE,
-    FOREIGN KEY (id_categoria_servicio)
-        REFERENCES categorias_servicios(id_categoria_servicio)
-        ON DELETE RESTRICT
+    CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id)
+        REFERENCES categorias(id) ON DELETE SET NULL
 );
 
-CREATE TABLE reservas_servicios (
-    id_reserva INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_mascota INT,
-    id_servicio INT NOT NULL,
-    fecha_inicio DATETIME NOT NULL,
-    fecha_fin DATETIME,
-    estado ENUM('pendiente','confirmada','completada','cancelada') DEFAULT 'pendiente',
-    notas TEXT,
-    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
-    FOREIGN KEY (id_mascota) REFERENCES mascotas(id_mascota) ON DELETE SET NULL,
-    FOREIGN KEY (id_servicio) REFERENCES servicios(id_servicio) ON DELETE RESTRICT
-);
+-- =====================================================
+-- TABLA PEDIDOS
+-- =====================================================
 
-
--- =========================
--- 14. VALORACIONES
--- =========================
-CREATE TABLE valoraciones (
-    id_valoracion INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    tipo ENUM('producto','servicio') NOT NULL,
-    id_referencia INT NOT NULL,
-    puntuacion INT CHECK (puntuacion BETWEEN 1 AND 5),
-    comentario TEXT,
+CREATE TABLE pedidos (
+    pedido_id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    total DECIMAL(10,2) DEFAULT 0,
+    estado ENUM('pendiente','pagado','enviado','cancelado') DEFAULT 'pendiente',
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
+    CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE
 );
 
+-- =====================================================
+-- TABLA PEDIDO_DETALLE
+-- =====================================================
+
+CREATE TABLE pedido_detalle (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    pedido_id INT NOT NULL,
+    producto_id INT NOT NULL,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(10,2) NOT NULL,
+    subtotal DECIMAL(10,2) NOT NULL,
+    CONSTRAINT fk_detalle_pedido FOREIGN KEY (pedido_id)
+        REFERENCES pedidos(pedido_id) ON DELETE CASCADE,
+    CONSTRAINT fk_detalle_producto FOREIGN KEY (producto_id)
+        REFERENCES productos(producto_id) ON DELETE CASCADE
+);
+
+-- =====================================================
+-- TABLA FAVORITOS
+-- =====================================================
 
 CREATE TABLE favoritos (
-    id_favorito INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NULL,
-    id_producto INT NOT NULL,
-    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
-    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    producto_id INT NOT NULL,
+    fecha_agregado DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_favorito (usuario_id, producto_id),
+    CONSTRAINT fk_favoritos_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE,
+    CONSTRAINT fk_favoritos_producto FOREIGN KEY (producto_id)
+        REFERENCES productos(producto_id) ON DELETE CASCADE
 );
--- ====================
--- INSERCCIONES
--- ====================
 
-INSERT INTO usuarios (nombre, email, password, telefono, direccion, rol)
-VALUES
-('Carlos Martínez', 'carlos.martinez@example.com', SHA2('password123', 512), '612345678', 'Calle Sol 45, Madrid', 'cliente'),
+-- =====================================================
+-- TABLA CARRITO
+-- =====================================================
 
-('Laura Gómez', 'laura.gomez@example.com', SHA2('laura2024', 512), '698112233', 'Av. Libertad 20, Barcelona', 'cliente'),
+CREATE TABLE carrito (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    producto_id INT NOT NULL,
+    cantidad INT NOT NULL DEFAULT 1,
+    fecha_agregado DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_carrito (usuario_id, producto_id),
+    CONSTRAINT fk_carrito_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE,
+    CONSTRAINT fk_carrito_producto FOREIGN KEY (producto_id)
+        REFERENCES productos(producto_id) ON DELETE CASCADE
+);
 
-('Javier López', 'javier.lopez@example.com', SHA2('adminsecure', 512), '622987654', 'C/ Mayor 10, Valencia', 'admin'),
+-- =====================================================
+-- TABLA VALORACIONES
+-- =====================================================
 
-('María Rodríguez', 'maria.rodriguez@example.com', SHA2('mariaPass', 512), '645556677', 'Paseo del Río 12, Sevilla', 'cliente'),
+CREATE TABLE valoraciones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    producto_id INT NOT NULL,
+    puntuacion INT NOT NULL CHECK (puntuacion BETWEEN 1 AND 5),
+    comentario TEXT,
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_valoracion (usuario_id, producto_id),
+    CONSTRAINT fk_valoracion_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE,
+    CONSTRAINT fk_valoracion_producto FOREIGN KEY (producto_id)
+        REFERENCES productos(producto_id) ON DELETE CASCADE
+);
 
-('Ana Torres', 'ana.torres@example.com', SHA2('ana789', 512), '699441122', 'C/ Luna 77, Bilbao', 'cliente'),
-('Sebastian Lopez', 'lopez_1705@hotmail.com', SHA2('123456', 512), '600112233', '', 'admin');
+-- =====================================================
+-- TABLA DIRECCIONES
+-- =====================================================
 
+CREATE TABLE direcciones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    direccion VARCHAR(255) NOT NULL,
+    ciudad VARCHAR(100) NOT NULL,
+    provincia VARCHAR(100) NOT NULL,
+    codigo_postal VARCHAR(10) NOT NULL,
+    pais VARCHAR(100) DEFAULT 'España',
+    CONSTRAINT fk_direccion_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE
+);
 
-INSERT INTO categorias_especies (nombre, descripcion) VALUES
-('Perros', 'Especie canina'),
-('Gatos', 'Especie felina'),
-('Aves', 'Aves domésticas'),
-('Peces', 'Peces de acuario'),
-('Reptiles', 'Reptiles domésticos'),
-('Roedores', 'Hamsters, conejos, cobayas, etc.');
+-- =====================================================
+-- TABLA HISTORIAL_STOCK
+-- =====================================================
 
+CREATE TABLE historial_stock (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    producto_id INT NOT NULL,
+    cantidad_anterior INT NOT NULL,
+    cantidad_nueva INT NOT NULL,
+    fecha_cambio DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_historial_producto FOREIGN KEY (producto_id)
+        REFERENCES productos(producto_id) ON DELETE CASCADE
+);
 
+-- =====================================================
+-- TRIGGERS
+-- =====================================================
+
+DELIMITER $$
+
+CREATE TRIGGER after_stock_update
+AFTER UPDATE ON productos
+FOR EACH ROW
+BEGIN
+    IF NEW.stock <> OLD.stock THEN
+        INSERT INTO historial_stock (producto_id, cantidad_anterior, cantidad_nueva)
+        VALUES (NEW.producto_id, OLD.stock, NEW.stock);
+    END IF;
+END$$
+
+DELIMITER ;
+
+-- =====================================================
+-- INSERTS BASE
+-- =====================================================
+-- =====================================================
+-- =====================================================
+-- =====================================================
+-- =====================================================
+
+INSERT INTO categorias (nombre) VALUES
+('Perros'),
+('Gatos'),
+('Aves'),
+('Roedores'),
+('Reptiles'),
+('Peces'),
+('Accesorios');
+
+INSERT INTO usuarios (nombre, email, password, rol, activo) VALUES 
+('Admin Petshop', 'admin@petshop.com', SHA2('admiN', 256), 'admin', TRUE), 
+('Sebastian Lopez', 'sebastian@petshop.com', SHA2('123456', 256), 'admin', TRUE),
+('Maria Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), 'cliente', TRUE),
+('Carlos Martinez', 'carlos.martinez@example,com', SHA2('carlosPass', 256), 'cliente', TRUE);
+
+INSERT INTO productos (nombre, descripcion, precio, stock, identificador, categoria_id,activo) VALUES
+('Pienso Premium Perro 10kg', 'Alimento premium para perros adultos.', 49.99, 50, 'DOG-001', 1, TRUE),
+('Juguete Mordedor Resistente', 'Mordedor de alta resistencia.', 9.99, 100, 'DOG-002', 1, TRUE),
+('Arena para Gato 5kg', 'Arena absorbente y sin olor.', 12.50, 80, 'CAT-001', 2, TRUE),
+('Rascador para Gato', 'Rascador con plataforma superior.', 39.99, 30, 'CAT-002', 2, TRUE),
+('Jaula para Pájaros', 'Jaula amplia con accesorios incluidos.', 59.90, 20, 'BIRD-001', 3, TRUE),
+('Pecera Acuario 100L', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, TRUE),
+('Comedero Automático para Mascotas', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, TRUE);
 INSERT INTO categorias_productos (nombre, descripcion) VALUES
-('Alimentos', 'Comida para mascotas'),
-('Accesorios', 'Productos y accesorios'),
-('Salud', 'Productos de higiene y salud'),
-('Juguetes', 'Juguetes para mascotas'),
-('Camas', 'Camas y casitas'),
-('Acuarios', 'Artículos para acuarios');
+('Alimentos', 'Productos alimenticios para mascotas.'),
+('Juguetes', 'Juguetes para el entretenimiento de las mascotas.'),
+('Higiene', 'Productos de higiene y cuidado.'),
+('Accesorios', 'Accesorios variados para mascotas.');
+INSERT INTO categorias_servicios (nombre, activo, descripcion) VALUES
+('Peluquería', TRUE, 'Servicios de peluquería para mascotas.'),
+('Veterinaria', TRUE, 'Servicios veterinarios para el cuidado de las mascotas.'),
+('Adiestramiento', TRUE, 'Servicios de adiestramiento para mascotas.'),
+('Guardería', TRUE, 'Servicios de guardería para mascotas.');
+
+INSERT INTO pedidos (pedido_id,usuario_id, total, estado, fecha) VALUES 
+(2, 1, 125.20, 'pendiente','2025-12-01 10:00:00'),
+(3, 2, 12.50, 'pagado', '2025-12-02 14:30:00'),
+(4, 3, 39.99, 'enviado', '2025-12-03 09:15:00'),
+(5, 4, 59.90, 'cancelado', '2025-12-04 16:45:00');
 
 
-INSERT INTO categorias_servicios (nombre, descripcion) VALUES
-('Veterinaria', 'Servicios médicos'),
-('Peluquería', 'Baño y corte'),
-('Guardería', 'Cuidado por horas'),
-('Entrenamiento', 'Clases de adiestramiento'),
-('Transporte', 'Movilidad para mascotas');
-
-INSERT INTO mascotas (id_usuario, id_especie, nombre, raza, edad, peso, observaciones) VALUES
-(1, 1, 'Firulais', 'Labrador', 3, 25.00, 'Muy activo y juguetón'),
-(2, 2, 'Misu', 'Siames', 2, 4.50, 'Le gusta dormir mucho'),
-(3, 1, 'Buddy', 'Beagle', 4, 20.00, 'Buen olfato y amigable'),
-(4, 2, 'Luna', 'Persa', 1, 3.80, 'Tranquila y cariñosa'),
-(5, 4, 'Nemo', 'Betta', 1, 0.10, 'Vive en acuario pequeño'),
-(6, 1, 'Rocky', 'Bulldog', 5, 28.00, 'Fuerte y protector'),
-(1, 1, 'Coco', 'Caniche', 2, 8.50, 'Amistoso y juguetón'),
-(2, 2, 'Gatita', 'Maine Coon', 3, 5.50, 'Curiosa y activa'),
-(3, 1, 'Max', 'Pastor Alemán', 6, 32.00, 'Inteligente y obediente'),
-(4, 2, 'Bella', 'Sphynx', 2, 3.20, 'Le gusta el calor y descansar');
+INSERT INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario, subtotal) VALUES
+(1, 1, 1, 49.99, 49.99),
+(1, 2, 2, 9.99, 19.98),
+(2, 3, 1, 12.50, 12.50),
+(3, 4, 1, 39.99, 39.99),
+(4, 5, 1, 59.90, 59.90),
+(1, 2, 2, 9.99, 19.98);
 
 
-INSERT INTO servicios (id_categoria_servicio, nombre, descripcion, precio, duracion_min, activo) VALUES
-(1, 'Consulta General', 'Revisión médica básica', 30.00, 30, TRUE),
-(2, 'Corte de Pelo', 'Corte y estilizado', 45.00, 60, TRUE),
-(3, 'Guardería Diurna', 'Cuidado durante el día', 20.00, 480, TRUE),
-(4, 'Clase de Obediencia', 'Entrenamiento básico', 25.00, 60, TRUE),
-(5, 'Transporte Local', 'Traslado dentro de la ciudad', 15.00, 30, TRUE),
-(1, 'Vacunación', 'Vacunas esenciales para mascotas', 50.00, 45, TRUE),
-(2, 'Baño Completo', 'Baño con productos especiales', 35.00, 45, TRUE),
-(3, 'Guardería Nocturna', 'Cuidado durante la noche', 40.00, 720, TRUE),
-(4, 'Entrenamiento Avanzado', 'Técnicas avanzadas de adiestramiento', 40.00, 90, TRUE),
-(1, 'Desparasitación', 'Tratamiento antiparasitario', 25.00, 30, TRUE),
-(1, 'Chequeo Dental', 'Limpieza y revisión dental', 60.00, 60, TRUE);
 
--- insertar en reservas_servicios algunas reservas de ejemplo:
-INSERT INTO reservas_servicios (id_usuario, id_mascota, id_servicio, fecha_inicio, fecha_fin, estado, notas) VALUES
-(1, 1, 1, '2025-12-20 10:00:00', '2025-12-20 10:30:00', 'pendiente', 'Primera reserva de prueba'),
-(2, 2, 2, '2025-12-21 11:00:00', '2025-12-21 12:00:00', 'confirmada', 'Corte de pelo para mascota'),
-(3, 3, 3, '2025-12-22 09:30:00', '2025-12-22 17:30:00', 'completada', 'Guardería diurna'),
-(4, 4, 4, '2025-12-23 14:00:00', '2025-12-23 15:00:00', 'pendiente', 'Clase de obediencia básica'),
-(5, 5, 5, '2025-12-24 08:00:00', '2025-12-24 08:30:00', 'cancelada', 'Transporte local'),
-(6, 6, 6, '2025-12-25 10:00:00', '2025-12-25 10:45:00', 'pendiente', 'Vacunación anual'),
-(1, 1, 7, '2025-12-26 09:00:00', '2025-12-26 09:45:00', 'confirmada', 'Baño completo'),
-(2, 2, 8, '2025-12-27 20:00:00', '2025-12-28 08:00:00', 'pendiente', 'Guardería nocturna'),
-(3, 3, 9, '2025-12-28 15:00:00', '2025-12-28 16:30:00', 'confirmada', 'Entrenamiento avanzado'),
-(4, 4, 10, '2025-12-29 10:00:00', '2025-12-29 10:30:00', 'pendiente', 'Desparasitación');
+INSERT INTO favoritos (usuario_id, producto_id) VALUES
+(2, 1),
+(2, 2),
+(2, 3),
+(3, 1),
+(3, 4),
+(4, 5);
+(2, 3),
+(3, 4);
+
+
+INSERT INTO carrito (usuario_id, producto_id, cantidad) VALUES
+(2, 4, 1);
+
+INSERT INTO valoraciones (usuario_id, producto_id, puntuacion, comentario) VALUES
+(2, 1, 5, 'Excelente calidad, totalmente recomendado.');
+
+INSERT INTO direcciones (usuario_id, direccion, ciudad, provincia, codigo_postal) VALUES
+(2, 'Calle Mayor 12', 'Murcia', 'Murcia', '30001'),
+(3, 'Avenida Central 45', 'Madrid', 'Madrid', '28001'),
+(4, 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001'),
+(5, 'Calle Luna 20', 'Valencia', 'Valencia', '46001');
 
 
 
 
 
 
-
-
-INSERT INTO productos (id_categoria, id_especie, marca, nombre, descripcion, precio, stock, imagen, activo) VALUES
--- PERROS (1)
-(1, 1, 'DogChow', 'Dog Chow Adulto', 'Alimento para perro adulto', 25.90, 50, 'dogchow1.jpg', TRUE),
-(4, 1, 'Kong', 'Kong Classic', 'Juguete resistente para perros', 14.50, 30, 'kong.jpg', TRUE),
-(2, 1, 'PetPro', 'Correa Nylon', 'Correa reforzada 1.5m', 9.99, 40, 'correa.jpg', TRUE),
-(3, 1, 'Frontline', 'Frontline Plus', 'Antipulgas para perros', 29.50, 25, 'frontline.jpg', TRUE),
-(5, 1, 'SleepDog', 'Cama XL Perro', 'Cama acolchada grande', 45.90, 20, 'cama_dog.jpg', TRUE),
-
--- GATOS (2)
-(1, 2, 'CatChow', 'Cat Chow Adulto', 'Alimento para gato adulto', 21.40, 60, 'catchow.jpg', TRUE),
-(4, 2, 'CatFun', 'Rascador Torre', 'Rascador para gatos', 34.99, 15, 'rascador.jpg', TRUE),
-(3, 2, 'GatoClean', 'Arena Aglomerante', 'Arena sanitaria premium', 12.90, 80, 'arena.jpg', TRUE),
-(2, 2, 'FelixCo', 'Collar Gato', 'Collar con campana', 5.50, 70, 'collar_gato.jpg', TRUE),
-(5, 2, 'CatSleep', 'Cama Cueva', 'Cama tipo cueva', 27.90, 25, 'cama_cueva.jpg', TRUE),
-
--- AVES (3)
-(1, 3, 'BirdyMix', 'Mix Canarios', 'Alimento para canarios', 8.90, 50, 'birdmix.jpg', TRUE),
-(2, 3, 'AviCo', 'Jaula Mediana', 'Jaula para aves pequeñas', 45.00, 10, 'jaula.jpg', TRUE),
-(4, 3, 'BirdPlay', 'Columpio Ave', 'Juguete columpio para aves', 6.50, 30, 'columpio.jpg', TRUE),
-(3, 3, 'CleanBird', 'Desinfectante jaulas', 'Limpiador de jaulas', 7.40, 25, 'limpiador_jaula.jpg', TRUE),
-(2, 3, 'AviHome', 'Nido Algodón', 'Nido confortable', 4.90, 40, 'nido.jpg', TRUE),
-(5, 3, 'BirdBath', 'Bañera Aves', 'Bañera para aves pequeñas', 9.99, 20, 'banera.jpg', TRUE),
-(2, 3, 'AviToys', 'Juguete Madera', 'Juguete de madera para aves', 5.20, 35, 'juguete_madera.jpg', TRUE),
-
--- PECES (4)
-(1, 4, 'AquaLife', 'Comida Tropical', 'Alimento para peces tropicales', 5.90, 80, 'tropical_food.jpg', TRUE),
-(6, 4, 'AquaPro', 'Filtro Interno', 'Filtro para acuario pequeño', 24.90, 20, 'filtro.jpg', TRUE),
-(6, 4, 'AquaLight', 'Luz LED Acuario', 'Iluminación LED acuarios', 18.50, 30, 'led.jpg', TRUE),
-(6, 4, 'AquaHeat', 'Calentador 100W', 'Calentador de acuario', 22.90, 15, 'heater.jpg', TRUE),
-(2, 4, 'RockTank', 'Decoración Rocas', 'Rocas artificiales para acuario', 12.99, 25, 'rock.jpg', TRUE),
-
--- REPTILES (5)
-(1, 5, 'ReptiFood', 'Comida Iguanas', 'Alimento para iguanas', 11.90, 35, 'iguana_food.jpg', TRUE),
-(2, 5, 'ReptiHome', 'Terrario Mini', 'Terrario para reptiles pequeños', 55.00, 5, 'terrario.jpg', TRUE),
-(3, 5, 'ReptiSafe', 'Suplemento Calcio', 'Calcio para reptiles', 9.40, 20, 'calcio.jpg', TRUE),
-(6, 5, 'ReptiHeat', 'Lámpara Calor', 'Lámpara térmica para reptiles', 19.90, 12, 'lampara_calor.jpg', TRUE),
-(2, 5, 'ReptiRock', 'Cueva Reptil', 'Cueva para reptiles', 14.50, 18, 'cueva.jpg', TRUE),
-
--- ROEDORES (6)
-(1, 6, 'Hammy', 'Mix Hamster', 'Alimento para hámster', 6.90, 60, 'hamster_food.jpg', TRUE),
-(2, 6, 'Rodentia', 'Jaula Roedor', 'Jaula mediana para roedor', 39.90, 10, 'jaula_roedor.jpg', TRUE),
-(4, 6, 'RodentPlay', 'Rueda Silenciosa', 'Rueda silenciosa para hámster', 14.20, 25, 'rueda.jpg', TRUE),
-(5, 6, 'CozyRodent', 'Cama Algodón', 'Cama suave para roedores', 8.90, 40, 'cama_roedor.jpg', TRUE),
-(3, 6, 'RodentCare', 'Vitaminas Roedor', 'Vitaminas esenciales', 9.90, 20, 'vitaminas.jpg', TRUE);
-
--- Insertar en pedidos algunos pedidos de ejemplo:
-INSERT INTO pedidos (id_usuario, fecha_pedido, estado, total) VALUES
-(1, '2025-01-10 10:30:00', 'pagado', 85.80),
-(2, '2025-02-15 12:00:00', 'enviado', 45.90),
-(3, '2025-03-05 18:20:00', 'entregado', 120.40),
-(4, '2025-04-22 09:10:00', 'pagado', 67.30),
-(5, '2025-05-01 20:45:00', 'cancelado', 25.90),
-(1, '2025-06-10 14:30:00', 'entregado', 98.50),
-(2, '2025-07-08 16:00:00', 'pagado', 52.00),
-(3, '2025-08-12 11:15:00', 'pendiente', 34.50),
-(4, '2025-09-30 13:50:00', 'enviado', 75.20),
-(5, '2025-10-25 17:05:00', 'entregado', 60.00),
-(1, '2025-11-18 19:30:00', 'pagado', 42.70),
-(2, '2025-12-05 08:40:00', 'pendiente', 29.90);
-
-
--- Insertar en detalle_pedido los productos asociados a cada pedido:
-INSERT INTO detalle_pedido (id_pedido, id_producto, cantidad, precio_unitario) VALUES
-(1, 1, 2, 25.90),
-(1, 2, 1, 14.50),
-(2, 5, 1, 45.90),
-(3, 6, 2, 21.40),
-(3, 7, 1, 34.99),
-(4, 10, 2, 12.90),
-(6, 3, 3, 9.99),
-(6, 4, 1, 29.50),
-(7, 11, 4, 8.90),
-(7, 12, 1, 45.00),
-(8, 15, 1, 5.90),
-(8, 16, 1, 24.90),
-(9, 20, 2, 14.50),
-(10, 21, 1, 6.90),
-(10, 22, 1, 39.90),
-(11, 25, 2, 14.20),
-(11, 26, 1, 8.90),
-(12, 30, 1, 9.90),
-(12, 31, 1, 19.90);
-
--- insertar en PAGOS los pagos correspondientes a cada pedido:
-INSERT INTO pagos (id_pedido, metodo_pago, monto, estado) VALUES
-(1, 'tarjeta', 85.80, 'completado'),
-(2, 'paypal', 45.90, 'completado'),
-(3, 'tarjeta', 120.40, 'completado'),
-(4, 'transferencia', 67.30, 'completado'),
-(6, 'tarjeta', 98.50, 'completado'),
-(7, 'efectivo', 52.00, 'completado'),
-(9, 'paypal', 75.20, 'completado'),
-(10, 'tarjeta', 60.00, 'completado'),
-(11, 'transferencia', 42.70, 'completado'),
-(12, 'efectivo', 29.90, 'pendiente');
 

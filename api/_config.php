@@ -1,7 +1,7 @@
 <?php
 // Ajusta según tu entorno
 $db_host = '127.0.0.1:3307';
-$db_name = 'petShopdb';
+$db_name = 'petShopdb2026';
 $db_user = 'root';
 $db_pass = '';
 $charset = 'utf8mb4';
