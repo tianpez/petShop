@@ -25,13 +25,13 @@ try {
         $stmt->execute();
     } elseif ($id_usuario) {
         // Consulta preparada para pedidos de un usuario específico
-        $sql = "SELECT * FROM pedidos WHERE id_usuario = :id_usuario ORDER BY fecha_pedido DESC";
+        $sql = "SELECT * FROM pedidos WHERE id_usuario = :id_usuario ORDER BY fecha DESC";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':id_usuario', $id_usuario, PDO::PARAM_INT);
         $stmt->execute();
     } else {
         // Consulta preparada para todos los pedidos
-        $sql = "SELECT *  FROM pedidos order by fecha_pedido desc";
+        $sql = "SELECT *  FROM pedidos order by fecha DESC";
         $stmt = $pdo->prepare($sql);
         $stmt->execute();
     }

@@ -25,8 +25,6 @@
                 <tr>
                     <th>Nombre</th>
                     <th>Email</th>
-                    <th>Telefono</th>
-                    <th>Direccion</th>
                     <th>Rol</th>
                     <th>Fecha Registro</th>
                     <th>Editar</th>
@@ -43,8 +41,6 @@
                         <tr>
                             <td><?php echo $item->getNombre() ?></td>
                             <td><?php echo $item->getEmail() ?></td>
-                            <td><?php echo $item->getTelefono() ?></td>
-                            <td><?php echo $item->getDireccion() ?></td>
                             <td>
                              <?php echo $item->getRol() ?>
 

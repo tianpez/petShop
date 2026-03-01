@@ -84,7 +84,7 @@ class UsuarioModel
     // ---------------------
     public function autenticar($email, $password): bool
     {
-        $password_hash = hash("sha512", $password);
+        $password_hash = hash("sha256", $password);
 
         $q = $this->db->prepare("SELECT * FROM USUARIOS WHERE email = ? AND password = ?");
         $q->bindParam(1, $email);
@@ -120,8 +120,6 @@ class UsuarioModel
             $q->bindParam(1, $this->nombre);
             $q->bindParam(2, $this->email);
             $q->bindParam(3, hash("sha512", $this->password));
-            $q->bindParam(4, $this->telefono);
-            $q->bindParam(5, $this->direccion);
             $q->bindParam(6, $this->rol);
             $q->bindParam(7, $this->fecha_registro);
             $q->bindParam(8, $this->id_usuario);
@@ -132,8 +130,6 @@ class UsuarioModel
             $q->bindParam(1, $this->nombre);
             $q->bindParam(2, $this->email);
             $q->bindParam(3, hash("sha512", $this->password));
-            $q->bindParam(4, $this->telefono);
-            $q->bindParam(5, $this->direccion);
             $q->bindParam(6, $this->rol);
             $q->bindParam(7, date("Y-m-d H:i:s"));
             return $q->execute();

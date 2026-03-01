@@ -2,7 +2,7 @@
     <hr>
     <p>
         Realizado con fines educativos | 
-        <span class="firma-marca">Sebastián López</span><br>
+        <span class="firma-marca"></span><br>
         2025
     </p>
 

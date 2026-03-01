@@ -18,10 +18,10 @@ try {
 
     $sql = "
         SELECT 
-            DATE_FORMAT(fecha_pedido, '%Y-%m') AS `year_month`,
+            DATE_FORMAT(fecha, '%Y-%m') AS `year_month`,
             SUM(total) AS ingresos
         FROM pedidos
-        WHERE fecha_pedido >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
+        WHERE fecha >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
         GROUP BY `year_month`
         ORDER BY `year_month`
     ";

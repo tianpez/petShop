@@ -7,7 +7,7 @@ Auth::checkAdminApi();
 try {
     $sql = "SELECT COALESCE(cp.nombre, 'Sin categoría') AS categoria,
                    SUM(dp.cantidad * dp.precio_unitario) AS ventas
-            FROM detalle_pedido dp
+            FROM pedido_detalle dp
             JOIN productos p ON dp.id_producto = p.id_producto
             LEFT JOIN categorias_productos cp ON p.id_categoria = cp.id_categoria
             GROUP BY cp.id_categoria, cp.nombre

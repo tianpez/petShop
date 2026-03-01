@@ -14,6 +14,7 @@ class ProductoAutoModel
     private $descripcion;
     private $precio;
     private $stock;
+    private $identificador;
     private $imagen;
     private $activo;
 
@@ -37,6 +38,17 @@ class ProductoAutoModel
     public function getNombre()
     {
         return $this->nombre;
+    }
+
+    public function getIdentificador()
+    {
+        return $this->identificador;
+    }
+
+    public function setIdentificador($identificador)
+    {
+        $this->identificador = $identificador;
+        return $this;
     }
 
     public function getMarca()
@@ -165,7 +177,7 @@ class ProductoAutoModel
     {
         if (!isset($this->id_producto)) {
             $consulta = $this->db->prepare(
-                "INSERT INTO productos(nombre, id_categoria, marca, descripcion, precio, stock, imagen, activo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                "INSERT INTO productos(nombre, id_categoria, marca, descripcion, precio, stock, activo) VALUES (?, ?, ?, ?, ?, ?, ?)"
             );
             $consulta->bindParam(1, $this->nombre);
             $consulta->bindParam(2, $this->id_categoria);
@@ -173,13 +185,14 @@ class ProductoAutoModel
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
             $consulta->bindParam(6, $this->stock);
-            $consulta->bindParam(7, $this->imagen);
+            // $consulta->bindParam(7, $this->imagen);
+                // Si no se ha proporcionado una imagen, se asigna un valor nulo
             $consulta->bindParam(8, $this->activo);
 
             $consulta->execute();
         } else {
             $consulta = $this->db->prepare(
-                "UPDATE productos SET nombre=?, id_categoria=?, marca=?, descripcion=?, precio=?, stock=?, imagen=?, activo=? WHERE id_producto=?"
+                "UPDATE productos SET nombre=?, id_categoria=?, marca=?, descripcion=?, precio=?, stock=?, identificador=?, activo=? WHERE id_producto=?"
             );
             $consulta->bindParam(1, $this->nombre);
             $consulta->bindParam(2, $this->id_categoria);
@@ -187,7 +200,8 @@ class ProductoAutoModel
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
             $consulta->bindParam(6, $this->stock);
-            $consulta->bindParam(7, $this->imagen);
+            $consulta->bindParam(7, $this->identificador);
+            // $consulta->bindParam(7, $this->imagen);
             $consulta->bindParam(8, $this->activo);
             $consulta->bindParam(9, $this->id_producto);
 

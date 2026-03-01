@@ -11,7 +11,7 @@ USE petshopdb2026;
 -- =====================================================
 
 CREATE TABLE usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     apellido VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
@@ -26,31 +26,31 @@ CREATE TABLE usuarios (
 -- =====================================================
 
 CREATE TABLE info_usuario (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NOT NULL,
+    id_info INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
     telefono VARCHAR(20) NOT NULL,
     direccion VARCHAR(255) NOT NULL,
     ciudad VARCHAR(100) NOT NULL,
     provincia VARCHAR(100) NOT NULL,
     codigo_postal VARCHAR(10) NOT NULL,
     pais VARCHAR(100) DEFAULT 'España',
-    UNIQUE (usuario_id),
-    CONSTRAINT fk_info_usuario FOREIGN KEY (usuario_id)
-        REFERENCES usuarios(id) ON DELETE CASCADE
+    UNIQUE (id_usuario),
+    CONSTRAINT fk_info_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 );
 
 -- =====================================================
 -- TABLA CATEGORIAS
 -- =====================================================
 
-CREATE TABLE categorias (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE categorias_especies (
+    id_categoria_especie INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE
 );
 
 
 CREATE TABLE categorias_productos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_categoria_producto INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
     descripcion TEXT
 );
@@ -60,7 +60,7 @@ CREATE TABLE categorias_productos (
 -- =====================================================
 
 CREATE TABLE categorias_servicios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_categoria_servicio INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
    activo TINYINT DEFAULT 1,
     descripcion TEXT
@@ -71,17 +71,18 @@ CREATE TABLE categorias_servicios (
 -- =====================================================
 
 CREATE TABLE productos (
-    producto_id INT AUTO_INCREMENT PRIMARY KEY,
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(150) NOT NULL,
+    marca VARCHAR(50) NOT NULL,
     descripcion TEXT,
     precio DECIMAL(10,2) NOT NULL,
     stock INT NOT NULL DEFAULT 0,
     identificador VARCHAR(50) NOT NULL UNIQUE,
-    categoria_id INT,
+    id_categoria_producto INT,
     fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
     activo TINYINT DEFAULT 1,
-    CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id)
-        REFERENCES categorias(id) ON DELETE SET NULL
+    CONSTRAINT fk_producto_categoria FOREIGN KEY (id_categoria_producto)
+        REFERENCES categorias_productos(id_categoria_producto) ON DELETE SET NULL
 );
 
 -- =====================================================
@@ -89,13 +90,13 @@ CREATE TABLE productos (
 -- =====================================================
 
 CREATE TABLE pedidos (
-    pedido_id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NOT NULL,
+    id_pedido INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
     total DECIMAL(10,2) DEFAULT 0,
     estado ENUM('pendiente','pagado','enviado','cancelado') DEFAULT 'pendiente',
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id)
-        REFERENCES usuarios(id) ON DELETE CASCADE
+    CONSTRAINT fk_pedido_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -104,15 +105,46 @@ CREATE TABLE pedidos (
 
 CREATE TABLE pedido_detalle (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    pedido_id INT NOT NULL,
-    producto_id INT NOT NULL,
+    id_pedido INT NOT NULL,
+    id_producto INT NOT NULL,
     cantidad INT NOT NULL,
     precio_unitario DECIMAL(10,2) NOT NULL,
     subtotal DECIMAL(10,2) NOT NULL,
-    CONSTRAINT fk_detalle_pedido FOREIGN KEY (pedido_id)
-        REFERENCES pedidos(pedido_id) ON DELETE CASCADE,
-    CONSTRAINT fk_detalle_producto FOREIGN KEY (producto_id)
-        REFERENCES productos(producto_id) ON DELETE CASCADE
+    CONSTRAINT fk_detalle_pedido FOREIGN KEY (id_pedido)
+        REFERENCES pedidos(id_pedido) ON DELETE CASCADE,
+    CONSTRAINT fk_detalle_producto FOREIGN KEY (id_producto)
+        REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+-- =====================================================
+-- TABLA SERVICIOS
+-- =====================================================
+
+CREATE TABLE servicios ( 
+    id_servicio INT AUTO_INCREMENT PRIMARY KEY, 
+    id_categoria_servicio INT NOT NULL, 
+    nombre VARCHAR(150) NOT NULL, 
+    descripcion TEXT, 
+    precio DECIMAL(10,2) NOT NULL, 
+    duracion_min INT DEFAULT 30, 
+    activo TINYINT(1) DEFAULT 1, 
+    CONSTRAINT fk_servicio_categoria 
+        FOREIGN KEY (id_categoria_servicio) 
+        REFERENCES categorias_servicios(id_categoria_servicio) 
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE reservas_servicios ( 
+    id_reserva INT AUTO_INCREMENT PRIMARY KEY, 
+    id_usuario INT NOT NULL, 
+    id_mascota INT, 
+    id_servicio INT NOT NULL, 
+    fecha_inicio DATETIME NOT NULL, 
+    fecha_fin DATETIME, 
+    estado ENUM('pendiente','confirmada','completada','cancelada') DEFAULT 'pendiente', 
+    notas TEXT, 
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,  
+    FOREIGN KEY (id_servicio) REFERENCES servicios(id_servicio) ON DELETE RESTRICT 
 );
 
 -- =====================================================
@@ -120,32 +152,34 @@ CREATE TABLE pedido_detalle (
 -- =====================================================
 
 CREATE TABLE favoritos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NOT NULL,
-    producto_id INT NOT NULL,
+    id_favorito INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_producto INT NOT NULL,
     fecha_agregado DATETIME DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_favorito (usuario_id, producto_id),
-    CONSTRAINT fk_favoritos_usuario FOREIGN KEY (usuario_id)
-        REFERENCES usuarios(id) ON DELETE CASCADE,
-    CONSTRAINT fk_favoritos_producto FOREIGN KEY (producto_id)
-        REFERENCES productos(producto_id) ON DELETE CASCADE
+    UNIQUE KEY unique_favorito (id_usuario, id_producto),
+    CONSTRAINT fk_favoritos_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_favoritos_producto FOREIGN KEY (id_producto)
+        REFERENCES productos(id_producto) ON DELETE CASCADE
 );
+
+
 
 -- =====================================================
 -- TABLA CARRITO
 -- =====================================================
 
 CREATE TABLE carrito (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NOT NULL,
-    producto_id INT NOT NULL,
+    id_carrito INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_producto INT NOT NULL,
     cantidad INT NOT NULL DEFAULT 1,
     fecha_agregado DATETIME DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_carrito (usuario_id, producto_id),
-    CONSTRAINT fk_carrito_usuario FOREIGN KEY (usuario_id)
-        REFERENCES usuarios(id) ON DELETE CASCADE,
-    CONSTRAINT fk_carrito_producto FOREIGN KEY (producto_id)
-        REFERENCES productos(producto_id) ON DELETE CASCADE
+    UNIQUE KEY unique_carrito (id_usuario, id_producto),
+    CONSTRAINT fk_carrito_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_carrito_producto FOREIGN KEY (id_producto)
+        REFERENCES productos(id_producto) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -153,17 +187,17 @@ CREATE TABLE carrito (
 -- =====================================================
 
 CREATE TABLE valoraciones (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NOT NULL,
-    producto_id INT NOT NULL,
+    id_valoracion INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_producto INT NOT NULL,
     puntuacion INT NOT NULL CHECK (puntuacion BETWEEN 1 AND 5),
     comentario TEXT,
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_valoracion (usuario_id, producto_id),
-    CONSTRAINT fk_valoracion_usuario FOREIGN KEY (usuario_id)
-        REFERENCES usuarios(id) ON DELETE CASCADE,
-    CONSTRAINT fk_valoracion_producto FOREIGN KEY (producto_id)
-        REFERENCES productos(producto_id) ON DELETE CASCADE
+    UNIQUE KEY unique_valoracion (id_usuario, id_producto),
+    CONSTRAINT fk_valoracion_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_valoracion_producto FOREIGN KEY (id_producto)
+        REFERENCES productos(id_producto) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -177,13 +211,13 @@ CREATE TABLE valoraciones (
 -- =====================================================
 
 CREATE TABLE historial_stock (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    producto_id INT NOT NULL,
+    id_historial INT AUTO_INCREMENT PRIMARY KEY,
+    id_producto INT NOT NULL,
     cantidad_anterior INT NOT NULL,
     cantidad_nueva INT NOT NULL,
     fecha_cambio DATETIME DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_historial_producto FOREIGN KEY (producto_id)
-        REFERENCES productos(producto_id) ON DELETE CASCADE
+    CONSTRAINT fk_historial_producto FOREIGN KEY (id_producto)
+        REFERENCES productos(id_producto) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -197,8 +231,8 @@ AFTER UPDATE ON productos
 FOR EACH ROW
 BEGIN
     IF NEW.stock <> OLD.stock THEN
-        INSERT INTO historial_stock (producto_id, cantidad_anterior, cantidad_nueva)
-        VALUES (NEW.producto_id, OLD.stock, NEW.stock);
+        INSERT INTO historial_stock (id_producto, cantidad_anterior, cantidad_nueva)
+        VALUES (NEW.id_producto, OLD.stock, NEW.stock);
     END IF;
 END$$
 
@@ -212,7 +246,7 @@ DELIMITER ;
 -- =====================================================
 -- =====================================================
 
-INSERT INTO categorias (nombre) VALUES
+INSERT INTO categorias_especies (nombre) VALUES
 ('Perros'),
 ('Gatos'),
 ('Aves'),
@@ -227,14 +261,14 @@ INSERT INTO usuarios (nombre, email, password, rol, activo) VALUES
 ('Maria Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), 'cliente', 1),
 ('Carlos Martinez', 'carlos.martinez@example,com', SHA2('carlosPass', 256), 'cliente', 1);
 
-INSERT INTO productos (nombre, descripcion, precio, stock, identificador, categoria_id,activo) VALUES
-('Pienso Premium Perro 10kg', 'Alimento premium para perros adultos.', 49.99, 50, 'DOG-001', 1, 1),
-('Juguete Mordedor Resistente', 'Mordedor de alta resistencia.', 9.99, 100, 'DOG-002', 1, 1),
-('Arena para Gato 5kg', 'Arena absorbente y sin olor.', 12.50, 80, 'CAT-001', 2, 1),
-('Rascador para Gato', 'Rascador con plataforma superior.', 39.99, 30, 'CAT-002', 2, 1),
-('Jaula para Pájaros', 'Jaula amplia con accesorios incluidos.', 59.90, 20, 'BIRD-001', 3, 1),
-('Pecera Acuario 100L', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, 1),
-('Comedero Automático para Mascotas', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1);
+INSERT INTO productos (nombre, marca, descripcion, precio, stock, identificador, id_categoria_producto,activo) VALUES
+('Pienso Premium Perro 10kg', 'Petfree', 'Alimento premium para perros adultos.', 49.99, 50, 'DOG-001', 1, 1),
+('Juguete Mordedor Resistente', 'MascotPlay', 'Mordedor de alta resistencia.', 9.99, 100, 'DOG-002', 1, 1),
+('Arena para Gato 5kg', 'MuyOn', 'Arena absorbente y sin olor.', 12.50, 80, 'CAT-001', 2, 1),
+('Rascador para Gato', 'Miau', 'Rascador con plataforma superior.', 39.99, 30, 'CAT-002', 2, 1),
+('Jaula para Pájaros', 'Eureka', 'Jaula amplia con accesorios incluidos.', 59.90, 20, 'BIRD-001', 3, 1),
+('Pecera Acuario 100L', 'AquaLife', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, 1),
+('Comedero Automático para Mascotas', 'PetFeeder', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1);
 INSERT INTO categorias_productos (nombre, descripcion) VALUES
 ('Alimentos', 'Productos alimenticios para mascotas.'),
 ('Juguetes', 'Juguetes para el entretenimiento de las mascotas.'),
@@ -246,7 +280,13 @@ INSERT INTO categorias_servicios (nombre, activo, descripcion) VALUES
 ('Adiestramiento', 1, 'Servicios de adiestramiento para mascotas.'),
 ('Guardería', 1, 'Servicios de guardería para mascotas.');
 
-INSERT INTO pedidos (pedido_id,usuario_id, total, estado, fecha) VALUES 
+
+
+INSERT INTO servicios (id_categoria_servicio, nombre, descripcion, precio, duracion_min, activo) VALUES (1, 'Consulta General', 'Revisión médica básica', 30.00, 30, TRUE), (2, 'Corte de Pelo', 'Corte y estilizado', 45.00, 60, TRUE), (3, 'Guardería Diurna', 'Cuidado durante el día', 20.00, 480, TRUE), (4, 'Clase de Obediencia', 'Entrenamiento básico', 25.00, 60, TRUE), (5, 'Transporte Local', 'Traslado dentro de la ciudad', 15.00, 30, TRUE), (1, 'Vacunación', 'Vacunas esenciales para mascotas', 50.00, 45, TRUE), (2, 'Baño Completo', 'Baño con productos especiales', 35.00, 45, TRUE), (3, 'Guardería Nocturna', 'Cuidado durante la noche', 40.00, 720, TRUE), (4, 'Entrenamiento Avanzado', 'Técnicas avanzadas de adiestramiento', 40.00, 90, TRUE), (1, 'Desparasitación', 'Tratamiento antiparasitario', 25.00, 30, TRUE), (1, 'Chequeo Dental', 'Limpieza y revisión dental', 60.00, 60, TRUE);
+
+INSERT INTO reservas_servicios (id_usuario, id_mascota, id_servicio, fecha_inicio, fecha_fin, estado, notas) VALUES (1, 1, 1, '2025-12-20 10:00:00', '2025-12-20 10:30:00', 'pendiente', 'Primera reserva de prueba'), (2, 2, 2, '2025-12-21 11:00:00', '2025-12-21 12:00:00', 'confirmada', 'Corte de pelo para mascota'), (3, 3, 3, '2025-12-22 09:30:00', '2025-12-22 17:30:00', 'completada', 'Guardería diurna'), (4, 4, 4, '2025-12-23 14:00:00', '2025-12-23 15:00:00', 'pendiente', 'Clase de obediencia básica'), (5, 5, 5, '2025-12-24 08:00:00', '2025-12-24 08:30:00', 'cancelada', 'Transporte local'), (6, 6, 6, '2025-12-25 10:00:00', '2025-12-25 10:45:00', 'pendiente', 'Vacunación anual'), (1, 1, 7, '2025-12-26 09:00:00', '2025-12-26 09:45:00', 'confirmada', 'Baño completo'), (2, 2, 8, '2025-12-27 20:00:00', '2025-12-28 08:00:00', 'pendiente', 'Guardería nocturna'), (3, 3, 9, '2025-12-28 15:00:00', '2025-12-28 16:30:00', 'confirmada', 'Entrenamiento avanzado'), (4, 4, 10, '2025-12-29 10:00:00', '2025-12-29 10:30:00', 'pendiente', 'Desparasitación');
+
+INSERT INTO pedidos (id_pedido,id_usuario, total, estado, fecha) VALUES 
 (1, 2, 69.97, 'pendiente', '2025-12-01 09:00:00'),
 (2, 1, 125.20, 'pendiente','2025-12-01 10:00:00'),
 (3, 2, 12.50, 'pagado', '2025-12-02 14:30:00'),
@@ -254,7 +294,7 @@ INSERT INTO pedidos (pedido_id,usuario_id, total, estado, fecha) VALUES
 (5, 4, 59.90, 'cancelado', '2025-12-04 16:45:00');
 
 
-INSERT INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario, subtotal) VALUES
+INSERT INTO pedido_detalle (id_pedido, id_producto, cantidad, precio_unitario, subtotal) VALUES
 (1, 1, 1, 49.99, 49.99),
 (1, 2, 2, 9.99, 19.98),
 (2, 3, 1, 12.50, 12.50),
@@ -264,7 +304,7 @@ INSERT INTO pedido_detalle (pedido_id, producto_id, cantidad, precio_unitario, s
 
 
 
-INSERT INTO favoritos (usuario_id, producto_id) VALUES
+INSERT INTO favoritos (id_usuario, id_producto) VALUES
 (2, 1),
 (2, 2),
 (2, 3),
@@ -272,11 +312,11 @@ INSERT INTO favoritos (usuario_id, producto_id) VALUES
 (3, 2);
 
 
-INSERT INTO carrito (usuario_id, producto_id, cantidad) VALUES
+INSERT INTO carrito (id_usuario, id_producto, cantidad) VALUES
 (2, 4, 1);
 
 
-INSERT INTO info_usuario (usuario_id, telefono,direccion, ciudad, provincia, codigo_postal,pais) VALUES
+INSERT INTO info_usuario (id_usuario, telefono,direccion, ciudad, provincia, codigo_postal,pais) VALUES
 (2, '667885451', 'Calle Mayor 12', 'Murcia', 'Murcia', '30001', 'España'),
 (3, '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España'),
 (4, '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España');

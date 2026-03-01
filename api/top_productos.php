@@ -6,7 +6,7 @@ Auth::checkAdminApi();
 
 try {
     $sql = "SELECT p.id_producto, p.nombre, p.marca, SUM(dp.cantidad) AS total_vendido
-            FROM detalle_pedido dp
+            FROM pedido_detalle dp
             JOIN productos p ON dp.id_producto = p.id_producto
             GROUP BY p.id_producto, p.nombre, p.marca
             ORDER BY total_vendido DESC

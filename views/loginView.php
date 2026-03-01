@@ -15,6 +15,7 @@
 				<a href="index.php?controlador=App&accion=home"><img src="images/logo.png" alt="Logo Pet Shop" class="img-responsive center-block" /></a>
 				</br>
 				<h2>Pet Shop</h2>
+				<p>¡Bienvenido a Pet Shop! Inicia sesión<p></p>
 			</div>
 		</div>
 		<div class="row">
@@ -27,7 +28,7 @@
 
 					<?php echo isset($errores["login"]) ? "*" : "" ?>
 					<div class="form-group">
-						<label for="login">Login</label>
+						<label for="login">Email</label>
 						<input class="form-control" type="email" name="email">
 					</div>
 					</br>
