@@ -102,10 +102,12 @@ class CategoriaServicioController
   public function editar()
   {
     require_once "models/CategoriaServicioModel.php";
+    require_once "models/ServicioModel.php";
     $errores = [];
 
     $categoriaServicios = new CategoriaServicioModel();
     $categoriaServicioItem = $categoriaServicios->getById($_REQUEST["id_categoria_servicio"]);
+    $servicios = (new ServicioModel())->getByIdCategoriaServicio($_REQUEST["id_categoria_servicio"]);
 
     if ($categoriaServicioItem == null) {
       $this->view->show("errorView.php", ["error" => "No existe la categoría solicitada."]);
@@ -144,6 +146,7 @@ class CategoriaServicioController
     $this->view->show("admin/categoriaServicioEditarView.php", [
       "categoria" => $categoriaServicioItem,
       "errores" => $errores,
+      "servicios" => $servicios,
     ]);
   }
 

@@ -8,11 +8,11 @@ class UsuarioModel
 
     private $id_usuario;
     private $nombre;
+    private $apellido;
     private $email;
     private $password;
-    private $telefono;
-    private $direccion;
     private $rol;
+    private $activo;
     private $fecha_registro;
 
     public function __construct()
@@ -25,10 +25,9 @@ class UsuarioModel
     // ---------------------
     public function getIdUsuario() { return $this->id_usuario; }
     public function getNombre() { return $this->nombre; }
+    public function getApellido() { return $this->apellido; }
     public function getEmail() { return $this->email; }
     public function getPassword() { return $this->password; }
-    public function getTelefono() { return $this->telefono; }
-    public function getDireccion() { return $this->direccion; }
     public function getRol() { return $this->rol; }
     public function getFechaRegistro() { return $this->fecha_registro; }
 
@@ -37,10 +36,10 @@ class UsuarioModel
     // ---------------------
     public function setIdUsuario($v) { $this->id_usuario = $v; }
     public function setNombre($v) { $this->nombre = $v; }
+    public function setApellido($v) { $this->apellido = $v; }
     public function setEmail($v) { $this->email = $v; }
     public function setPassword($v) { $this->password = $v; }
-    public function setTelefono($v) { $this->telefono = $v; }
-    public function setDireccion($v) { $this->direccion = $v; }
+    public function setActivo($v) { $this->activo = $v; }
     public function setRol($v) { $this->rol = $v; }
     public function setFechaRegistro($v) { $this->fecha_registro = $v; }
 
@@ -85,7 +84,7 @@ class UsuarioModel
     // ---------------------
     public function autenticar($email, $password): bool
     {
-        $password_hash = hash("sha512", $password);
+        $password_hash = hash("sha256", $password);
 
         $q = $this->db->prepare("SELECT * FROM USUARIOS WHERE email = ? AND password = ?");
         $q->bindParam(1, $email);
@@ -94,4 +93,49 @@ class UsuarioModel
 
         return $q->fetch() ? true : false;
     }
+
+
+
+
+    // ---------------------
+    // COMPROBAR EMAIL
+    // ---------------------
+    public function comprobarEmail($email): bool
+    {
+        $q = $this->db->prepare("SELECT * FROM USUARIOS WHERE email = ?");
+        $q->bindParam(1, $email);
+        $q->execute();
+
+        return $q->fetch() ? true : false;
+    }
+
+    // ---------------------
+    // GUARDAR (INSERTAR O ACTUALIZAR)
+    // ---------------------
+    public function save()
+    {
+        if (isset($this->id_usuario)) {
+            // UPDATE
+            $q = $this->db->prepare("UPDATE USUARIOS SET nombre = ?, email = ?, password = ?, telefono = ?, direccion = ?, rol = ?, fecha_registro = ? WHERE id_usuario = ?");
+            $q->bindParam(1, $this->nombre);
+            $q->bindParam(2, $this->email);
+            $q->bindParam(3, hash("sha512", $this->password));
+            $q->bindParam(6, $this->rol);
+            $q->bindParam(7, $this->fecha_registro);
+            $q->bindParam(8, $this->id_usuario);
+            return $q->execute();
+        } else {
+            // INSERT
+            $q = $this->db->prepare("INSERT INTO USUARIOS (nombre, email, password, telefono, direccion, rol, fecha_registro) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            $q->bindParam(1, $this->nombre);
+            $q->bindParam(2, $this->email);
+            $q->bindParam(3, hash("sha512", $this->password));
+            $q->bindParam(6, $this->rol);
+            $q->bindParam(7, date("Y-m-d H:i:s"));
+            return $q->execute();
+        }
+    }
+
 }
+
+

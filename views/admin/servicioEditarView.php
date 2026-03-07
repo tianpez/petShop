@@ -36,7 +36,7 @@
 				</div>
 				<div class="col form-check mt-4">
 					<label for="activo">Activo</label>
-					<input type="checkbox" class="form-check-input" name="activo" value="1" checked>
+					<input type="checkbox" class="form-check-input" name="activo" <?php echo $servicio->getActivo() ? 'checked' : ''; ?>>
 				</div>
 			</div>
 

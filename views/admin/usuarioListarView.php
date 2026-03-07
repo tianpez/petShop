@@ -10,7 +10,7 @@
                 <h2>Listado de Usuarios</h2>
             </div>
             <div class="ms-auto sub">
-                <a class="btn-submenu" href="index.php?controlador=Usuario&accion=nuevo" class="btn btn-success">
+                <a class="btn-submenu" href="index.php?controlador=Usuario&accion=nuevo">
                     <i class="fa-solid fa-square-plus"></i>Nuevo</a>
                 <a class="btn-submenu" type="submit">
                     <i class="fa-solid fa-floppy-disk"></i>Guardar
@@ -25,8 +25,6 @@
                 <tr>
                     <th>Nombre</th>
                     <th>Email</th>
-                    <th>Telefono</th>
-                    <th>Direccion</th>
                     <th>Rol</th>
                     <th>Fecha Registro</th>
                     <th>Editar</th>
@@ -43,8 +41,6 @@
                         <tr>
                             <td><?php echo $item->getNombre() ?></td>
                             <td><?php echo $item->getEmail() ?></td>
-                            <td><?php echo $item->getTelefono() ?></td>
-                            <td><?php echo $item->getDireccion() ?></td>
                             <td>
                              <?php echo $item->getRol() ?>
 

@@ -3,13 +3,14 @@
 <?php include_once __DIR__ . "/../common/header.php"; ?>
  <body>
      <?php include_once __DIR__ . "/menuAdmView.php"; ?>
- 
+ <div class="container-fluid">
         <div class="container d-flex flex-row">
+               
             <div>
                 <h2>Listado de Categorias</h2>
             </div>
             <div class="ms-auto">
-                <a class="btn-submenu" href="index.php?controlador=Categoria&accion=nuevo" class="btn btn-success">
+                <a class="btn-submenu" href="index.php?controlador=Categoria&accion=nuevo">
                     <i class="fa-solid fa-square-plus"></i>Nuevo</a>
               
             </div>
@@ -56,6 +57,7 @@
          </tbody>
      </table>
      <!-- Incluimos el pie de la página -->
+     </div>
      </div>
      <?php include_once(__DIR__ . "/../common/footer.php"); ?>
 

@@ -51,7 +51,7 @@ $routes = [
 $request = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 // Quitar subcarpeta si el proyecto no está en la raíz (opcional)
-$baseFolder = '/petShopdb'; // ← cámbialo si está en una carpeta diferente
+$baseFolder = '/petShopdb2026'; // ← cámbialo si está en una carpeta diferente
 if (strpos($request, $baseFolder) === 0) {
     $request = substr($request, strlen($baseFolder));
 }

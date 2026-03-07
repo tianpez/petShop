@@ -16,12 +16,14 @@
     <div class="card-container-servicio">
 
       <?php foreach ($servicios as $servicio): ?>
+        <?php if ($servicio->getActivo()): ?>
         <div class="servicio-card"
           data-servicio-id="<?= $servicio->getId() ?>">
           <h6><?= htmlspecialchars($servicio->getNombre()) ?></h6>
           <p><?= htmlspecialchars($servicio->getDescripcion()) ?></p>
           <strong>$<?= htmlspecialchars($servicio->getPrecio()) ?></strong>
         </div>
+      <?php endif; ?>
       <?php endforeach; ?>
 
     </div>

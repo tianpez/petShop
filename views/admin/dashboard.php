@@ -5,7 +5,7 @@
     <!-- KPIs -->
     <div class="row g-3 mb-3">
       <div class="col-md-3">
-        <a href="index.php?controlador=Usuario&accion=listar" class="text-decoration-none">
+        <a href="index.php?controlador=Usuario&accion=listarUsuariosAdmin" class="text-decoration-none">
           <div class="card p-3 div-dash">
             <div class="kpi" id="kpi-usuarios">—</div>
             <div class="kpi-sub">Usuarios registrados</div>

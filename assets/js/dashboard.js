@@ -126,7 +126,8 @@ async function loadTopProductos() {
 // Carga productos con stock bajo <  5
 // ---------------------------------------------------
 
-async function loadStockBajo(threshold = 5) {
+// async function loadStockBajo(threshold = 5)
+async function loadStockBajo(threshold = 10){
     const data = await safeFetch(`api/stock_bajo.php?t=${threshold}`) ?? [];
     const tbody = document.getElementById('tblStockBajo');
     tbody.innerHTML = '';
@@ -136,6 +137,7 @@ async function loadStockBajo(threshold = 5) {
             
             <td>${row.nombre}</td>
             <td>${row.marca}</td>
+            <td>${row.identificador}</td>
             <td class="text-end">${fmtInt(row.stock)}</td>`;
         tbody.appendChild(tr);
     });

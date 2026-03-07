@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="navbar-header">
             <a class="navbar-brand" href="index.php?controlador=App&accion=homeAdmin">petSHOP</a>
-            <ul class="nav navbar-nav justify-content-end menu-iconos">
+            <ul class="nav navbar-nav menu-iconos">
                 <li class="nav-item">
                     <a class="btn-menu" href="index.php?controlador=ProductoAuto&accion=listar">
                         <i class="fa-solid fa-box-open"></i> Listar Productos

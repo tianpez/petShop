@@ -43,11 +43,10 @@ body {
     border-radius: 8px;
     text-decoration: none;
     font-weight: 500;
-    border: 2px solid transparent;
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: 0.25s ease;
+    /* transition: 0.25s ease; */
 }
 
 
@@ -360,7 +359,7 @@ body {
   .card { box-shadow:0 2px 6px rgba(0,0,0,0.06); }
   .div-dash:hover { box-shadow:var(--shadow-hover); transform: translateY(-2px);transition: 0.25s ease; }
     .kpi { font-size:1.6rem; font-weight:700; }
-    .kpi-sub { color:#6b7280; }
+    .kpi-sub { color:var(--clr-primary); }
     .chart-wrap { height:320px; }
    
    
@@ -392,3 +391,4 @@ body {
         margin-bottom: 1rem;
     }
 }
+

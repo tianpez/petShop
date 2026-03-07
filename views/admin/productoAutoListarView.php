@@ -9,9 +9,9 @@
                 <h2>Listado de Productos</h2>
             </div>
         <div class="ms-auto">
-                <a class="btn-submenu" href="index.php?controlador=ProductoAuto&accion=nuevo" class="btn btn-success">
+                <a class="btn-submenu" href="index.php?controlador=ProductoAuto&accion=nuevo">
                     <i class="fa-solid fa-square-plus"></i>Nuevo</a>
-                <a class="btn-submenu" type="submit">
+                <a class="btn-submenu" type="submit" >
                     <i class="fa-solid fa-floppy-disk"></i>Guardar
                 </a>
             </div>

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../models/UsuarioModel.php';
+
+require_once __DIR__ . "/_config.php";
+require_once __DIR__ . "/../libs/SPDO.php";
+require_once __DIR__ . "/../models/UsuarioModel.php";
 session_start();
 header('Content-Type: application/json');
 
