@@ -16,27 +16,15 @@ CREATE TABLE usuarios (
     apellido VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
+    telefono VARCHAR(20),
+    direccion VARCHAR(255),
+    ciudad VARCHAR(100),
+    provincia VARCHAR(100),
+    codigo_postal VARCHAR(10),
+    pais VARCHAR(100) DEFAULT 'España',
     rol ENUM('admin','cliente') DEFAULT 'cliente',
     activo TINYINT DEFAULT 1,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-
--- =====================================================
--- TABLA INFO_USUARIO
--- =====================================================
-
-CREATE TABLE info_usuario (
-    id_info INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    telefono VARCHAR(20) NOT NULL,
-    direccion VARCHAR(255) NOT NULL,
-    ciudad VARCHAR(100) NOT NULL,
-    provincia VARCHAR(100) NOT NULL,
-    codigo_postal VARCHAR(10) NOT NULL,
-    pais VARCHAR(100) DEFAULT 'España',
-    UNIQUE (id_usuario),
-    CONSTRAINT fk_info_usuario FOREIGN KEY (id_usuario)
-        REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -251,11 +239,11 @@ INSERT INTO categorias_especies (nombre) VALUES
 ('Peces'),
 ('Accesorios');
 
-INSERT INTO usuarios (nombre, apellido, email, password, rol, activo) VALUES
-('Admin', 'Petshop', 'admin@petshop.com', SHA2('admiN', 256), 'admin', 1),
-('Sebastian', 'Lopez', 'sebastian@petshop.com', SHA2('123456', 256), 'admin', 1),
-('Maria', 'Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), 'cliente', 1),
-('Carlos', 'Martinez', 'carlos.martinez@example.com', SHA2('carlosPass', 256), 'cliente', 1);
+INSERT INTO usuarios (nombre, apellido, email, password, telefono, direccion, ciudad, provincia, codigo_postal, pais, rol, activo) VALUES
+('Admin', 'Petshop', 'admin@petshop.com', SHA2('admiN', 256), NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
+('Sebastian', 'Lopez', 'sebastian@petshop.com', SHA2('123456', 256), NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
+('Maria', 'Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España', 'cliente', 1),
+('Carlos', 'Martinez', 'carlos.martinez@example.com', SHA2('carlosPass', 256), '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España', 'cliente', 1);
 
 INSERT INTO categorias_productos (nombre, descripcion) VALUES
 ('Alimentos', 'Productos alimenticios para mascotas.'),
@@ -332,8 +320,3 @@ INSERT INTO favoritos (id_usuario, id_producto) VALUES
 
 INSERT INTO carrito (id_usuario, id_producto, cantidad) VALUES
 (2, 4, 1);
-
-INSERT INTO info_usuario (id_usuario, telefono, direccion, ciudad, provincia, codigo_postal, pais) VALUES
-(2, '667885451', 'Calle Mayor 12', 'Murcia', 'Murcia', '30001', 'España'),
-(3, '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España'),
-(4, '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España');
