@@ -1,28 +1,24 @@
 <?php
 require_once "libs/Auth.php";
+
 class UsuarioController
 {
-  // Atributo con el motor de plantillas del microframework
   protected $view;
 
-  // Constructor. Únicamente instancia un objeto View y lo asigna al atributo
   function __construct()
   {
-    //Creamos una instancia de nuestro mini motor de plantillas
     $this->view = new View();
-    // Comprobar si el usuario es admin
     Auth::checkAdmin();
   }
 
+  // ---------------------
+  // LISTAR USUARIOS (ADMIN)
+  // ---------------------
   public function listarUsuariosAdmin()
   {
-    //Incluye el modelo que corresponde
     require "models/UsuarioModel.php";
 
-    //Creamos una instancia de nuestro "modelo"
     $usuarios = new UsuarioModel();
-
-    //Le pedimos al modelo todos los items
     $listado = $usuarios->getAll();
 
     $data["usuarios"] = $listado;
@@ -30,90 +26,82 @@ class UsuarioController
     $this->view->show("admin/usuarioListarView.php", $data);
   }
 
-  // // Método del controlador para crear un nuevo item
+  // ---------------------
+  // NUEVO USUARIO
+  // ---------------------
   public function nuevo()
   {
     require "models/UsuarioModel.php";
     $usuario = new UsuarioModel();
-  
 
     $errores = [];
 
     try {
       if (isset($_REQUEST["submit"])) {
-        // Comprobamos si se ha recibido el nombre
+
+        // Validaciones obligatorias para todos
         if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
           $errores["nombre"] = "* Nombre: debes indicar un nombre.";
         }
         if (!isset($_REQUEST["apellido"]) || empty($_REQUEST["apellido"])) {
           $errores["apellido"] = "* Apellido: es obligatorio el apellido.";
         }
-        if (
-          !isset($_REQUEST["email"]) ||
-          empty($_REQUEST["email"])
-        ) {
-          $errores["email"] =
-            "* Email: es obligatorio el email.";
+        if (!isset($_REQUEST["email"]) || empty($_REQUEST["email"])) {
+          $errores["email"] = "* Email: es obligatorio el email.";
         }
-        if (
-          !isset($_REQUEST["password"]) ||
-          empty($_REQUEST["password"])
-        ) {
-          $errores["password"] =
-            "* Password: es obligatorio el password.";
+        if (!isset($_REQUEST["password"]) || empty($_REQUEST["password"])) {
+          $errores["password"] = "* Password: es obligatorio el password.";
         }
-        if(!isset($_REQUEST["direccion"]) || empty($_REQUEST["direccion"])) {
-          $errores["direccion"] = "* Direccion: es obligatorio el direccion.";
-        }
-
-        if(!isset($_REQUEST["ciudad"]) || empty($_REQUEST["ciudad"])) {
-          $errores["ciudad"] = "* Ciudad: es obligatorio el ciudad.";
-        }
-        if(!isset($_REQUEST["codigo_postal"]) || empty($_REQUEST["codigo_postal"])) {
-          $errores["codigo_postal"] = "* Codigo postal: es obligatorio el codigo postal.";
-        }
-
-
-        if(!isset($_REQUEST["telefono"]) || empty($_REQUEST["telefono"])) {
-          $errores["telefono"] = "* Telefono: es obligatorio el telefono.";
-        }
-      
-        if(!isset($_REQUEST["id_rol"]) || empty($_REQUEST["id_rol"])) {
+        if (!isset($_REQUEST["id_rol"]) || empty($_REQUEST["id_rol"])) {
           $errores["id_rol"] = "* Rol: es obligatorio el rol.";
         }
 
-        if(!isset($_REQUEST["fecha"]) || !is_numeric($_REQUEST["fecha"])) {
-          $errores["fecha"] = "* Fecha: error en el campo fecha o formato no valido.";
+        // Validaciones de domicilio solo para clientes
+        if (isset($_REQUEST["id_rol"]) && $_REQUEST["id_rol"] == "cliente") {
+          if (!isset($_REQUEST["telefono"]) || empty($_REQUEST["telefono"])) {
+            $errores["telefono"] = "* Teléfono: es obligatorio para clientes.";
+          }
+          if (!isset($_REQUEST["direccion"]) || empty($_REQUEST["direccion"])) {
+            $errores["direccion"] = "* Dirección: es obligatorio para clientes.";
+          }
+          if (!isset($_REQUEST["ciudad"]) || empty($_REQUEST["ciudad"])) {
+            $errores["ciudad"] = "* Ciudad: es obligatorio para clientes.";
+          }
+          if (!isset($_REQUEST["provincia"]) || empty($_REQUEST["provincia"])) {
+            $errores["provincia"] = "* Provincia: es obligatorio para clientes.";
+          }
+          if (!isset($_REQUEST["codigo_postal"]) || empty($_REQUEST["codigo_postal"])) {
+            $errores["codigo_postal"] = "* Código postal: es obligatorio para clientes.";
+          }
         }
 
-
-
-   /// uso del metodo comprobarEmail para evitar que se inserte un email que ya existe en la base de datos
+        // Comprobar email duplicado
         if ($usuario->comprobarEmail(trim($_REQUEST["email"]))) {
-          $errores["email"] =
-            "* Email: ya existe ese email en la base de datos.";
+          $errores["email"] = "* Email: ya existe ese email en la base de datos.";
         }
-        // Si no hay errores actualizamos en la BD
+
+        // Si no hay errores, guardamos
         if (empty($errores)) {
           $usuario->setNombre($_REQUEST["nombre"]);
+          $usuario->setApellido($_REQUEST["apellido"]);
           $usuario->setEmail($_REQUEST["email"]);
           $usuario->setPassword($_REQUEST["password"]);
-      
-          $usuario->setDireccion($_REQUEST["direccion"]);
-          $usuario->setCiudad($_REQUEST["ciudad"]);
-          $usuario->setCodigoPostal($_REQUEST["codigo_postal"]);
-              $usuario->setTelefono($_REQUEST["telefono"]);
+          $usuario->setTelefono($_REQUEST["telefono"] ?? null);
+          $usuario->setDireccion($_REQUEST["direccion"] ?? null);
+          $usuario->setCiudad($_REQUEST["ciudad"] ?? null);
+          $usuario->setProvincia($_REQUEST["provincia"] ?? null);
+          $usuario->setCodigoPostal($_REQUEST["codigo_postal"] ?? null);
+          $usuario->setPais($_REQUEST["pais"] ?? "España");
           $usuario->setRol($_REQUEST["id_rol"]);
-          $usuario->setFechaRegistro($_REQUEST["fecha"]);
+
           $usuario->save();
-          // Finalmente llama al método listar para que devuelva vista con listado
-          header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
+
+          header("Location: index.php?controlador=Usuario&accion=listarUsuariosAdmin");
           exit();
         }
       }
 
-      // Si no recibe el item para añadir, devuelve la vista para añadir un nuevo item
-      $this->view->show("admin/UsuarioNuevoView.php", [
+      $this->view->show("admin/usuarioNuevoView.php", [
         "errores" => $errores,
       ]);
     } catch (Exception $e) {
@@ -121,108 +109,106 @@ class UsuarioController
     }
   }
 
-  // // Método que procesa la petición para editar un item
-  // public function editar()
-  // {
-  //   require "models/ServicioModel.php";
-  //   $errores = [];
+  // ---------------------
+  // EDITAR USUARIO
+  // ---------------------
+  public function editar()
+  {
+    require "models/UsuarioModel.php";
+    $errores = [];
 
-  //   $servicio = new ServicioModel();
-  //   // Recuperar el item con el código recibido
-  //   $servicioItem = $servicio->getById($_REQUEST["id_servicio"]);
+    $usuario = new UsuarioModel();
+    $usuarioItem = $usuario->getById($_REQUEST["id_usuario"]);
 
+    if ($usuarioItem == null) {
+      $this->view->show("errorView.php", ["error" => "No existe el usuario."]);
+      return;
+    }
 
-  //   // $data["servicio"] = $servicioItem;
+    if (isset($_REQUEST["submit"])) {
 
+      // Validaciones obligatorias para todos
+      if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
+        $errores["nombre"] = "* Nombre: debes indicar un nombre.";
+      }
+      if (!isset($_REQUEST["apellido"]) || empty($_REQUEST["apellido"])) {
+        $errores["apellido"] = "* Apellido: es obligatorio el apellido.";
+      }
+      if (!isset($_REQUEST["email"]) || empty($_REQUEST["email"])) {
+        $errores["email"] = "* Email: es obligatorio el email.";
+      }
+      if (!isset($_REQUEST["id_rol"]) || empty($_REQUEST["id_rol"])) {
+        $errores["id_rol"] = "* Rol: es obligatorio el rol.";
+      }
 
-  //   if ($servicioItem == null) {
-  //     $this->view->show("errorView.php", ["error" => "No existe codigo"]);
-  //   }
+      // Validaciones de domicilio solo para clientes
+      if (isset($_REQUEST["id_rol"]) && $_REQUEST["id_rol"] == "cliente") {
+        if (!isset($_REQUEST["telefono"]) || empty($_REQUEST["telefono"])) {
+          $errores["telefono"] = "* Teléfono: es obligatorio para clientes.";
+        }
+        if (!isset($_REQUEST["direccion"]) || empty($_REQUEST["direccion"])) {
+          $errores["direccion"] = "* Dirección: es obligatorio para clientes.";
+        }
+        if (!isset($_REQUEST["ciudad"]) || empty($_REQUEST["ciudad"])) {
+          $errores["ciudad"] = "* Ciudad: es obligatorio para clientes.";
+        }
+        if (!isset($_REQUEST["provincia"]) || empty($_REQUEST["provincia"])) {
+          $errores["provincia"] = "* Provincia: es obligatorio para clientes.";
+        }
+        if (!isset($_REQUEST["codigo_postal"]) || empty($_REQUEST["codigo_postal"])) {
+          $errores["codigo_postal"] = "* Código postal: es obligatorio para clientes.";
+        }
+      }
 
-  //   // Si se ha pulsado el botón de actualizar
-  //   if (isset($_REQUEST["submit"])) {
-  //     // Comprobamos si se ha recibido el nombre
-  //     if (!isset($_REQUEST["nombre"]) || empty($_REQUEST["nombre"])) {
-  //       $errores["nombre"] = "* Nombre: es obligatorio el nombre.";
-  //     }
-  //     if (!isset($_REQUEST["descripcion"]) || empty($_REQUEST["descripcion"])) {
-  //       $errores["descripcion"] ="* Descripcion: es obligatorio la descripcion.";
-  //     }
-  //     if (!isset($_REQUEST["precio"]) || empty($_REQUEST["precio"])) {
-  //       $errores["precio"] = "* Precio: es obligatorio el precio.";
-  //     }
+      // Si no hay errores, guardamos
+      if (empty($errores)) {
+        $usuarioItem->setNombre($_REQUEST["nombre"]);
+        $usuarioItem->setApellido($_REQUEST["apellido"]);
+        $usuarioItem->setEmail($_REQUEST["email"]);
 
-  //     if (!isset($_REQUEST["duracion"]) || empty($_REQUEST["duracion"])) 
-  //       {
-  //       $errores["duracion"] = "* Duracion: es obligatorio la duracion.";
-  //         $errores["duracion"] = "* Duracion: debe ser un numero mayor o igual a 30 y un multiplo de 30.";
-  //     }
+        // Solo actualizar password si se ha enviado uno nuevo
+        if (!empty($_REQUEST["password"])) {
+          $usuarioItem->setPassword($_REQUEST["password"]);
+        }
 
-  //     if(!isset($_REQUEST["id_categoria_servicio"]) && (!is_numeric($_REQUEST["id_categoria_servicio"]))) 
-  //       {
-  //         $errores["id_categoria_servicio"] = "* No existe id de categoria servicio.";
-  //     }
+        $usuarioItem->setTelefono($_REQUEST["telefono"] ?? null);
+        $usuarioItem->setDireccion($_REQUEST["direccion"] ?? null);
+        $usuarioItem->setCiudad($_REQUEST["ciudad"] ?? null);
+        $usuarioItem->setProvincia($_REQUEST["provincia"] ?? null);
+        $usuarioItem->setCodigoPostal($_REQUEST["codigo_postal"] ?? null);
+        $usuarioItem->setPais($_REQUEST["pais"] ?? "España");
+        $usuarioItem->setRol($_REQUEST["id_rol"]);
+        $usuarioItem->setActivo(isset($_REQUEST["activo"]) ? 1 : 0);
 
-  //      //si existe un nombre en la base de datos igual no lo dejamos insertar de nuevo
-  //       //usar el metodo comprobarName y trim para evitar espacios asi como mayusculas y minusculas
-  //       if ($servicio->comprobarName(trim($_REQUEST["nombre"]), $_REQUEST["id_servicio"])) 
-  //       {
-  //         $errores["nombre"] =
-  //           "* Nombre: ya existe ese nombre en la base de datos.";
-  //       }
-  //     // Si no hay errores actualizamos en la BD
-  //     if (empty($errores)) {
+        $usuarioItem->save();
 
+        header("Location: index.php?controlador=Usuario&accion=listarUsuariosAdmin");
+        exit();
+      }
+    }
 
+    $this->view->show("admin/usuarioEditarView.php", [
+      "usuario" => $usuarioItem,
+      "errores" => $errores,
+    ]);
+  }
 
-  //       $servicio->setId($_REQUEST["id_servicio"]);
-  //       $servicio->setIdCategoriaServicio($_REQUEST["id_categoria_servicio"]);
-  //       $servicio->setNombre($_REQUEST["nombre"]);
-  //       $servicio->setDescripcion($_REQUEST["descripcion"]);
-  //       $servicio->setPrecio($_REQUEST["precio"]);
-  //       $servicio->setDuracionMin($_REQUEST["duracion"]);
-  //       $servicio->setActivo(
-  //         isset($_REQUEST["activo"]) ? 1 : 0
-  //       );
-  //       $servicio->save();
-      
-  //       // Reenvía a la aplicación a la lista de items
-  //       header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
+  // ---------------------
+  // BORRAR USUARIO
+  // ---------------------
+  public function borrar()
+  {
+    require_once "models/UsuarioModel.php";
 
-  //       exit();
-  //     }
-  //   }
+    $usuario = new UsuarioModel();
+    $usuarioItem = $usuario->getById($_REQUEST["id_usuario"]);
 
-  //   // Si no se ha pulsado el botón de actualizar se carga la vista para editar el item
-  //   $this->view->show("admin/servicioEditarView.php", [
-  //     "servicio" => $servicioItem,
-  //     "errores" => $errores,
-  //   ]);
-  // }
-
-  // // Método para borrar un item
-  // public function borrar()
-  // {
-  //   // Comprobamos si el usuario está autenticado
-  //   // include_once('views/common/autentificacion.php');
-
-  //   //Incluye el modelo que corresponde
-  //   require_once "models/ServicioModel.php";
-
-  //   //Creamos una instancia de nuestro "modelo"
-  //   $categorias = new ServicioModel();
-
-  //   // Recupera el item con el código recibido por GET o por POST
-  //   $categoriaItem = $categorias->getById($_REQUEST["id_servicio"]);
-  //   if ($categoriaItem == null) {
-  //     $this->view->show("errorView.php", ["error" => "No existe codigo"]);
-  //   } else {
-  //     // Si existe lo elimina de la base de datos y vuelve al inicio de la aplicación
-  //     $categoriaItem->delete();
-  //     header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
-  //     exit();
-  //   }
-  // }
+    if ($usuarioItem == null) {
+      $this->view->show("errorView.php", ["error" => "No existe el usuario."]);
+    } else {
+      $usuarioItem->delete();
+      header("Location: index.php?controlador=Usuario&accion=listarUsuariosAdmin");
+      exit();
+    }
+  }
 }
-
-
