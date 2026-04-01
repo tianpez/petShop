@@ -1,4 +1,4 @@
-# 🐾 PetShop 2026 – Database Design
+#  PetShop 2026 – Database Design
 
 ![MySQL](https://img.shields.io/badge/MySQL-8.0+-blue)
 ![Status](https://img.shields.io/badge/status-academic--project-green)
@@ -36,9 +36,9 @@ El sistema soporta tanto venta de productos físicos como reserva de servicios.
 
 ---
 
-# 🏗 Arquitectura de la Base de Datos
+#  Arquitectura de la Base de Datos
 
-## 🔐 Gestión de Usuarios
+##  Gestión de Usuarios
 
 ### `usuarios`
 Contiene la información principal de acceso al sistema.
@@ -69,7 +69,7 @@ usuarios (1) —— (1) info_usuario
 
 ---
 
-## 🐶 Catálogo de Productos
+##  Catálogo de Productos
 
 ### `categorias_especies`
 Clasificación por especie (Perros, Gatos, etc.)
@@ -97,7 +97,7 @@ categorias_especies (1) —— (N) productos
 
 ---
 
-## 🛒 Sistema de Compra
+##  Sistema de Compra
 
 ### `carrito`
 Productos añadidos temporalmente por el usuario.
@@ -126,7 +126,7 @@ productos (1) —— (N) pedido_detalle
 
 ---
 
-## ❤️ Funcionalidades Sociales
+##  Funcionalidades Sociales
 
 ### `favoritos`
 Permite que un usuario marque productos favoritos.
@@ -146,7 +146,7 @@ UNIQUE(usuario_id, producto_id)
 
 ---
 
-## 🏥 Servicios
+##  Servicios
 
 ### `categorias_servicios`
 Clasificación de servicios (Veterinario, Peluquería, etc.)
@@ -171,7 +171,7 @@ servicios (1) —— (N) reservas_servicios
 
 ---
 
-## 📦 Control de Stock
+##  Control de Stock
 
 ### `historial_stock`
 Registro automático de modificaciones de stock.
@@ -190,7 +190,7 @@ Registra automáticamente cualquier modificación en el stock.
 
 ---
 
-# 🔐 Restricciones Implementadas
+#  Restricciones Implementadas
 
 - UNIQUE en email de usuarios
 - UNIQUE en favoritos
