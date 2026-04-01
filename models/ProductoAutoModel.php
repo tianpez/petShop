@@ -8,7 +8,7 @@ class ProductoAutoModel
 
     // Atributos del objeto Producto que coinciden con los campos de la tabla ProductoS
     private $id_producto;
-    private $id_categoria;
+    private $id_categoria_producto;
     private $nombre;
     private $marca;
     private $descripcion;
@@ -32,7 +32,7 @@ class ProductoAutoModel
 
     public function getIdCategoria()
     {
-        return $this->id_categoria;
+        return $this->id_categoria_producto;
     }
 
     public function getNombre()
@@ -94,9 +94,9 @@ class ProductoAutoModel
         return $this;
     }
 
-    public function setIdCategoria($id_categoria)
+    public function setIdCategoria($id_categoria_producto)
     {
-        $this->id_categoria = $id_categoria;
+        $this->id_categoria_producto = $id_categoria_producto;
         return $this;
     }
 
@@ -177,10 +177,10 @@ class ProductoAutoModel
     {
         if (!isset($this->id_producto)) {
             $consulta = $this->db->prepare(
-                "INSERT INTO productos(nombre, id_categoria, marca, descripcion, precio, stock, activo) VALUES (?, ?, ?, ?, ?, ?, ?)"
+                "INSERT INTO productos(nombre, id_categoria_producto, marca, descripcion, precio, stock, activo) VALUES (?, ?, ?, ?, ?, ?, ?)"
             );
             $consulta->bindParam(1, $this->nombre);
-            $consulta->bindParam(2, $this->id_categoria);
+            $consulta->bindParam(2, $this->id_categoria_producto);
             $consulta->bindParam(3, $this->marca);
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
@@ -192,10 +192,10 @@ class ProductoAutoModel
             $consulta->execute();
         } else {
             $consulta = $this->db->prepare(
-                "UPDATE productos SET nombre=?, id_categoria=?, marca=?, descripcion=?, precio=?, stock=?, identificador=?, activo=? WHERE id_producto=?"
+                "UPDATE productos SET nombre=?, id_categoria_producto=?, marca=?, descripcion=?, precio=?, stock=?, identificador=?, activo=? WHERE id_producto=?"
             );
             $consulta->bindParam(1, $this->nombre);
-            $consulta->bindParam(2, $this->id_categoria);
+            $consulta->bindParam(2, $this->id_categoria_producto);
             $consulta->bindParam(3, $this->marca);
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
@@ -220,9 +220,9 @@ class ProductoAutoModel
     public function getCategoriaNombre()
     {
         $consulta = $this->db->prepare(
-            "SELECT nombre FROM categorias_productos  WHERE id_categoria = ?"
+            "SELECT nombre FROM categorias_productos  WHERE id_categoria_producto = ?"
         );
-        $consulta->bindParam(1, $this->id_categoria);
+        $consulta->bindParam(1, $this->id_categoria_producto);
         $consulta->execute();
 
         $resultado = $consulta->fetch(PDO::FETCH_ASSOC);

@@ -17,7 +17,7 @@ class ProductoAutoController {
     // Método del controlador para listar los items almacenados
     public function listar() {
         //Incluye el modelo que corresponde
-        require 'models/ProductoAutoModel.php';
+        require_once 'models/ProductoAutoModel.php';
         //Creamos una instancia de nuestro "modelo"
         $productos = new ProductoAutoModel();
         //Le pedimos al modelo todos los items

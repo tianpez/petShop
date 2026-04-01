@@ -16,7 +16,7 @@ class UsuarioController
   // ---------------------
   public function listarUsuariosAdmin()
   {
-    require "models/UsuarioModel.php";
+    require_once "models/UsuarioModel.php";
 
     $usuarios = new UsuarioModel();
     $listado = $usuarios->getAll();

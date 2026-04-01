@@ -1,9 +1,9 @@
 
 <?php
 
-require 'models/ProductoAutoModel.php';
-require 'models/FavoritoModel.php';
-require 'models/CategoriaModel.php';
+require_once 'models/ProductoAutoModel.php';
+require_once 'models/FavoritoModel.php';
+require_once 'models/CategoriaModel.php';
 
 // Instancias de modelos
 $productos  = new ProductoAutoModel();
