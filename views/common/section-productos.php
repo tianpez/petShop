@@ -31,9 +31,13 @@
                                <i class="fa-regular fa-heart"></i>
                             </a>
 
-                            <a class="add-to-car">
-                                <i class="fa-solid fa-cart-plus"></i>
-                            </a>
+                            <form method="post" action="index.php?controlador=Carrito&accion=agregar" class="d-inline">
+                                <input type="hidden" name="id_producto" value="<?= $item->getCodigo(); ?>">
+                                <input type="hidden" name="cantidad" value="1">
+                                <button type="submit" class="btn btn-outline-primary btn-sm">
+                                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </form>
 
                         </div>
 

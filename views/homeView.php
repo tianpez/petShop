@@ -1,8 +1,8 @@
 <?php
 
-require 'models/ProductoAutoModel.php';
-require 'models/FavoritoModel.php';
-require 'models/CategoriaModel.php';
+require_once 'models/ProductoAutoModel.php';
+require_once 'models/FavoritoModel.php';
+require_once 'models/CategoriaModel.php';
 
 // Instancias de modelos
 $productos  = new ProductoAutoModel();
@@ -17,22 +17,15 @@ $categorias  = $categoria->getAll();
 
 <?php 
     include_once __DIR__ . "/common/header.php"; 
-    // session_start();
 
-   
-
-    if (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['rol'] === 'admin') {
+    if (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'admin') {
+        include_once __DIR__ . "/admin/homeAdmView.php";
+    } elseif (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'cliente') {
         include_once __DIR__ . "/user/homeUsrView.php";
     } else {
-        ///usuario no logueado o user=1000
-        // echo "usuario no logueado"
-        
-        // include_once __DIR__ . "/user/homeUsrView.php";
-        $_SESSION['usr_app']['rol']='user'; //usuario de prueba
-        // $_SESSION['usr_app']['id']=1000; //usuario de prueba
-       
+        // Usuario no logueado - mostrar home general
+        include_once __DIR__ . "/common/section-productos.php";
     }
-
 ?>
 
 

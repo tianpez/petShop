@@ -12,20 +12,26 @@
                 <li class="nav-item">
                     <a class="btn-menu" href="index.php?controlador=Carrito&accion=listar">
                         <i class="fa-solid fa-cart-shopping"></i> Carrito
+                        <span id="cart-count" class="badge badge-pill badge-primary" style="display: none;">0</span>
                     </a>
                 </li>
                 <li class="nav-item">
+                <?php if (isset($_SESSION['usr_app'])): ?>
+                    <span class="navbar-text mx-2">
+                        <i class="fa-solid fa-user"></i>
+                        <?php echo htmlspecialchars($_SESSION['usr_app']['usr_email']); ?>
+                    </span>
+                    <a class="btn-menu" href="index.php?controlador=User&accion=perfilUser">
+                        Perfil
+                    </a>
+                    <a class="btn-menu" href="index.php?controlador=App&accion=logout">
+                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                    </a>
+                <?php else: ?>
                     <a id="loginBtn" class="btn-menu" href="index.php?controlador=App&accion=login">
                         <i class="fa-regular fa-user"></i> Iniciar Sesión
                     </a>
-                    <a id="profileBtn" class="btn-menu" href="index.php?controlador=User&accion=perfilUser">
-                        <i class="fa-solid fa-user"></i>
-                    </a>
-                    <div id="profileDropdownMenu" class="dropdown-menu">
-                        <a class="dropdown-item" href="index.php?controlador=User&accion=perfilUser">Perfil</a>
-                        <a class="dropdown-item" href="index.php?controlador=App&accion=logout">Cerrar Sesión</a>
-                    </div>
-
+                <?php endif; ?>
                 </li>
                 <li class="nav-item">
                     <a class="btn-menu" href="index.php?controlador=App&accion=logout">

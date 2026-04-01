@@ -44,6 +44,34 @@ document.addEventListener('DOMContentLoaded', () => {
         profileBtn.addEventListener('click', () => {
             profileMenu.classList.toggle('show');
         });
+
+        // Actualizar contador del carrito
+        updateCartCount();
     }
 
 });
+
+function updateCartCount() {
+    fetch('api/carrito.php', {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const cartCount = document.getElementById('cart-count');
+            const count = data.count;
+            if (count > 0) {
+                cartCount.textContent = count;
+                cartCount.style.display = 'inline';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error al obtener contador del carrito:', error);
+    });
+}

@@ -28,13 +28,35 @@ CREATE TABLE usuarios (
 );
 
 -- =====================================================
--- TABLA CATEGORIAS
+-- TABLA CATEGORIAS ESPECIES
 -- =====================================================
 
 CREATE TABLE categorias_especies (
     id_categoria_especie INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE
 );
+
+-- =====================================================
+-- TABLA MASCOTAS
+-- =====================================================
+
+CREATE TABLE mascotas (
+    id_mascota INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    id_categoria_especie INT,
+    raza VARCHAR(100),
+    fecha_nacimiento DATE,
+    activo TINYINT DEFAULT 1,
+    CONSTRAINT fk_mascota_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    CONSTRAINT fk_mascota_especie FOREIGN KEY (id_categoria_especie)
+        REFERENCES categorias_especies(id_categoria_especie) ON DELETE SET NULL
+);
+
+-- =====================================================
+-- TABLA CATEGORIAS PRODUCTOS
+-- =====================================================
 
 CREATE TABLE categorias_productos (
     id_categoria_producto INT AUTO_INCREMENT PRIMARY KEY,
@@ -54,7 +76,7 @@ CREATE TABLE categorias_servicios (
 );
 
 -- =====================================================
--- TABLA PRODUCTO
+-- TABLA PRODUCTOS
 -- =====================================================
 
 CREATE TABLE productos (
@@ -62,6 +84,7 @@ CREATE TABLE productos (
     nombre VARCHAR(150) NOT NULL,
     marca VARCHAR(50) NOT NULL,
     descripcion TEXT,
+    imagen VARCHAR(255),
     precio DECIMAL(10,2) NOT NULL,
     stock INT NOT NULL DEFAULT 0,
     identificador VARCHAR(50) NOT NULL UNIQUE,
@@ -122,6 +145,10 @@ CREATE TABLE servicios (
         ON UPDATE CASCADE
 );
 
+-- =====================================================
+-- TABLA RESERVAS SERVICIOS
+-- =====================================================
+
 CREATE TABLE reservas_servicios (
     id_reserva INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
@@ -132,6 +159,7 @@ CREATE TABLE reservas_servicios (
     estado ENUM('pendiente','confirmada','completada','cancelada') DEFAULT 'pendiente',
     notas TEXT,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+    FOREIGN KEY (id_mascota) REFERENCES mascotas(id_mascota) ON DELETE SET NULL,
     FOREIGN KEY (id_servicio) REFERENCES servicios(id_servicio) ON DELETE RESTRICT
 );
 
@@ -187,10 +215,6 @@ CREATE TABLE valoraciones (
 );
 
 -- =====================================================
--- TABLA DIRECCIONES
--- =====================================================
-
--- =====================================================
 -- TABLA HISTORIAL_STOCK
 -- =====================================================
 
@@ -223,13 +247,10 @@ END$$
 DELIMITER ;
 
 -- =====================================================
--- INSERTS BASE
--- =====================================================
--- =====================================================
--- =====================================================
--- =====================================================
+-- INSERTS (orden corregido respetando foreign keys)
 -- =====================================================
 
+-- 1. Categorias especies (sin dependencias)
 INSERT INTO categorias_especies (nombre) VALUES
 ('Perros'),
 ('Gatos'),
@@ -239,12 +260,21 @@ INSERT INTO categorias_especies (nombre) VALUES
 ('Peces'),
 ('Accesorios');
 
+-- 2. Usuarios (sin dependencias)
 INSERT INTO usuarios (nombre, apellido, email, password, telefono, direccion, ciudad, provincia, codigo_postal, pais, rol, activo) VALUES
 ('Admin', 'Petshop', 'admin@petshop.com', SHA2('admiN', 256), NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
 ('Sebastian', 'Lopez', 'sebastian@petshop.com', SHA2('123456', 256), NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
 ('Maria', 'Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España', 'cliente', 1),
 ('Carlos', 'Martinez', 'carlos.martinez@example.com', SHA2('carlosPass', 256), '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España', 'cliente', 1);
 
+-- 3. Mascotas (depende de usuarios y categorias_especies)
+INSERT INTO mascotas (id_usuario, nombre, id_categoria_especie, raza, fecha_nacimiento, activo) VALUES
+(3, 'Max', 1, 'Labrador', '2020-05-15', 1),
+(3, 'Luna', 2, 'Siamés', '2019-08-22', 1),
+(4, 'Tweety', 3, 'Canario', '2021-03-10', 1),
+(4, 'Rocky', 1, 'Bulldog', '2018-11-05', 1);
+
+-- 4. Categorias productos (sin dependencias)
 INSERT INTO categorias_productos (nombre, descripcion) VALUES
 ('Alimentos', 'Productos alimenticios para mascotas.'),
 ('Juguetes', 'Juguetes para el entretenimiento de las mascotas.'),
@@ -254,6 +284,7 @@ INSERT INTO categorias_productos (nombre, descripcion) VALUES
 ('Peces', 'Productos para peces y acuarios.'),
 ('General', 'Productos generales para mascotas.');
 
+-- 5. Productos (depende de categorias_productos)
 INSERT INTO productos (nombre, marca, descripcion, precio, stock, identificador, id_categoria_producto, activo) VALUES
 ('Pienso Premium Perro 10kg', 'Petfree', 'Alimento premium para perros adultos.', 49.99, 50, 'DOG-001', 1, 1),
 ('Juguete Mordedor Resistente', 'MascotPlay', 'Mordedor de alta resistencia.', 9.99, 100, 'DOG-002', 2, 1),
@@ -263,12 +294,14 @@ INSERT INTO productos (nombre, marca, descripcion, precio, stock, identificador,
 ('Pecera Acuario 100L', 'AquaLife', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, 1),
 ('Comedero Automático para Mascotas', 'PetFeeder', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1);
 
+-- 6. Categorias servicios (sin dependencias)
 INSERT INTO categorias_servicios (nombre, activo, descripcion) VALUES
 ('Peluquería', 1, 'Servicios de peluquería para mascotas.'),
 ('Veterinaria', 1, 'Servicios veterinarios para el cuidado de las mascotas.'),
 ('Adiestramiento', 1, 'Servicios de adiestramiento para mascotas.'),
 ('Guardería', 1, 'Servicios de guardería para mascotas.');
 
+-- 7. Servicios (depende de categorias_servicios)
 INSERT INTO servicios (id_categoria_servicio, nombre, descripcion, precio, duracion_min, activo) VALUES
 (2, 'Consulta General', 'Revisión médica básica', 30.00, 30, 1),
 (1, 'Corte de Pelo', 'Corte y estilizado', 45.00, 60, 1),
@@ -282,18 +315,20 @@ INSERT INTO servicios (id_categoria_servicio, nombre, descripcion, precio, durac
 (2, 'Desparasitación', 'Tratamiento antiparasitario', 25.00, 30, 1),
 (2, 'Chequeo Dental', 'Limpieza y revisión dental', 60.00, 60, 1);
 
+-- 8. Reservas servicios (depende de usuarios, mascotas y servicios)
 INSERT INTO reservas_servicios (id_usuario, id_mascota, id_servicio, fecha_inicio, fecha_fin, estado, notas) VALUES
 (1, NULL, 1, '2025-12-20 10:00:00', '2025-12-20 10:30:00', 'pendiente', 'Primera reserva de prueba'),
 (2, NULL, 2, '2025-12-21 11:00:00', '2025-12-21 12:00:00', 'confirmada', 'Corte de pelo para mascota'),
-(3, NULL, 3, '2025-12-22 09:30:00', '2025-12-22 17:30:00', 'completada', 'Guardería diurna'),
-(4, NULL, 4, '2025-12-23 14:00:00', '2025-12-23 15:00:00', 'pendiente', 'Clase de obediencia básica'),
+(3, 1, 3, '2025-12-22 09:30:00', '2025-12-22 17:30:00', 'completada', 'Guardería diurna para Max'),
+(4, 4, 4, '2025-12-23 14:00:00', '2025-12-23 15:00:00', 'pendiente', 'Clase de obediencia para Rocky'),
 (1, NULL, 5, '2025-12-24 08:00:00', '2025-12-24 08:30:00', 'cancelada', 'Transporte local'),
 (2, NULL, 6, '2025-12-25 10:00:00', '2025-12-25 10:45:00', 'pendiente', 'Vacunación anual'),
-(1, NULL, 7, '2025-12-26 09:00:00', '2025-12-26 09:45:00', 'confirmada', 'Baño completo'),
-(2, NULL, 8, '2025-12-27 20:00:00', '2025-12-28 08:00:00', 'pendiente', 'Guardería nocturna'),
-(3, NULL, 9, '2025-12-28 15:00:00', '2025-12-28 16:30:00', 'confirmada', 'Entrenamiento avanzado'),
-(4, NULL, 10, '2025-12-29 10:00:00', '2025-12-29 10:30:00', 'pendiente', 'Desparasitación');
+(3, 2, 7, '2025-12-26 09:00:00', '2025-12-26 09:45:00', 'confirmada', 'Baño completo para Luna'),
+(4, 3, 8, '2025-12-27 20:00:00', '2025-12-28 08:00:00', 'pendiente', 'Guardería nocturna para Tweety'),
+(3, 1, 9, '2025-12-28 15:00:00', '2025-12-28 16:30:00', 'confirmada', 'Entrenamiento avanzado para Max'),
+(4, 4, 10, '2025-12-29 10:00:00', '2025-12-29 10:30:00', 'pendiente', 'Desparasitación para Rocky');
 
+-- 9. Pedidos (depende de usuarios)
 INSERT INTO pedidos (id_pedido, id_usuario, total, estado, fecha) VALUES
 (1, 2, 69.97, 'pendiente', '2025-12-01 09:00:00'),
 (2, 1, 132.48, 'pendiente', '2025-12-01 10:00:00'),
@@ -301,6 +336,7 @@ INSERT INTO pedidos (id_pedido, id_usuario, total, estado, fecha) VALUES
 (4, 3, 39.99, 'enviado', '2025-12-03 09:15:00'),
 (5, 4, 59.90, 'cancelado', '2025-12-04 16:45:00');
 
+-- 10. Pedido detalle (depende de pedidos y productos)
 INSERT INTO pedido_detalle (id_pedido, id_producto, cantidad, precio_unitario, subtotal) VALUES
 (1, 1, 1, 49.99, 49.99),
 (1, 2, 2, 9.99, 19.98),
@@ -311,6 +347,7 @@ INSERT INTO pedido_detalle (id_pedido, id_producto, cantidad, precio_unitario, s
 (4, 4, 1, 39.99, 39.99),
 (5, 5, 1, 59.90, 59.90);
 
+-- 11. Favoritos (depende de usuarios y productos)
 INSERT INTO favoritos (id_usuario, id_producto) VALUES
 (2, 1),
 (2, 2),
@@ -318,5 +355,6 @@ INSERT INTO favoritos (id_usuario, id_producto) VALUES
 (3, 1),
 (3, 2);
 
+-- 12. Carrito (depende de usuarios y productos)
 INSERT INTO carrito (id_usuario, id_producto, cantidad) VALUES
 (2, 4, 1);
