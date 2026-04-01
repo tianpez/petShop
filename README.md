@@ -246,7 +246,7 @@ categorias_servicios
 
 ---
 
-# 🧪 Datos de Prueba Incluidos
+#  Datos de Prueba Incluidos
 
 - Usuarios admin y cliente
 - Productos con categorías y especies
@@ -259,7 +259,7 @@ categorias_servicios
 
 ---
 
-# 🛡 Buenas Prácticas Aplicadas
+#  Buenas Prácticas Aplicadas
 
 ✔ Diseño normalizado  
 ✔ Integridad referencial estricta  
@@ -270,7 +270,7 @@ categorias_servicios
 
 ---
 
-# 🔮 Posibles Mejoras Futuras
+#  Posibles Mejoras Futuras
 
 - Tabla `mascotas`
 - Tabla `pagos`
