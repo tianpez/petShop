@@ -34,7 +34,7 @@
                             <form method="post" action="index.php?controlador=Carrito&accion=agregar" class="d-inline">
                                 <input type="hidden" name="id_producto" value="<?= $item->getCodigo(); ?>">
                                 <input type="hidden" name="cantidad" value="1">
-                                <button type="submit" class="btn btn-outline-primary btn-sm">
+                                <button type="submit" class="btn btn-outline-primary btn-sm" data-add="btn-AddtoCart">
                                     <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
                                 </button>
                             </form>

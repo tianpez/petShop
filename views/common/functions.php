@@ -1,0 +1,26 @@
+<?php
+function dd($data) {
+    echo "<pre>";
+    var_dump($data);
+    echo "</pre>";
+    die();
+}
+
+
+function formatDate($date) {
+    $format = 'd/m/Y';
+    $dateTime = new DateTime($date);
+    return $dateTime->format($format);
+}
+
+
+function colorEstado($estado) {
+    $estado = strtolower($estado);
+    return match ($estado) {
+        "pendiente" => "warning",
+        "pagado" => "success",
+        "enviado" => "primary",
+        "cancelado" => "danger",
+        default => "secondary"
+    };
+}

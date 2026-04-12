@@ -185,9 +185,11 @@ class ProductoAutoModel
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
             $consulta->bindParam(6, $this->stock);
+            // $consulta->bindParam(7, $this->identificador);
             // $consulta->bindParam(7, $this->imagen);
-                // Si no se ha proporcionado una imagen, se asigna un valor nulo
-            $consulta->bindParam(8, $this->activo);
+            // Por defecto, al crear un nuevo producto, lo marcamos como activo (1)
+            $this->activo = 1;
+            $consulta->bindParam(7, $this->activo);
 
             $consulta->execute();
         } else {
@@ -245,12 +247,12 @@ class ProductoAutoModel
         }
     }
 
-    public function getByCategoria($id_categoria)
+    public function getByCategoria($id_categoria_producto)
     {
         $gsent = $this->db->prepare(
-            "SELECT * FROM productos WHERE id_categoria = ?"
+            "SELECT * FROM productos WHERE id_categoria_producto = ?"
         );
-        $gsent->bindParam(1, $id_categoria);
+        $gsent->bindParam(1, $id_categoria_producto);
         $gsent->execute();
 
         $resultado = $gsent->fetchAll(PDO::FETCH_CLASS, "ProductoAutoModel");

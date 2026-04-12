@@ -4,14 +4,16 @@ require_once "libs/Auth.php";
 // Un controlador no tiene porque estar asociado a un objeto del modelo
 class ProductoAutoController {
     // Atributo con el motor de plantillas del microframework
-    protected $view;
+  protected $view;
+    protected $auth;
 
-    // Constructor. Únicamente instancia un objeto View y lo asigna al atributo
-    function __construct() {
-        //Creamos una instancia de nuestro mini motor de plantillas
+    public function __construct()
+    {
         $this->view = new View();
-        // Comprobar si el usuario es admin
-        Auth::checkAdmin();
+        $this->auth = new Auth();   // Instanciamos Auth
+
+        // Proteger todo el controlador: solo admin puede entrar
+        $this->auth->requireAdmin();
     }
 
     // Método del controlador para listar los items almacenados
@@ -86,7 +88,7 @@ class ProductoAutoController {
         }
 
         // Si no recibe el item para añadir, devuelve la vista para añadir un nuevo item
-        $this->view->show("admin/productoAutoNuevoView.php", array('producto' => $producto,'categorias' => $listadoCategorias,'errores' => $errores, ));
+        $this->view->show("admin/productoAutoNuevoView.php", array('categorias' => $listadoCategorias,'errores' => $errores, ));
 
 
 
@@ -159,9 +161,7 @@ class ProductoAutoController {
 
     // Método para borrar un item 
     public function borrar() {
-        // Comprobamos si el usuario está autenticado
-        // include_once('views/common/autentificacion.php');
-
+ 
         //Incluye el modelo que corresponde
         require_once 'models/ProductoAutoModel.php';
 

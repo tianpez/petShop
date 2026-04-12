@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Carrito de Compras</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
     <div class="container mt-5">
@@ -50,8 +50,8 @@
                     <?php endforeach; ?>
                 </tbody>
             </table>
-
-            <h3>Total: <?php echo $total; ?>€</h3>
+<!-- 
+            <h3>Total: <?php //echo $total; ?>€</h3> -->
 
             <a href="index.php?action=vaciar" class="btn btn-warning">Vaciar Carrito</a>
         <?php endif; ?>
@@ -60,6 +60,6 @@
         <a href="productos.php" class="btn btn-secondary">Seguir Comprando</a>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -27,8 +27,8 @@
                 </li>
 
                      <li class="nav-item">
-                    <a class="btn-menu" href="index.php?controlador=Cita&accion=listarCitasAdmin">
-                        <i class="fa-solid fa-calendar"></i> Listar Citas
+                    <a class="btn-menu" href="index.php?controlador=ReservaServicios&accion=listarByDate">
+                        <i class="fa-solid fa-calendar"></i> Listar Reservas
                     </a>
                 </li>
 

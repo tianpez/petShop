@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
+    <?php
+    
+require_once __DIR__ . "/../../libs/Auth.php";
+$auth = new Auth();
+$rol = $auth->role() ?? 'null';
+?>
+
+<input type="hidden" id="id_usuario" value="<?= $rol ?>">
+
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Tienda de mascotas: productos, servicios y más.">
-    <meta name="author" content="Sebastián López">
+    <meta name="author" content="Sebastián López|Andrés Pestana">
 
     <title>Tienda de Mascotas</title>
 

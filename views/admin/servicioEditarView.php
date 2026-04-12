@@ -8,7 +8,11 @@
 	<div class="container-fluid">
 		<input type="hidden" id="id_usuario" name="id_usuario" value="<?php echo $_SESSION['usr_app']['usr_codigo']; ?>">
 		<?php
-	
+		// Ensure $servicio is defined; if not, redirect
+		if (!isset($servicio) || $servicio === null) {
+			header("Location: index.php?controlador=Servicio&accion=listar");
+			exit;
+		}
 		?>
 
 		<h2>Editar Servicio</h2>
@@ -62,6 +66,8 @@
 		endif;
 		?>
 	</div>
+		</div>
+		</div>
 	<!-- Incluimos el pie de la página -->
 	
 	<?php include_once(__DIR__ . "/../common/footer.php"); ?>

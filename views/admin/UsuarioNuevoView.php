@@ -7,6 +7,9 @@
 
 		<h2>Nuevo Usuario</h2>
 
+		 <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+
 		<?php
 		// Mostramos errores si los hay
 		if (isset($errores) && !empty($errores)): ?>
@@ -95,6 +98,8 @@
 			</div>
 		</form>
 	</div>
+	</div>
+	</div>
 
 	<script>
 		function toggleDomicilio() {
@@ -105,6 +110,7 @@
 		// Ejecutar al cargar para que se oculte si ya está seleccionado admin
 		toggleDomicilio();
 	</script>
+
 
 	<?php include_once(__DIR__ . "/../common/footer.php"); ?>
 </body>

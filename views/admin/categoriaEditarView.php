@@ -7,10 +7,10 @@
 <body>
 
 <?php include_once __DIR__ . "/menuAdmView.php"; ?>
-
-
 	<div class="container-fluid">
 		<h2>Editar Categoria</h2>
+		 <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
 		<form action="index.php" method="post">
 			<input type="hidden" name="controlador" value="categoria">
 			<input type="hidden" name="accion" value="editar">

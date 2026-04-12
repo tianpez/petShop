@@ -1,60 +1,51 @@
-<!-- Incluimos la header -->
-<?php include_once("common/header.php"); ?>
+<?php include_once("common/header.php"); 
+?>
 
-<!-- Vista para hacer login en la aplicación -->
+<body class="bg-light">
 
-<body>
-	<!-- Incluimos un menú para la aplicación -->
+<div class="container-fluid d-flex justify-content-center align-items-center vh-100">
 
+    <div class="card shadow-lg border-0" style="max-width: 420px; width: 100%;">
+        <div class="card-body p-4">
 
-	<!-- Parte específica de nuestra vista -->
-	<!-- Formulario para insertar un nuevo item -->
-	<div class="container">
-		<div class ="row justify-content-center">
-			<div class ="col-md-6 col-md-offset-3 text-center">
-				<a href="index.php?controlador=App&accion=home"><img src="images/logo.png" alt="Logo Pet Shop" class="img-responsive center-block" /></a>
-				</br>
-				<h2>Pet Shop</h2>
-				<p>¡Bienvenido a Pet Shop! Inicia sesión<p></p>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 col-md-offset-3 mx-auto">
-				<form action="index.php" method="post">
-					<!-- Campo oculto para indicar el controlador y la acción -->
-					<input type="hidden" name="controlador" value="App">
-					<input type="hidden" name="accion" value="login">
+            <div class="text-center mb-4">
+                <a href="index.php?controlador=App&accion=home">
+                    <img src="images/logo.png" alt="Logo Pet Shop" class="img-fluid mb-2" style="max-width: 120px;">
+                </a>
+                <h3 class="mt-2">Pet Shop</h3>
+                <p class="text-muted">¡Bienvenido! Inicia sesión</p>
+            </div>
 
+            <form action="index.php" method="post">
 
-					<?php echo isset($errores["login"]) ? "*" : "" ?>
-					<div class="form-group">
-						<label for="login">Email</label>
-						<input class="form-control" type="email" name="email">
-					</div>
-					</br>
+                <input type="hidden" name="controlador" value="App">
+                <input type="hidden" name="accion" value="login">
 
-					<label for="password">Password</label>
-					<input class="form-control" type="password" name="password">
-					</br>
+                <?php if (isset($errores["login"])): ?>
+                    <div class="alert alert-danger py-2">
+                        <?= $errores["login"] ?>
+                    </div>
+                <?php endif; ?>
 
-					<input class="btn btn-primary btn-block" type="submit" name="submit" value="Entrar">
-				</form>
-			</div>
-		</div>
-	</div>
-	</br>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" type="email" name="email" required>
+                </div>
 
-	<?php
-	// Si hay errores se muestran
-	if (isset($errores)):
-		foreach ($errores as $key => $error):
-			echo $error . "</br>";
-		endforeach;
-	endif;
-	?>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input class="form-control" type="password" name="password" required>
+                </div>
 
-	<!-- Incluimos el pie de la página -->
-	<?php include_once("common/footer.php"); ?>
+                <button class="btn btn-primary w-100 mt-2" type="submit">Entrar</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<?php include_once("common/footer.php"); ?>
 </body>
-
 </html>

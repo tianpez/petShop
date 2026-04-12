@@ -317,30 +317,44 @@ body {
 /* ============================================
    SERVICIOS
    ============================================ */
-.card-container-servicio {
+.servicios-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    padding: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 5px;
+    padding: 10px;
+}
+
+.servicios h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+    font-weight: 700;
 }
 
 
-.servicio-card {
-    min-width: 220px;
+.card-servicio {
+    font-size: 0.2rem;
+    min-width: 100px;
     border: 1px solid #ddd;
-    border-radius: 10px;
+    border-radius: 10px 0px 0px 10px;
     padding: 1rem;
     cursor: pointer;
     background: #fff;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.servicio-card:hover {
+.card-servicio h3 {
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 400;
+}
+
+.card-servicio:hover {
     transform: translateY(-4px);
     box-shadow: 0 6px 15px rgba(0,0,0,.1);
 }
 
-.servicio-card.selected {
+.card-servicio.selected {
     border: 2px solid #198754;
     background: #eafaf1;
     transform:scale(1.04);
@@ -348,7 +362,7 @@ body {
 
 
 
-.servicio-card.hidden {
+.card-servicio.hidden {
   display: none;
 }
 

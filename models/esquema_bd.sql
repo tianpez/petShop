@@ -292,7 +292,10 @@ INSERT INTO productos (nombre, marca, descripcion, precio, stock, identificador,
 ('Rascador para Gato', 'Miau', 'Rascador con plataforma superior.', 39.99, 30, 'CAT-002', 5, 1),
 ('Jaula para Pájaros', 'Eureka', 'Jaula amplia con accesorios incluidos.', 59.90, 20, 'BIRD-001', 3, 1),
 ('Pecera Acuario 100L', 'AquaLife', 'Acuario de 100 litros con filtro incluido.', 89.99, 15, 'FISH-001', 6, 1),
-('Comedero Automático para Mascotas', 'PetFeeder', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1);
+('Comedero Automático para Mascotas', 'PetFeeder', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1),
+('Ropa para Perros', 'DogStyle', 'Ropa de moda para perros pequeños.', 19.99, 60, 'DOG-003', 5, 1),
+('Transportín para Gatos', 'CatCarrier', 'Transportín cómodo y seguro para gatos.', 34.99, 25, 'CAT-003', 5, 1),
+('Filtro de Repuesto para Acuario', 'AquaLife', 'Filtro de repuesto compatible con acuarios AquaLife.', 14.99, 50, 'FISH-002', 6, 1);
 
 -- 6. Categorias servicios (sin dependencias)
 INSERT INTO categorias_servicios (nombre, activo, descripcion) VALUES

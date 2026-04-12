@@ -1,7 +1,8 @@
 <section class="admin-dashboard">
   <div class="container-fluid">
     <h2 class="mb-3">Dashboard - Panel Administrativo</h2>
-
+ <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
     <!-- KPIs -->
     <div class="row g-3 mb-3">
       <div class="col-md-3">
@@ -123,5 +124,8 @@
         </div>
       </div>
     </div>
+
+                </div>
+                </div>
 </section>
 <script defer src="assets/js/dashboard.js"></script>

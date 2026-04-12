@@ -1,6 +1,7 @@
 <?php include_once __DIR__ . "/../common/header.php"; ?>
 
 <body>
+  
   <?php include_once __DIR__ . "/menuUsrView.php"; ?>
 
   <div class="container">

@@ -1,21 +1,18 @@
 <!-- Incluimos la header -->
-<?php include_once __DIR__ . "/../common/header.php"; ?>
+<?php include_once __DIR__ . "/../common/header.php"; 
+include_once __DIR__ . "/../common/functions.php"; ?>
 
 <body>
     <?php include_once __DIR__ . "/menuAdmView.php"; ?>
     <div class="container-fluid">
-
-        <div class="container d-flex flex-row">
-            <div>
-                <h2>Listado de Usuarios</h2>
-            </div>
-            <div class="ms-auto sub">
+         <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+        <div class="d-flex justify-content-end gap-2">
                 <a class="btn-submenu" href="index.php?controlador=Usuario&accion=nuevo">
                     <i class="fa-solid fa-square-plus"></i>Nuevo</a>
-                <a class="btn-submenu" type="submit">
+                <a class="btn-submenu" type="submit" >
                     <i class="fa-solid fa-floppy-disk"></i>Guardar
                 </a>
-            </div>
         </div>
 
 
@@ -36,7 +33,7 @@
                     <input type="hidden" name="controlador" value="ProductoAuto">
                     <input type="hidden" name="accion" value="actualizar">
                     <?php
-                    foreach ($usuarios as $item) {
+                    foreach (($usuarios ?? []) as $item) {
                     ?>
                         <tr>
                             <td><?php echo $item->getNombre() ?></td>
@@ -47,7 +44,7 @@
 
                             </td>
 
-                            <td><?php echo $item->getFechaRegistro() ?></td>
+                            <td><?php echo formatDate($item->getFechaRegistro()) ?></td>
                             <td>
                                 <a href="index.php?controlador=Usuario&accion=editar&id_usuario=<?php echo $item->getIdUsuario() ?>" class="btn btn-primary btn-xs">
                                     <i class="fa-regular fa-pen-to-square"></i>
@@ -68,6 +65,8 @@
 
         </form>
     </div>
+    </div>
+	</div>
 
     <!-- //incluimos el footer de la pagina -->
     <?php include_once(__DIR__ . "/../common/footer.php"); ?>

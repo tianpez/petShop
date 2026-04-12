@@ -5,18 +5,17 @@ require_once "libs/Auth.php";
 class FavoritoController
 {
     // Atributo con el motor de plantillas del microframework
-    protected $view;
+   protected $view;
+    protected $auth;
 
-    // Constructor. Únicamente instancia un objeto View y lo asigna al atributo
-    function __construct()
+    public function __construct()
     {
-        //Creamos una instancia de nuestro mini motor de plantillas
-
         $this->view = new View();
-        // Comprobar si el usuario es admin
-        Auth::checkAdmin();
-    }
+        $this->auth = new Auth();   // Instanciamos Auth
 
+        // Proteger todo el controlador: solo admin puede entrar
+        $this->auth->requireAdmin();
+    }
     // Método del controlador para listar los items almacenados
     public function listar()
     {
@@ -114,8 +113,6 @@ public function gregarFavorito(){
 
     public function borrar()
     {
-        // Comprobamos si el usuario está autenticado
-        // include_once('views/common/autentificacion.php');
 
         //Incluye el modelo que corresponde
         require_once 'models/CategoriaModel.php';

@@ -7,18 +7,18 @@ class CategoriaModel
     protected $db;
 
     // Atributos del objeto Categoria que coinciden con los campos de la tabla CategoriaS
-    private $id_categoria;
+    private $id_categoria_producto;
     private $nombre;
     private $descripcion;
 
     public function getIdCategoria()
     {
-        return $this->id_categoria;
+        return $this->id_categoria_producto;
     }
 
-    public function setIdCategoria($id_categoria)
+    public function setIdCategoria($id_categoria_producto)
     {
-        $this->id_categoria = $id_categoria;
+        $this->id_categoria_producto = $id_categoria_producto;
     }
 
     public function getNombre()
@@ -61,13 +61,13 @@ class CategoriaModel
         return $resultado;
     }
 
-    // Método que devuelve (si existe en BD) un objeto ProductoModel con un código determinado
-    public function getById($id_categoria)
+    // Método que devuelve (si existe en BD) un objeto CategoriaModel con un id determinado
+    public function getById($id_categoria_producto)
     {
         $gsent = $this->db->prepare(
-            "SELECT * FROM CATEGORIAS_PRODUCTOS WHERE id_categoria = ?"
+            "SELECT * FROM CATEGORIAS_PRODUCTOS WHERE id_categoria_producto = ?"
         );
-        $gsent->bindParam(1, $id_categoria);
+        $gsent->bindParam(1, $id_categoria_producto);
         $gsent->execute();
 
         $gsent->setFetchMode(PDO::FETCH_CLASS, "CategoriaModel");
@@ -78,7 +78,7 @@ class CategoriaModel
 
     public function save()
     {
-        if (!isset($this->id_categoria)) {
+        if (!isset($this->id_categoria_producto)) {
             $consulta = $this->db->prepare(
                 "INSERT INTO CATEGORIAS_PRODUCTOS (nombre, descripcion) VALUES (?, ?)"
             );
@@ -88,11 +88,11 @@ class CategoriaModel
             $consulta->execute();
         } else {
             $consulta = $this->db->prepare(
-                "UPDATE CATEGORIAS_PRODUCTOS SET nombre=?, descripcion=? WHERE id_categoria=?"
+                "UPDATE CATEGORIAS_PRODUCTOS SET nombre=?, descripcion=? WHERE id_categoria_producto=?"
             );
             $consulta->bindParam(1, $this->nombre);
             $consulta->bindParam(2, $this->descripcion);
-            $consulta->bindParam(3, $this->id_categoria);
+            $consulta->bindParam(3, $this->id_categoria_producto);
 
             $consulta->execute();
         }
@@ -101,9 +101,9 @@ class CategoriaModel
     public function delete()
     {
         $consulta = $this->db->prepare(
-            "DELETE FROM CATEGORIAS_PRODUCTOS WHERE id_categoria = ?"
+            "DELETE FROM CATEGORIAS_PRODUCTOS WHERE id_categoria_producto = ?"
         );
-        $consulta->bindParam(1, $this->id_categoria);
+        $consulta->bindParam(1, $this->id_categoria_producto);
         $consulta->execute();
     }
 

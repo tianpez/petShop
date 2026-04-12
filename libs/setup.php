@@ -10,7 +10,7 @@ $config->set('viewsFolder', 'views/');
 
 $config = Config::singleton();
 
-$config->set('dbhost', '127.0.0.1:3306');
+$config->set('dbhost', '127.0.0.1:3307');
 $config->set('dbname', 'petshopdb2026');
 $config->set('dbuser', 'root');
 $config->set('dbpass', '');

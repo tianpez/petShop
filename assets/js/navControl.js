@@ -1,29 +1,50 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    const loginBtn   = document.getElementById('loginBtn');
-    const logoutBtn  = document.getElementById('logoutBtn');
-    const profileBtn = document.getElementById('profileBtn');
-    const userLoggedIn = document.getElementById('id_usuario')?.value;
+    const loginBtn     = document.getElementById('loginBtn');
+    const logoutBtn    = document.getElementById('logoutBtn');
+    const profileMenu  = document.getElementById('profileMenu'); // UL del dropdown
+    const userRole     = document.getElementById('id_usuario')?.value; // admin | user | null
 
     const navLinks = document.querySelectorAll('.btn-menu');
 
-    const isLogged =
-        userLoggedIn &&
-        userLoggedIn !== 'null' &&
-        userLoggedIn !== 'undefined';
+    const isLogged = userRole && userRole !== 'null' && userRole !== 'undefined';
 
-    /* ===== Mostrar / ocultar botones ===== */
-    if (isLogged) {
-        if (loginBtn) loginBtn.style.display = 'none';
-        if (profileBtn) profileBtn.style.display = 'block';
-        if (logoutBtn) logoutBtn.style.display = 'block';
-    } else {
-        if (loginBtn) loginBtn.style.display = 'block';
-        if (profileBtn) profileBtn.style.display = 'none';
-        if (logoutBtn) logoutBtn.style.display = 'none';
+    /* ============================================================
+       MOSTRAR / OCULTAR ELEMENTOS SEGÚN ROL
+    ============================================================ */
+    switch (userRole) {
+
+        case 'admin':
+        case 'user':
+            if (loginBtn)   loginBtn.style.display = 'none';
+            if (profileMenu) profileMenu.parentElement.style.display = 'block'; // muestra dropdown
+            if (logoutBtn)  logoutBtn.style.display = 'block';
+        break;
+
+        default: // No logueado
+            if (loginBtn)   loginBtn.style.display = 'block';
+            if (profileMenu) profileMenu.parentElement.style.display = 'none'; // oculta dropdown
+            if (logoutBtn)  logoutBtn.style.display = 'none';
+        break;
     }
-
-    /* ===== Botón activo en el menú ===== */
+    /* ============================================================
+       LOGOUT: limpiar token + sweet alert
+    ============================================================ */
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('token');
+            Swal.fire({
+                icon: 'success',
+                title: 'Sesión cerrada',
+                text: 'Has cerrado sesión correctamente.',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+    }
+    /* ============================================================
+       MARCAR LINK ACTIVO
+    ============================================================ */
     const currentPath = window.location.pathname + window.location.search;
 
     navLinks.forEach(link => {
@@ -37,41 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    /// control de perfil desplegable si el usuario está logueado como user
-
+    /* ============================================================
+       CARRITO SOLO SI ESTÁ LOGUEADO
+    ============================================================ */
     if (isLogged) {
-        const profileMenu = document.getElementById('profileMenu');
-        profileBtn.addEventListener('click', () => {
-            profileMenu.classList.toggle('show');
-        });
-
-        // Actualizar contador del carrito
         updateCartCount();
     }
 
-});
 
-function updateCartCount() {
-    fetch('api/carrito.php', {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            const cartCount = document.getElementById('cart-count');
-            const count = data.count;
-            if (count > 0) {
-                cartCount.textContent = count;
-                cartCount.style.display = 'inline';
-            } else {
-                cartCount.style.display = 'none';
-            }
-        }
-    })
-    .catch(error => {
-        console.error('Error al obtener contador del carrito:', error);
-    });
-}
+
+});

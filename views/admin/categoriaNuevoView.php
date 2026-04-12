@@ -9,6 +9,8 @@
 	
 
 	<div class="container-fluid">
+		 <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
 		<h2>Nuevo Producto</h2>
 		<form action="index.php" method="post">
 			<input type="hidden" name="controlador" value="categoria">

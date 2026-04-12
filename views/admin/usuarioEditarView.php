@@ -6,18 +6,27 @@
 	<div class="container-fluid">
 
 		<h2>Editar Usuario</h2>
+		 <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
 
 		<?php
-		// Mostramos errores si los hay
-		if (isset($errores) && !empty($errores)): ?>
-			<div class="alert alert-danger">
-				<?php foreach ($errores as $error): ?>
-					<p class="mb-0"><?php echo $error; ?></p>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
-
-		<form action="index.php" method="post">
+				// Verificar que el usuario existe
+				if (!isset($usuario) || empty($usuario)): ?>
+					<div class="alert alert-warning">
+						<p class="mb-0">Usuario no encontrado o no cargado correctamente.</p>
+					</div>
+				<?php else: ?>
+				
+				// Mostramos errores si los hay
+				<?php if (isset($errores) && !empty($errores)): ?>
+					<div class="alert alert-danger">
+						<?php foreach ($errores as $error): ?>
+							<p class="mb-0"><?php echo $error; ?></p>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+		
+				<form action="index.php" method="post">
 			<input type="hidden" name="controlador" value="Usuario">
 			<input type="hidden" name="accion" value="editar">
 			<input type="hidden" name="id_usuario" value="<?php echo $usuario->getIdUsuario(); ?>">
@@ -101,6 +110,9 @@
 				<a href="index.php?controlador=Usuario&accion=listarUsuariosAdmin" class="btn btn-secondary">Cancelar</a>
 			</div>
 		</form>
+		<?php endif; ?>
+	</div>
+	</div>
 	</div>
 
 	<script>

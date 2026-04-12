@@ -1,15 +1,17 @@
 <?php
 
+require_once __DIR__ . "/../libs/Auth.php";
+
+
 class AppController
 {
     protected View $view;
+    protected Auth $auth;
 
     public function __construct()
     {
-        // Iniciar sesión si no existe
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
+        // Auth inicia sesión automáticamente
+        $this->auth = new Auth();
 
         // Instanciar vista
         $this->view = new View();
@@ -18,9 +20,9 @@ class AppController
         $this->loadModel("UsuarioModel");
     }
 
-    /**
-     * Carga modelos de forma centralizada
-     */
+    /* ============================================================
+       Cargar modelos
+    ============================================================ */
     protected function loadModel(string $model)
     {
         $path = "models/{$model}.php";
@@ -32,26 +34,26 @@ class AppController
         require_once $path;
     }
 
-    /**
-     * Redireccionamiento helper
-     */
+    /* ============================================================
+       Helper de redirección
+    ============================================================ */
     protected function redirect(string $route)
     {
         header("Location: index.php?$route");
         exit;
     }
 
-    /**
-     * Mostrar vista
-     */
+    /* ============================================================
+       Mostrar vista
+    ============================================================ */
     protected function view(string $template, array $data = [])
     {
         $this->view->show($template, $data);
     }
 
-    /**
-     * LOGIN
-     */
+    /* ============================================================
+       LOGIN
+    ============================================================ */
     public function login()
     {
         $errores = [];
@@ -71,11 +73,13 @@ class AppController
 
                 if ($usuario && $usuarioModel->autenticar($email, $password)) {
 
-                    $_SESSION['usr_app'] = [
-                        'usr_codigo' => $usuario->getIdUsuario(),
-                        'usr_email'  => $usuario->getEmail(),
-                        'usr_rol'    => $usuario->getRol()
-                    ];
+                    // Guardar sesión con Auth
+                    $this->auth->login([
+                        'id'    => $usuario->getIdUsuario(),
+                        'email' => $usuario->getEmail(),
+                        'rol'   => $usuario->getRol(),
+                        'name'  => $usuario->getNombre()
+                    ]);
 
                     // Redirección según rol
                     return $this->redirect(
@@ -92,9 +96,9 @@ class AppController
         $this->view("loginView.php", compact("errores"));
     }
 
-    /**
-     * Validaciones del login
-     */
+    /* ============================================================
+       Validación del login
+    ============================================================ */
     private function validarLogin(string $email, string $password): array
     {
         $errores = [];
@@ -110,65 +114,38 @@ class AppController
         return $errores;
     }
 
-  
-
-    /**
-     * LOGOUT
-     */
+    /* ============================================================
+       LOGOUT
+    ============================================================ */
     public function logout()
     {
-        session_destroy();
+        $this->auth->logout();
         $this->redirect("controlador=App&accion=home");
     }
 
-    /**
-     * HOME
-     */
+    /* ============================================================
+       HOME
+    ============================================================ */
     public function home()
     {
         $this->view("homeView.php");
     }
 
-    // Protección de rutas para admin checkear si es admin
-      private function checkAdmin()
-    {
-        if (!isset($_SESSION['usr_app']) || $_SESSION['usr_app']['usr_rol'] !== 'admin') {
-            header("Location: index.php?controlador=App&accion=login");
-            exit();
-        }
-    }
-
-    /**
-     * MENÚ ADMIN
-     */
+    /* ============================================================
+       MENÚ ADMIN
+    ============================================================ */
     public function homeAdmin()
     {
-        $this->protegerRuta("admin");
+        $this->auth->requireAdmin();
         $this->view("admin/homeAdmView.php");
     }
 
-    /**
-     * MENÚ USUARIO
-     */
+    /* ============================================================
+       MENÚ USUARIO
+    ============================================================ */
     public function homeUser()
     {
-        $this->protegerRuta();
+        $this->auth->requireLogin();
         $this->view("user/homeUsrView.php");
-    }
-
-    /**
-     * Protección de rutas según rol
-     */
-    private function protegerRuta(?string $rol = null)
-    {
-        // No autenticado
-        if (!isset($_SESSION['usr_app'])) {
-            return $this->redirect("controlador=App&accion=login");
-        }
-
-        // Revisar rol si se requiere uno concreto
-        if ($rol && $_SESSION['usr_app']['usr_rol'] !== $rol) {
-            return $this->redirect("controlador=App&accion=home");
-        }
     }
 }

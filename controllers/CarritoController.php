@@ -10,6 +10,8 @@ class CarritoController
         $this->view = new View();
         // Verificar que el usuario esté logueado
         if (!isset($_SESSION['usr_app'])) {
+            //mensaje debe estar logeado para acceder al carrito con alerta
+        
             header('Location: index.php?controlador=App&accion=login');
             exit;
         }
@@ -41,6 +43,7 @@ class CarritoController
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('HTTP/1.1 405 Method Not Allowed');
+            //si np hay usuario mensaje debe estar logeado para agregar al carrito
             exit;
         }
 
@@ -94,7 +97,7 @@ class CarritoController
         if ($carritoModel->removeFromCart($userId, $productId)) {
             $_SESSION['success'] = 'Producto removido del carrito';
         } else {
-            $_SESSION['error'] = 'Error al remover del carrito';
+            $_SESSION['error'] = 'Error al eliminar del carrito';
         }
 
         header('Location: index.php?controlador=Carrito&accion=listar');

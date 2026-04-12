@@ -24,6 +24,12 @@
                 <p><a href="index.php?controlador=App&accion=homeUser" class="btn btn-primary">Continuar comprando</a></p>
             </div>
         <?php else: ?>
+            <?php
+            $total = 0;
+            foreach ($items as $item) {
+                $total += $item['subtotal'];
+            }
+            ?>
             <div class="row">
                 <div class="col-md-8">
                     <div class="card">
@@ -69,8 +75,8 @@
                                     <div class="col-md-2 text-right">
                                         <a href="index.php?controlador=Carrito&accion=quitar&id_producto=<?php echo $item['id_producto']; ?>"
                                            class="btn btn-danger btn-sm"
-                                           onclick="return confirm('¿Estás seguro de que deseas remover este producto?')">
-                                            <i class="fas fa-trash"></i> Remover
+                                           onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?')">
+                                            <i class="fas fa-trash"></i> Eliminar
                                         </a>
                                     </div>
                                 </div>

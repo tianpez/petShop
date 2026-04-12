@@ -4,15 +4,32 @@ require_once "libs/Auth.php";
 class CategoriaServicioController
 {
   protected $view;
+    protected $auth;
 
-  function __construct()
+    public function __construct()
+    {
+        $this->view = new View();
+        $this->auth = new Auth();   // Instanciamos Auth
+
+        // Proteger todo el controlador: solo admin puede entrar
+        $this->auth->requireAdmin();
+    }
+
+  //funcion para saber si el usuario es admin o cliente y mostrarle la vista correspondiente de lo contrario mostrarle la vista general
+public function listarServicios()
   {
-    $this->view = new View();
+    if (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'admin') {
+      $this->listarServiciosAdmin();
+    } elseif (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'cliente') {
+      $this->listarServiciosUsuario();
+    } else {
+      // Usuario no logueado - mostrar home general o redirigir a login
+      $this->listarServiciosNoUsr();
+    }
   }
-
   public function listarServiciosAdmin()
   {
-    Auth::checkAdmin();
+    $this->auth->requireAdmin(); // Aseguramos que solo los admins puedan acceder a esta función
 
     require_once "models/CategoriaServicioModel.php";
     require_once "models/ServicioModel.php";
@@ -53,6 +70,25 @@ class CategoriaServicioController
       "servicios" => $servicioslistado->getAllOrderbyCategoria(),
     ]);
   }
+
+    public function listarServiciosNoUsr()
+  {
+    require_once "models/CategoriaServicioModel.php";
+    require_once "models/ServicioModel.php";
+
+    $categoriaServicios = new CategoriaServicioModel();
+    $servicioslistado = new ServicioModel();
+
+    $this->view->show("common/homeView.php", [
+      "categoriaServicios" => $categoriaServicios->getAll(),
+      "servicios" => $servicioslistado->getAllOrderbyCategoria(),
+    ]);
+  }
+
+
+
+  
+
 
   // Método del controlador para crear una nueva categoría de servicio
   public function nuevo()
