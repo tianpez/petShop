@@ -1,136 +1,203 @@
 <?php
+
 require_once "libs/Auth.php";
+
 class PedidoController
 {
-  // Atributo con el motor de plantillas del microframework
-  protected $view;
+    protected $view;
     protected $auth;
+
+    // Clave de Stripe (dashboard.stripe.com → Developers → API keys)
+    private $stripeSecretKey = 'sk_test_51TQ2T13sh71hwsnoucWPK00LOWtKFtZWJpkxJ29MJN2MypAdpgeRGj7zpuNHbY9hePZ0R1wy9UdMxauMTIAdpK6q00dicO0Nnj';
+
+    // URL base de la app
+    private $baseUrl = 'http://localhost/petShop';
 
     public function __construct()
     {
         $this->view = new View();
-        $this->auth = new Auth();   // Instanciamos Auth
+        $this->auth = new Auth();
 
-        // Proteger todo el controlador: solo admin puede entrar
+        // Cualquier usuario logueado puede acceder (checkout, pagoExito, pagoCancelado)
+        if (!isset($_SESSION['usr_app'])) {
+            header('Location: index.php?controlador=App&accion=login');
+            exit;
+        }
+    }
+
+    // ===== MÉTODOS DE ADMIN =====
+
+    public function listarPedidosAdmin()
+    {
         $this->auth->requireAdmin();
+        require_once "models/PedidoModel.php";
+        $pedido = new PedidoModel();
+        $data["lstPedidos"] = $pedido->getAll();
+        $this->view->show("admin/pedidoListarView.php", $data);
     }
 
-  // Método que procesa la petición para mostrar el listado de los items en admin
-  public function listarPedidosAdmin()
-  {
-    require_once "models/PedidoModel.php";
-    $pedido = new PedidoModel();
-    $lstPedidos = $pedido->getAll();
-    $data["lstPedidos"] = $lstPedidos;
-    $this->view->show("admin/pedidoListarView.php", $data);
-   
-  }
-  // Método del controlador para crear un nuevo item
-  public function nuevo()
-  {
-    require "models/PedidoModel.php";
-    $pedidos = new PedidoModel();
-    $lstPedidos = $pedidos->getAll();
+    public function nuevo()
+    {
+        $this->auth->requireAdmin();
+        require "models/PedidoModel.php";
+        $pedidos = new PedidoModel();
+        $errores = [];
 
-    $errores = [];
+        try {
+            if (isset($_REQUEST["submit"])) {
+                if (empty(trim($_REQUEST["id_usuario"] ?? ''))) $errores["id_usuario"] = "* Usuario obligatorio.";
+                if (empty(trim($_REQUEST["total"]      ?? ''))) $errores["total"]      = "* Total obligatorio.";
+                if (empty(trim($_REQUEST["estado"]     ?? ''))) $errores["estado"]     = "* Estado obligatorio.";
+                if (empty(trim($_REQUEST["fecha"]      ?? ''))) $errores["fecha"]      = "* Fecha obligatoria.";
 
-    try {
-      if (isset($_REQUEST["submit"])) {
-        if (!isset($_REQUEST["id_usuario"]) || empty(trim($_REQUEST["id_usuario"]))) {
-          $errores["id_usuario"] = "* Usuario: debes indicar un usuario.";
+                if (empty($errores)) {
+                    $pedidos->setIdUsuario($_REQUEST["id_usuario"]);
+                    $pedidos->setTotal($_REQUEST["total"]);
+                    $pedidos->setEstado($_REQUEST["estado"]);
+                    $pedidos->setFecha($_REQUEST["fecha"]);
+                    $pedidos->save();
+                    header("Location: index.php?controlador=Pedido&accion=listarPedidosAdmin");
+                    exit();
+                }
+            }
+            $this->view->show("admin/pedidoNuevoView.php", ["errores" => $errores]);
+        } catch (Exception $e) {
+            echo "Error: " . $e->getMessage();
         }
-        if (!isset($_REQUEST["total"]) || empty(trim($_REQUEST["total"]))) {
-          $errores["total"] = "* Total: es obligatorio el total.";
-        }
-        if (!isset($_REQUEST["estado"]) || empty(trim($_REQUEST["estado"]))) {
-          $errores["estado"] = "* Estado: es obligatorio el estado.";
-        }
-        if (!isset($_REQUEST["fecha"]) || empty(trim($_REQUEST["fecha"]))) {
-          $errores["fecha"] = "* Fecha: es obligatorio la fecha.";
-        } 
-        // Si no hay errores actualizamos en la BD
-        if (empty($errores)) {
-          $pedidos->setIdUsuario($_REQUEST["id_usuario"]);
-          $pedidos->setTotal($_REQUEST["total"]);
-          $pedidos->setEstado($_REQUEST["estado"]);
-          $pedidos->setFecha($_REQUEST["fecha"]);     
-          $pedidos->save();
-          // Finalmente llama al método listar para que devuelva vista con listado
-          header("Location: index.php?controlador=Pedido&accion=listar");
-          exit();
-        }
-      }
-      // Cargar vista del formulario
-      $this->view->show("admin/pedidoNuevoView.php", [
-        "lstPedidos" => $lstPedidos,
-        "errores" => $errores,
-      ]);
-    } catch (Exception $e) {
-      echo "Error: " . $e->getMessage();
     }
-  }
 
+    public function editar()
+    {
+        $this->auth->requireAdmin();
+        require_once "models/PedidoModel.php";
+        $pedidos    = new PedidoModel();
+        $pedidoItem = $pedidos->getById($_REQUEST["id_pedido"]);
+        $errores    = [];
 
+        if (isset($_REQUEST["submit"])) {
+            if (empty(trim($_REQUEST["id_usuario"] ?? ''))) $errores["id_usuario"] = "* Usuario obligatorio.";
+            if (empty(trim($_REQUEST["total"]      ?? ''))) $errores["total"]      = "* Total obligatorio.";
+            if (empty(trim($_REQUEST["estado"]     ?? ''))) $errores["estado"]     = "* Estado obligatorio.";
+            if (empty(trim($_REQUEST["fecha"]      ?? ''))) $errores["fecha"]      = "* Fecha obligatoria.";
 
-  // Método que procesa la petición para editar un item
-  public function editar()
-  {
-    require_once "models/PedidoModel.php";
-    $errores = [];
-    $pedidos = new PedidoModel();
-    $pedidoItem = $pedidos->getById($_REQUEST["id_pedido"]);
-    // Si se ha pulsado el botón de actualizar se procesa el formulario
-    if (isset($_REQUEST["submit"])) { 
-      
-      if (!isset($_REQUEST["id_usuario"]) || empty(trim($_REQUEST["id_usuario"]))) {
-        $errores["id_usuario"] = "* Usuario: debes indicar un usuario.";
-      }
-      if (!isset($_REQUEST["total"]) || empty(trim($_REQUEST["total"]))) {
-        $errores["total"] = "* Total: es obligatorio el total.";
-      }
-      if (!isset($_REQUEST["estado"]) || empty(trim($_REQUEST["estado"]))) {
-        $errores["estado"] = "* Estado: es obligatorio el estado.";
-      }
-      if (!isset($_REQUEST["fecha"]) || empty(trim($_REQUEST["fecha"]))) {
-        $errores["fecha"] = "* Fecha: es obligatorio la fecha.";
-      } 
-      
-      // Si no hay errores actualizamos en la BD
-      if (empty($errores)) {
-        $pedidoItem->setIdUsuario($_REQUEST["id_usuario"]);
-        $pedidoItem->setTotal($_REQUEST["total"]);
-        $pedidoItem->setEstado($_REQUEST["estado"]);
-        $pedidoItem->setFecha($_REQUEST["fecha"]);     
-        $pedidoItem->save();
-        // Finalmente llama al método listar para que devuelva vista con listado
-        header("Location: index.php?controlador=Pedido&accion=listar");
+            if (empty($errores)) {
+                $pedidoItem->setIdUsuario($_REQUEST["id_usuario"]);
+                $pedidoItem->setTotal($_REQUEST["total"]);
+                $pedidoItem->setEstado($_REQUEST["estado"]);
+                $pedidoItem->setFecha($_REQUEST["fecha"]);
+                $pedidoItem->save();
+                header("Location: index.php?controlador=Pedido&accion=listarPedidosAdmin");
+                exit();
+            }
+        }
+
+        $this->view->show("admin/pedidoEditarView.php", ["pedido" => $pedidoItem, "errores" => $errores]);
+    }
+
+    public function borrar()
+    {
+        $this->auth->requireAdmin();
+        require_once "models/PedidoModel.php";
+        $pedido     = new PedidoModel();
+        $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
+
+        if ($pedidoItem == null) {
+            $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
+            return;
+        }
+
+        $pedidoItem->delete();
+        header("Location: index.php?controlador=Pedido&accion=listarPedidosAdmin");
         exit();
-      }
     }
 
-    // Cargar vista del formulario
-    $this->view->show("admin/pedidoEditarView.php", [
-      "pedido" => $pedidoItem,
-      "errores" => $errores,
-    ]);
-  }
+    // ===== MÉTODOS DE STRIPE =====
 
+    public function checkout()
+    {
+        require_once 'models/CarritoModel.php';
+        require_once __DIR__ . '/../vendor/autoload.php';
 
+        $userId       = $_SESSION['usr_app']['usr_codigo'];
+        $carritoModel = new CarritoModel();
+        $items        = $carritoModel->getCarritoItems($userId);
 
+        if (empty($items)) {
+            header('Location: index.php?controlador=Carrito&accion=listar');
+            exit;
+        }
 
-  // Método para borrar un item
-  public function borrar()
-  {
-    require_once "models/PedidoModel.php";
-    $pedido = new PedidoModel();
-    $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
-    if ($pedidoItem == null) {
-      $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
-      return;
+        \Stripe\Stripe::setApiKey($this->stripeSecretKey);
+
+        $lineItems = [];
+        foreach ($items as $item) {
+            $lineItems[] = [
+                'price_data' => [
+                    'currency'     => 'eur',
+                    'product_data' => ['name' => $item['nombre']],
+                    'unit_amount'  => (int)($item['precio'] * 100),
+                ],
+                'quantity' => $item['cantidad'],
+            ];
+        }
+
+        $session = \Stripe\Checkout\Session::create([
+            'payment_method_types' => ['card'],
+            'line_items'           => $lineItems,
+            'mode'                 => 'payment',
+            'success_url'          => $this->baseUrl . '/index.php?controlador=Pedido&accion=pagoExito&session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url'           => $this->baseUrl . '/index.php?controlador=Pedido&accion=pagoCancelado',
+        ]);
+
+        header('Location: ' . $session->url);
+        exit;
     }
-    $pedidoItem->delete();
-    header("Location: index.php?controlador=Pedido&accion=listar");
-    exit();
-}
-}
 
+    public function pagoExito()
+    {
+        require_once 'models/CarritoModel.php';
+        require_once 'models/PedidoModel.php';
+        require_once __DIR__ . '/../vendor/autoload.php';
+
+        $sessionId = $_GET['session_id'] ?? null;
+
+        if (!$sessionId) {
+            header('Location: index.php?controlador=Carrito&accion=listar');
+            exit;
+        }
+
+        \Stripe\Stripe::setApiKey($this->stripeSecretKey);
+        $stripeSession = \Stripe\Checkout\Session::retrieve($sessionId);
+
+        if ($stripeSession->payment_status !== 'paid') {
+            $_SESSION['error'] = 'El pago no se completó correctamente.';
+            header('Location: index.php?controlador=Carrito&accion=listar');
+            exit;
+        }
+
+        $userId       = $_SESSION['usr_app']['usr_codigo'];
+        $carritoModel = new CarritoModel();
+        $pedidoModel  = new PedidoModel();
+
+        $items    = $carritoModel->getCarritoItems($userId);
+        $total    = $carritoModel->getCarritoTotal($userId);
+        $pedidoId = $pedidoModel->crearPedido($userId, $total);
+
+        foreach ($items as $item) {
+            $pedidoModel->agregarDetalle($pedidoId, $item['id_producto'], $item['cantidad'], $item['precio']);
+            $pedidoModel->descontarStock($item['id_producto'], $item['cantidad']);
+        }
+
+        $carritoModel->clearCart($userId);
+
+        $data['pedido_id'] = $pedidoId;
+        $data['total']     = $total;
+        $this->view->show('user/pagoExitoView.php', $data);
+    }
+
+    public function pagoCancelado()
+    {
+        $this->view->show('user/pagoCanceladoView.php', []);
+    }
+}
+?>

@@ -68,7 +68,7 @@ class CarritoController
         }
 
         if ($carritoModel->addToCart($userId, $productId, $quantity)) {
-            $_SESSION['success'] = 'Producto agregado al carrito';
+            $_SESSION['carrito_toast'] = 'Producto agregado al carrito';
         } else {
             $_SESSION['error'] = 'Error al agregar al carrito';
         }
