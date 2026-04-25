@@ -2,6 +2,9 @@
 -- BASE DE DATOS - PETSHOP 2026
 -- =====================================================
 
+SET NAMES 'utf8mb4';
+SET CHARACTER SET utf8mb4;
+
 DROP DATABASE IF EXISTS petshopdb2026;
 CREATE DATABASE petshopdb2026 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE petshopdb2026;

@@ -1,38 +1,35 @@
-// JavaScript para el carrito
-document.addEventListener('DOMContentLoaded', function() {
-    // Función para añadir producto al carrito
-    function addToCart(idProducto, cantidad = 1) {
-        fetch('controllers/CarritoController.php?action=add', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: 'id_producto=' + idProducto + '&cantidad=' + cantidad
-        })
-        .then(response => response.text())
-        .then(data => {
-            alert(data); // Mostrar mensaje
-            // Opcional: actualizar contador del carrito
-            updateCartCount();
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-    }
+document.addEventListener('DOMContentLoaded', function () {
 
-    // Función para actualizar contador (si hay)
-    function updateCartCount() {
-        // Aquí podrías hacer otra petición para obtener el número de items
-        // Por simplicidad, no lo implemento
-    }
+    const id_usuario = document.querySelector('#id_usuario')?.value;
 
-    // Ejemplo: añadir event listeners a botones
-    // Asumiendo que hay botones con clase 'add-to-cart'
-    const addButtons = document.querySelectorAll('.add-to-cart');
-    addButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const idProducto = this.getAttribute('data-id');
-            addToCart(idProducto);
+    // Interceptar formularios de agregar al carrito
+    document.querySelectorAll('form[action*="Carrito"][action*="agregar"]').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+
+            // Si no hay usuario logueado, mostrar aviso con Swal
+            if (!id_usuario || id_usuario === '' || id_usuario === 'null' || id_usuario === 'undefined') {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: "Iniciar sesión requerida",
+                    text: "Para añadir productos al carrito debe iniciar sesión.",
+                    icon: "info",
+                    showCancelButton: true,
+                    confirmButtonText: "Iniciar sesión",
+                    cancelButtonText: "Seguir navegando",
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#aaa",
+                    background: "#fff",
+                    color: "#333"
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        window.location.href = "index.php?controlador=App&accion=login";
+                    }
+                });
+            }
+            // Si hay usuario logueado, el formulario se envía normalmente
+
         });
     });
+
 });

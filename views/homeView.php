@@ -22,9 +22,6 @@ $categorias  = $categoria->getAll();
         include_once __DIR__ . "/admin/homeAdmView.php";
     } elseif (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'cliente') {
         include_once __DIR__ . "/user/homeUsrView.php";
-    } else {
-        // Usuario no logueado - mostrar home general
-        include_once __DIR__ . "/common/section-productos.php";
     }
 ?>
 
@@ -54,9 +51,6 @@ $categorias  = $categoria->getAll();
     <li class="nav-item">
         <a class="btn-menu" href="index.php?controlador=App&accion=login">
             <i class="fa-regular fa-user"></i> Iniciar Sesión
-        </a>
-          <a class="btn-menu" href="index.php?controlador=App&accion=login">
-            <i class="fa-solid fa-user"></i>
         </a>
     </li>
 

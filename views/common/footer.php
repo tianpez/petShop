@@ -1,9 +1,7 @@
 <footer class="text-center py-3">
     <hr>
     <p>
-        Realizado con fines educativos | 
-        <span class="firma-marca"></span><br>
-        2025
+        Sebastián López &amp; Andrés Pestana · Proyecto DAW 2026
     </p>
 
     <!-- Scripts JS -->
@@ -13,4 +11,23 @@
 <script src="assets/js/navControl.js"></script>
 <script src="assets/js/favoControl.js"></script>
 <script src="assets/js/serviciosControl.js"></script>
+<script src="assets/js/carrito.js"></script>
+
+<?php if (isset($_SESSION['carrito_toast'])): ?>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Swal.fire({
+            title: "¡Añadido al carrito!",
+            text: "<?= htmlspecialchars($_SESSION['carrito_toast']) ?>",
+            icon: "success",
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 2500,
+            timerProgressBar: true
+        });
+    });
+</script>
+<?php unset($_SESSION['carrito_toast']); endif; ?>
+
 </footer>
