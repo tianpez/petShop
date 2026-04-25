@@ -15,6 +15,7 @@
                         <span id="cart-count" class="badge badge-pill badge-primary" style="display: none;">0</span>
                     </a>
                 </li>
+                <?php if (isset($_SESSION['usr_app'])): ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
                        href="#"
@@ -23,7 +24,7 @@
                        data-bs-toggle="dropdown"
                        aria-expanded="false">
                         <i class="fa-solid fa-user"></i>
-                        <span>Mi Perfil</span>
+                        <span><?= htmlspecialchars($_SESSION['usr_app']['usr_email']) ?></span>
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="menuUsuario">
                         <li>
@@ -52,14 +53,20 @@
                         </li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
-                            <a id="logoutBtn"
-                               class="dropdown-item d-flex align-items-center gap-2 text-danger"
+                            <a class="dropdown-item d-flex align-items-center gap-2 text-danger"
                                href="index.php?controlador=App&accion=logout">
                                 <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
                             </a>
                         </li>
                     </ul>
                 </li>
+                <?php else: ?>
+                <li class="nav-item">
+                    <a class="btn-menu" href="index.php?controlador=App&accion=login">
+                        <i class="fa-regular fa-user"></i> Iniciar Sesión
+                    </a>
+                </li>
+                <?php endif; ?>
             </ul>
         </div>
     </div>

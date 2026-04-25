@@ -9,10 +9,7 @@ class CategoriaServicioController
     public function __construct()
     {
         $this->view = new View();
-        $this->auth = new Auth();   // Instanciamos Auth
-
-        // Proteger todo el controlador: solo admin puede entrar
-        $this->auth->requireAdmin();
+        $this->auth = new Auth();
     }
 
   //funcion para saber si el usuario es admin o cliente y mostrarle la vista correspondiente de lo contrario mostrarle la vista general

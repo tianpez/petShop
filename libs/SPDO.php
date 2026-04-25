@@ -20,8 +20,16 @@ class SPDO extends PDO
                 . "Faltan parámetros (dbhost, dbname o dbuser).");
         }
 
+        // Separar host y puerto si vienen juntos (ej: "127.0.0.1:3307")
+        $host = $dbhost;
+        $port = '';
+        if (strpos($dbhost, ':') !== false) {
+            [$host, $port] = explode(':', $dbhost, 2);
+        }
+
         // Construcción del DSN
-        $dsn = "mysql:host={$dbhost};dbname={$dbname};charset=utf8mb4";
+        $portPart = $port ? ";port={$port}" : '';
+        $dsn = "mysql:host={$host}{$portPart};dbname={$dbname};charset=utf8mb4";
 
         // Opciones recomendadas para PDO
         $options = [

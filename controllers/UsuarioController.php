@@ -9,10 +9,24 @@ class UsuarioController
     public function __construct()
     {
         $this->view = new View();
-        $this->auth = new Auth();   // Instanciamos Auth
+        $this->auth = new Auth();
 
-        // Proteger todo el controlador: solo admin puede entrar
-        $this->auth->requireAdmin();
+        // Cualquier usuario logueado puede entrar (el admin check va en cada método de admin)
+        if (!isset($_SESSION['usr_app'])) {
+            header('Location: index.php?controlador=App&accion=login');
+            exit;
+        }
+    }
+
+    // ---------------------
+    // PERFIL DEL USUARIO LOGUEADO
+    // ---------------------
+    public function perfilUsuario()
+    {
+        require_once "models/UsuarioModel.php";
+        $usuarioModel = new UsuarioModel();
+        $usuario = $usuarioModel->getById($_SESSION['usr_app']['usr_codigo']);
+        $this->view->show("user/usuarioPerfilView.php", ["usuario" => $usuario]);
     }
 
     // ---------------------
@@ -20,6 +34,7 @@ class UsuarioController
     // ---------------------
     public function listarUsuariosAdmin()
     {
+        $this->auth->requireAdmin();
         require_once "models/UsuarioModel.php";
 
         $usuarios = new UsuarioModel();
@@ -35,6 +50,7 @@ class UsuarioController
     // ---------------------
     public function nuevo()
     {
+        $this->auth->requireAdmin();
         require "models/UsuarioModel.php";
         $usuario = new UsuarioModel();
 
@@ -109,6 +125,7 @@ class UsuarioController
     // ---------------------
     public function editar()
     {
+        $this->auth->requireAdmin();
         require "models/UsuarioModel.php";
         $errores = [];
 
@@ -174,6 +191,7 @@ class UsuarioController
     // ---------------------
     public function borrar()
     {
+        $this->auth->requireAdmin();
         require_once "models/UsuarioModel.php";
 
         $usuario = new UsuarioModel();
