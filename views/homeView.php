@@ -33,11 +33,15 @@ include_once __DIR__ . "/common/header.php";
 
 <?php include_once __DIR__ . "/menuView.php"; ?>
 
+<?php include_once __DIR__ . "/common/hero.php"; ?>
+
 <?php include_once __DIR__ . "/common/promo.php"; ?>
 
 <?php include_once __DIR__ . "/common/section-servicios.php"; ?>
 
 <input type="hidden" id="id_usuario" value="">
+
+<?php include_once __DIR__ . "/common/strip-banner.php"; ?>
 
 <?php include_once __DIR__ . "/common/section-productos.php"; ?>
 

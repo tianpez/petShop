@@ -1,7 +1,9 @@
-<footer class="text-center py-3">
-    <hr>
-    <p>
-        Sebastián López &amp; Andrés Pestana · Proyecto DAW 2026
+<footer class="site-footer">
+    <p class="mb-0">
+        <span class="brand">petSHOP</span> · 2026 🐾
+    </p>
+    <p class="mb-0" style="opacity:.75; font-size:.85rem;">
+        Sebastián López &amp; Andrés Pestana · Proyecto DAW
     </p>
 
     <!-- Scripts JS -->

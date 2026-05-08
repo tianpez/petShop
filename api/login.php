@@ -18,7 +18,8 @@ if ($usuario && $model->autenticar($email, $password)) {
     $_SESSION['usr_app'] = [
         'usr_codigo' => $usuario->getIdUsuario(),
         'usr_email'  => $usuario->getEmail(),
-        'usr_rol'    => $usuario->getRol()
+        'usr_rol'    => $usuario->getRol(),
+        'usr_nombre' => $usuario->getNombre()   // se usa en el saludo del navbar
     ];
 
     echo json_encode(["ok" => true, "rol" => $usuario->getRol()]);

@@ -28,7 +28,11 @@ $rol = $auth->role() ?? 'null';
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- Estilos propios se reescriben los estilos de Bootstrap -->
-    <link rel="stylesheet" href="assets/css/estilos.css" type="text/css">
+    <!-- Estilos propios se reescriben los estilos de Bootstrap.
+         Se añade ?v=<timestamp> para forzar al navegador a recargar
+         el CSS cada vez que se modifica (evita caché obsoleta). -->
+    <link rel="stylesheet"
+          href="assets/css/estilos.css?v=<?= @filemtime(__DIR__ . '/../../assets/css/estilos.css') ?>"
+          type="text/css">
 </head>
 
