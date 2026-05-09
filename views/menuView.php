@@ -3,7 +3,10 @@
 <nav class="navbar  navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
         <div class="navbar-header">
-            <a class="navbar-brand" href="index.php?controlador=App&accion=home">petSHOP</a>
+            <!-- Logo compuesto: patita + "pet" blanco + "SHOP" verde esmeralda -->
+            <a class="navbar-brand" href="index.php?controlador=App&accion=home">
+                <span class="brand-icon">🐾</span><span class="brand-pet">pet</span><span class="brand-shop">SHOP</span>
+            </a>
       <ul class="nav navbar-nav justify-content-center menu-iconos">
 
 

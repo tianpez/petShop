@@ -1,9 +1,27 @@
+<?php
+/* ------------------------------------------------------------
+   Si la sesión NO tiene 'usr_nombre' (porque el usuario inició
+   sesión antes de añadir ese campo al login), lo recuperamos
+   de la BD por su id y lo guardamos en sesión para no repetir
+   la consulta en cada recarga.
+   ------------------------------------------------------------ */
+if (isset($_SESSION['usr_app']['usr_codigo']) && empty($_SESSION['usr_app']['usr_nombre'])) {
+    require_once __DIR__ . '/../../models/UsuarioModel.php';
+    $usuarioRow = (new UsuarioModel())->getById($_SESSION['usr_app']['usr_codigo']);
+    if ($usuarioRow) {
+        $_SESSION['usr_app']['usr_nombre'] = $usuarioRow->getNombre();
+    }
+}
+?>
 <!--------navbar general---------->
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
         <div class="navbar-header">
-            <a class="navbar-brand" href="index.php?controlador=App&accion=homeUser">petSHOP</a>
-            <ul class="nav navbar-nav justify-content-center menu-iconos">
+            <!-- Logo compuesto: patita + "pet" blanco + "SHOP" verde esmeralda -->
+            <a class="navbar-brand" href="index.php?controlador=App&accion=homeUser">
+                <span class="brand-icon">🐾</span><span class="brand-pet">pet</span><span class="brand-shop">SHOP</span>
+            </a>
+            <ul class="nav navbar-nav menu-iconos">
                 <li class="nav-item">
                     <a class="btn-menu" href="index.php?controlador=CategoriaServicio&accion=listarServiciosUsuario">
                         <i class=""></i> Servicios
@@ -16,7 +34,8 @@
                     </a>
                 </li>
                 <?php if (isset($_SESSION['usr_app'])): ?>
-                <li class="nav-item dropdown">
+                <!-- Item de usuario empujado al lado derecho del navbar -->
+                <li class="nav-item dropdown user-item">
                     <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
                        href="#"
                        id="menuUsuario"
@@ -24,7 +43,10 @@
                        data-bs-toggle="dropdown"
                        aria-expanded="false">
                         <i class="fa-solid fa-user"></i>
-                        <span><?= htmlspecialchars($_SESSION['usr_app']['usr_email']) ?></span>
+                        <!-- Saludo personalizado: usa el nombre guardado en sesión -->
+                        <span class="user-greeting">
+                            Hola, <?= htmlspecialchars($_SESSION['usr_app']['usr_nombre'] ?? 'Usuario') ?>
+                        </span>
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="menuUsuario">
                         <li>

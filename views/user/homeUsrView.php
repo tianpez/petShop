@@ -27,13 +27,15 @@ $categorias  = $categoria->getAll();
 
 <?php include_once __DIR__ . "/menuUsrView.php";?>
 
+<?php include_once __DIR__ . "/../common/hero.php"; ?>
 
-
-<?php  
+<?php
     //realizar un boton id_usuario escondido en el html para pasarlo a js
 
     echo '<input type="hidden" id="id_usuario" value="' . $_SESSION['usr_app']['usr_codigo'] . '">';
     ?>
+
+<?php include_once __DIR__ . "/../common/strip-banner.php"; ?>
 
 <?php include_once __DIR__ . "/../common/section-productos.php"; ?>
 
