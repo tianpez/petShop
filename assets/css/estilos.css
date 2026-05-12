@@ -1,84 +1,51 @@
 /* ============================================
    VARIABLES & ESTILOS GENERALES
-   Paleta profesional "Marina & Esmeralda" — azul marino
-   institucional, verde esmeralda para acciones y un fondo
-   gris azulado claro que aporta seriedad de tienda online.
    ============================================ */
 :root {
-    /* === Colores principales === */
-    --clr-primary: #3b82f6;        /* Azul vivo: navbar, marca, títulos */
-    --clr-primary-dark: #2563eb;   /* Azul más oscuro: hover */
+    --clr-primary: #3b82f6;
+    --clr-primary-dark: #2564eb85;
+    --clr-white: #ffffff;
+    --clr-black: #000000;
 
-    --clr-secondary: #f97316;      /* Naranja: botones de acción y acentos */
-    --clr-secondary-dark: #ea580c; /* Naranja oscuro: hover */
+    --clr-secondary: #f97316;
+    --clr-secondary-dark: #ea580c;
 
-    --clr-accent: #f4d35e;         /* Amarillo: destacados puntuales */
+    --clr-accent: #f4d35e;
 
-    /* === Fondos y superficies === */
-    --clr-bg: #fdefd8;             /* Blanco cálido con toque naranja suave */
-    --clr-surface: #ffffff;        /* Blanco puro: tarjetas */
-    --clr-border: #ecdcc0;         /* Borde sutil beige cálido */
+    --clr-bg: #ffffff;
+    --clr-surface: #ffffff;
+    --clr-border: #e4e0da;
 
-    /* === Tipografía === */
-    --clr-text: #1f2937;           /* Slate oscuro: texto principal */
-    --clr-text-soft: #6b7280;      /* Slate medio: texto secundario */
-    --clr-text-on-dark: #ffffff;   /* Blanco para texto sobre azul */
+    --clr-text: #1f2937;
+    --clr-text-soft: #6b7280;
+    --clr-text-on-dark: #ffffff;
 
-    /* === Estados === */
     --clr-success: #16a34a;
     --clr-warning: #f4d35e;
-    --clr-danger:  #dc3545;
+    --clr-danger: #dc3545;
 
-    /* === Sombras: en gris neutro para que destaquen sobre el
-       fondo cálido sin teñir las tarjetas. === */
-    --shadow-soft:  0 6px 20px rgba(0, 0, 0, 0.10);
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.10);
     --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.20);
 
-    /* === Tipografías === */
     --font-main: 'Poppins', sans-serif;
     --font-alt: 'Arial', sans-serif;
 
-    /* === Tamaños base === */
     --font-size-base: 16px;
     --radius: 12px;
 }
 
-/* Scroll suave al hacer click en anchors (#productos, etc.) */
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
-/* Fondo: blanco cálido + patrón de huellas SVG sutil en
-   tono beige (#f0d8b3), un punto más oscuro que el fondo
-   #fdefd8 para que la textura se note pero no distraiga. */
 body {
     font-family: var(--font-main);
     margin: 0;
     padding: 0;
     color: var(--clr-text);
     background-color: var(--clr-bg);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='%23f0d8b3' opacity='0.55'><ellipse cx='45' cy='55' rx='14' ry='17'/><ellipse cx='22' cy='30' rx='6' ry='9'/><ellipse cx='45' cy='22' rx='7' ry='10'/><ellipse cx='68' cy='30' rx='6' ry='9'/><ellipse cx='13' cy='52' rx='5' ry='7'/><ellipse cx='77' cy='52' rx='5' ry='7'/></g></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='%23f0d8b3' opacity='0.15'><ellipse cx='45' cy='55' rx='14' ry='17'/><ellipse cx='22' cy='30' rx='6' ry='9'/><ellipse cx='45' cy='22' rx='7' ry='10'/><ellipse cx='68' cy='30' rx='6' ry='9'/><ellipse cx='13' cy='52' rx='5' ry='7'/><ellipse cx='77' cy='52' rx='5' ry='7'/></g></svg>");
     background-repeat: repeat;
-    background-size: 55px 55px;       /* huellas pequeñas y discretas */
+    background-size: 55px 55px;
 }
-
-
-/* ///ESTILOS DE LOS FORMULARIOS */
-
-
-
-.btn-submenu {
-    color: var(--clr-primary);
-    padding: 8px 14px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    /* transition: 0.25s ease; */
-}
-
 
 /* ============================================
    NAV SUPERIOR / ICONOS
@@ -86,13 +53,16 @@ body {
 .menu-iconos {
     list-style: none;
     display: flex;
+    align-items: center;
+    flex: 1;
+    flex-wrap: wrap;
     gap: 15px;
     padding: 0;
+    margin: 0;
 }
 
-/* Enlaces del menú: texto blanco sobre la navbar azul marino */
 .menu-iconos .nav-item a.btn-menu {
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--clr-white);
     padding: 8px 14px;
     border-radius: 8px;
     text-decoration: none;
@@ -104,35 +74,21 @@ body {
     transition: 0.25s ease;
 }
 
-/* Hover: fondo blanco translúcido para resaltar sobre azul marino */
 .menu-iconos .nav-item a.btn-menu:hover {
     background: rgba(255, 255, 255, 0.15);
-    color: #fff;
     transform: translateY(-2px);
 }
 
-.menu-iconos i {
-    font-size: 17px;
-}
+.menu-iconos i { font-size: 17px; }
 
-/* Item activo del menú: borde y leve relleno verde esmeralda */
 .btn-menu.active {
-    background-color: rgba(249, 115, 22, 0.30);   /* naranja translúcido */
-    color: #fff;
+    background-color: rgba(249, 115, 22, 0.30);
     border-color: var(--clr-secondary);
 }
 
-.show-dropdown {
-    display: block;
-}
-.hide-dropdown {
-    display: none;
-}
-
-.showProfileMenu {
-    display: block;
-}
-
+.show-dropdown { display: block; }
+.hide-dropdown { display: none; }
+.showProfileMenu { display: block; }
 
 /* ============================================
    BANNERS PROMOCIONALES
@@ -149,13 +105,11 @@ body {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius);
-    cursor: pointer;
     box-shadow: var(--shadow-soft);
     transition: 1.5s ease;
 }
 
 .banner:hover {
-
     transform: translateY(-6px) scale(1.05);
     box-shadow: var(--shadow-hover);
 }
@@ -167,16 +121,14 @@ body {
     transition: transform 0.6s ease;
 }
 
-.banner:hover img {
-    transform: scale(1.12);
-}
+.banner:hover img { transform: scale(1.12); }
 
 .banner-text {
     position: absolute;
     bottom: 0;
     left: 0;
     padding: 22px;
-    color: white;
+    color: var(--clr-white);
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
 }
 
@@ -192,39 +144,29 @@ body {
     opacity: 0.9;
 }
 
-/* Tamaños */
-.banner.full {
-    height: 320px;
-}
-
+.banner.full { height: 320px; }
 .banner-row {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
 }
-
-.banner.half {
-    height: 260px;
-}
-
+.banner.half { height: 260px; }
 
 /* ============================================
    PRODUCTOS
    ============================================ */
-/* Sección de productos: padding amplio para separar visualmente
-   de la franja superior y del footer. */
 .productos {
-    padding: 70px 30px;          /* más aire arriba/abajo */
+    padding: 70px 30px;
     max-width: 1200px;
     margin: auto;
 }
 
-/* Título "Nuestros Productos" más grande y destacado */
 .productos h2 {
     text-align: center;
-    margin-bottom: 40px;         /* más separación con la grid */
-    font-size: 2.8rem;           /* tamaño aumentado */
+    margin-bottom: 40px;
+    font-size: 2.8rem;
     font-weight: 700;
+    color: var(--clr-primary);
 }
 
 .productos-grid {
@@ -233,85 +175,85 @@ body {
     gap: 25px;
 }
 
-
-/* === TARJETA DE PRODUCTO ===
-   Fondo blanco, borde sutil gris azulado.
-   Al hacer hover sube ligeramente y la sombra se acentúa.
-   La transición afecta solo a transform y box-shadow para que
-   sea suave y no recalcule colores. */
 .card-product {
     background: var(--clr-surface);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-    overflow: hidden;            /* recorta la imagen al hacer zoom */
+    overflow: hidden;
     box-shadow: var(--shadow-soft);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 420px;           /* altura mínima: imagen + body */
-    padding: 0;
+    min-height: 420px;
 }
 
-/* Hover: la tarjeta sube 8px y la sombra se vuelve más profunda */
 .card-product:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-hover);
 }
 
-/* Contenido */
- .card-body {
-    padding: 12px 16px;
-     display: flex;
-    flex-grow: 1;
-   
-    flex-direction: column;
-    
-} 
-
-.card-body img {
+.card-img-wrap {
     width: 100%;
-    height: 190px;
-    object-fit: cover;
+    height: 180px;
+    overflow: hidden;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: #f3f6fa;
 }
 
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
 
-/* producto marca */
-.card-body title h3 {
+.card-product:hover .card-img-wrap img {
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body .card-title h3 {
     font-size: 1.05rem;
-    margin: 0 ;
+    margin: 0;
     font-weight: 600;
 }
-/* producto nombre */
-.card-body span {
+
+.card-body .card-title span {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--clr-text-soft);
+    margin-top: 4px;
 }
 
-/* producto descripcion */
-.card-body p {
+.card-body .card-text {
     font-size: 0.9rem;
-    color: #555;
-   
-    flex-grow: 1; 
+    color: var(--clr-text-soft);
+    flex-grow: 1;
 }
 
-/* producto precio: verde esmeralda para destacar la acción de compra */
-.card-body text span {
-    display: block;
-    margin-top: 6px;
-    font-size: 1.15rem;
-    font-weight: bold;
-    color: var(--clr-secondary);
+.card-body .card-price {
+    font-size: 1rem;
+    color: var(--clr-black);
+    margin-bottom: 12px;
 }
 
+.card-body .card-price span:last-child {
+    vertical-align: middle;
+    font-size: 0.8rem;
+}
 
-/* === Botón Favorito === */
+/* Favorito */
 .add-to-favorite {
     position: absolute;
     top: 8px;
     right: 10px;
-    color: #000000;
+    color: #000;
     background: rgba(255, 255, 255, 0.336);
     border: none;
     font-size: 1.2rem;
@@ -327,13 +269,10 @@ body {
     transform: scale(1.15);
 }
 
-.favorite-active {
-    color: red;
-}
+.favorite-active { color: red; }
 
-
-/* === Botón agregar al carrito === */
-.add-to-car{
+/* Botón carrito */
+.add-to-car {
     margin: auto;
     align-self: stretch;
     padding: 12px;
@@ -342,15 +281,13 @@ body {
     font-size: 1.2rem;
     transition: 0.25s ease;
 }
-/* Hover: el texto crece y se vuelve verde principal */
+
 .add-to-car:hover {
     color: var(--clr-primary-dark);
     font-weight: 900;
     font-size: 1.3rem;
     transform: translateY(-2px);
 }
-
-
 
 /* ============================================
    SERVICIOS
@@ -367,14 +304,14 @@ body {
     margin-bottom: 25px;
     font-size: 2.2rem;
     font-weight: 700;
+    color: var(--clr-primary);
 }
-
 
 .card-servicio {
     font-size: 0.2rem;
     min-width: 100px;
     border: 1px solid #ddd;
-    border-radius: 10px 0px 0px 10px;
+    border-radius: 10px 0 0 10px;
     padding: 1rem;
     cursor: pointer;
     background: #fff;
@@ -392,41 +329,50 @@ body {
     box-shadow: 0 6px 15px rgba(0,0,0,.1);
 }
 
-/* Tarjeta de servicio seleccionada: borde verde + fondo verde muy claro */
 .card-servicio.selected {
     border: 2px solid var(--clr-primary);
     background: rgba(95, 167, 118, 0.12);
     transform: scale(1.04);
 }
 
-
-
-.card-servicio.hidden {
-  display: none;
-}
-
+.card-servicio.hidden { display: none; }
 
 /* ============================================
-   DASHBOARD / ANALÍTICAS
+   DASHBOARD
    ============================================ */
-  .card { box-shadow:0 2px 6px rgba(0,0,0,0.06); }
-  .div-dash:hover { box-shadow:var(--shadow-hover); transform: translateY(-2px);transition: 0.25s ease; }
-    .kpi { font-size:1.6rem; font-weight:700; }
-    .kpi-sub { color:var(--clr-primary); }
-    .chart-wrap { height:320px; }
-   
-   
-    
-    /*-----------------------------------------------------------------------------------------------*/
-    /*      MOBILE       */
-    /*-----------------------------------------------------------------------------------------------*/
- 
-@media (max-width: 768px) {
+.card { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.div-dash:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+    transition: 0.25s ease;
+}
+.kpi { font-size: 1.6rem; font-weight: 700; }
+.kpi-sub { color: var(--clr-primary); }
+.chart-wrap { height: 320px; }
+
+/* ============================================
+   MOBILE
+   ============================================ */
+@media (min-width: 350px) and (max-width: 600px) {
+    .navbar .navbar-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .hero { min-height: 320px; padding: 40px 16px; }
+    .hero-title { font-size: 2rem; }
+    .hero-subtitle { font-size: 1rem; }
 
     .servicios-carousel {
         gap: 0.75rem;
         padding: 0.75rem;
         scroll-snap-type: x mandatory;
+    }
+
+    .servicios-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
     }
 
     .servicio-card {
@@ -440,21 +386,12 @@ body {
         object-fit: cover;
     }
 
-    .categoria-card {
-        margin-bottom: 1rem;
-    }
+    .categoria-card { margin-bottom: 1rem; }
 }
 
-
 /* ============================================
-   PALETA PROFESIONAL — OVERRIDES Y SECCIONES NUEVAS
-   Sobrescribe Bootstrap y añade los componentes
-   visuales nuevos: hero y footer.
+   HERO & FOOTER
    ============================================ */
-
-
-/* --- 1. NAVBAR ----------------------------------------------- */
-/* Fondo azul marino, sombra suave y texto blanco */
 .navbar.bg-body-tertiary,
 .navbar {
     background-color: var(--clr-primary) !important;
@@ -462,7 +399,6 @@ body {
     padding: 0.75rem 1rem;
 }
 
-/* Marca "petSHOP": blanco grande y destacado */
 .navbar .navbar-brand {
     color: #fff;
     font-weight: 800;
@@ -472,20 +408,11 @@ body {
     align-items: center;
     gap: 6px;
 }
-.navbar .navbar-brand:hover {
-    opacity: 0.9;
-}
 
-/* Logo compuesto: 🐾 + "pet" (blanco) + "SHOP" (verde esmeralda) */
-.brand-icon { font-size: 1.4rem; }                /* tamaño de la patita */
-.brand-pet  { color: #fff; }                      /* parte "pet" en blanco */
-.brand-shop { color: var(--clr-secondary); }      /* parte "SHOP" en verde */
+.brand-icon { font-size: 1.4rem; }
+.brand-pet { color: #fff; }
+.brand-shop { color: var(--clr-secondary); }
 
-
-/* --- 1.b USUARIO EN EL NAVBAR (lado derecho) ----------------- */
-/* navbar-header pasa a ser un contenedor flex que ocupa todo
-   el ancho. Así la marca queda a la izquierda y la lista de
-   enlaces (menu-iconos) llena el resto del espacio. */
 .navbar .navbar-header {
     display: flex;
     align-items: center;
@@ -493,46 +420,15 @@ body {
     gap: 1rem;
 }
 
-/* La lista del menú es flex y crece hasta llenar el espacio
-   restante. El item del usuario usará margin-left: auto para
-   ir al extremo derecho. */
-.menu-iconos {
-    display: flex;
-    align-items: center;
-    flex: 1;                /* ocupa todo el ancho restante */
-    flex-wrap: wrap;
-    margin: 0;
-}
-
-/* Item específico del usuario logueado: empujado al extremo
-   derecho del navbar, con un borde sutil y padding a la izquierda
-   para separarlo visualmente del resto de enlaces. */
 .menu-iconos .user-item {
-    margin-left: auto;                              /* empuja a la derecha */
+    margin-left: auto;
     padding-left: 18px;
     border-left: 1px solid rgba(255, 255, 255, 0.20);
 }
 
-/* Saludo "Hola, [nombre]" en blanco y bien legible sobre azul */
-.user-greeting {
-    color: #fff;
-    font-weight: 500;
-    font-size: 1rem;
-}
+.menu-iconos .user-item .nav-link { color: #fff; }
+.menu-iconos .user-item .nav-link:hover { color: var(--clr-secondary); }
 
-/* El dropdown del usuario hereda colores del navbar (texto blanco) */
-.menu-iconos .user-item .nav-link {
-    color: #fff;
-}
-.menu-iconos .user-item .nav-link:hover {
-    color: var(--clr-secondary);
-}
-
-
-/* --- 2. HERO SECTION ----------------------------------------- */
-/* Sección presentación bajo la navbar.
-   Usa una imagen de Unsplash de fondo + overlay azul marino
-   semitransparente para que el texto blanco se lea bien. */
 .hero {
     position: relative;
     min-height: 420px;
@@ -542,19 +438,15 @@ body {
     text-align: center;
     color: #fff;
     background-image:
-        linear-gradient(rgba(59, 130, 246, 0.55), rgba(37, 99, 235, 0.65)),
+        linear-gradient(rgba(59, 130, 246, 0.55), rgba(148, 174, 231, 0.65)),
         url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
     background-position: center;
     padding: 60px 20px;
 }
 
-/* Contenedor centrado para el contenido del hero */
-.hero-content {
-    max-width: 800px;
-}
+.hero-content { max-width: 800px; }
 
-/* Título principal del hero */
 .hero-title {
     font-size: 3rem;
     font-weight: 700;
@@ -562,14 +454,12 @@ body {
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-/* Subtítulo del hero (texto descriptivo) */
 .hero-subtitle {
     font-size: 1.15rem;
     margin: 0 0 28px;
     opacity: 0.95;
 }
 
-/* Botón principal del hero "Ver productos" en verde esmeralda */
 .hero-btn {
     display: inline-block;
     background: var(--clr-secondary);
@@ -579,101 +469,15 @@ body {
     font-weight: 600;
     border-radius: 50px;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.40);   /* halo naranja */
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.40);
     transition: background 0.25s ease, transform 0.25s ease;
 }
+
 .hero-btn:hover {
     background: var(--clr-secondary-dark);
-    color: #fff;
     transform: translateY(-2px);
 }
 
-/* Adaptación responsive del hero en móviles */
-@media (max-width: 600px) {
-    .hero { min-height: 320px; padding: 40px 16px; }
-    .hero-title    { font-size: 2rem; }
-    .hero-subtitle { font-size: 1rem; }
-}
-
-
-/* --- 3. TÍTULOS DE SECCIÓN ----------------------------------- */
-/* "Nuestros Productos", "Servicios"... en azul marino */
-.productos h2,
-.servicios h2 {
-    color: var(--clr-primary);
-}
-
-
-/* --- 4. BOTONES BOOTSTRAP ------------------------------------ */
-/* Botón sólido azul marino: usos institucionales (login, guardar...) */
-.btn-primary {
-    background-color: var(--clr-primary);
-    border-color: var(--clr-primary);
-    color: #fff;
-}
-.btn-primary:hover,
-.btn-primary:focus,
-.btn-primary:active {
-    background-color: var(--clr-primary-dark);
-    border-color: var(--clr-primary-dark);
-    color: #fff;
-}
-
-/* Botón outline → reutilizado por "Agregar al carrito":
-   se pinta en VERDE ESMERALDA sólido con esquinas muy redondeadas
-   y texto blanco; en hover oscurece. */
-.btn-outline-primary {
-    background-color: var(--clr-secondary);
-    border: 1px solid var(--clr-secondary);
-    color: #fff;
-    border-radius: 50px;          /* esquinas pill */
-    padding: 8px 18px;
-    font-weight: 500;
-    transition: background 0.25s ease, transform 0.25s ease;
-}
-.btn-outline-primary:hover,
-.btn-outline-primary:focus,
-.btn-outline-primary:active {
-    background-color: var(--clr-secondary-dark);
-    border-color: var(--clr-secondary-dark);
-    color: #fff;
-    transform: translateY(-1px);
-}
-
-/* Otros botones de estado para mantener coherencia */
-.btn-success {
-    background-color: var(--clr-secondary);
-    border-color: var(--clr-secondary);
-}
-.btn-success:hover {
-    background-color: var(--clr-secondary-dark);
-    border-color: var(--clr-secondary-dark);
-}
-.btn-warning {
-    background-color: var(--clr-accent);
-    border-color: var(--clr-accent);
-    color: var(--clr-text);
-}
-.btn-danger {
-    background-color: var(--clr-danger);
-    border-color: var(--clr-danger);
-}
-
-
-/* --- 5. ENLACES GENERALES ------------------------------------ */
-/* Enlaces sin clase: azul marino, hover en verde esmeralda */
-a {
-    color: var(--clr-primary);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-a:hover {
-    color: var(--clr-secondary);
-}
-
-
-/* --- 6. FOOTER ----------------------------------------------- */
-/* Footer simple azul con texto blanco centrado */
 .site-footer {
     background: var(--clr-primary);
     color: #fff;
@@ -682,52 +486,20 @@ a:hover {
     margin-top: 40px;
     font-size: 0.95rem;
 }
+
 .site-footer .brand {
     font-weight: 700;
     letter-spacing: 0.5px;
 }
-.site-footer a {
-    color: var(--clr-secondary);
-}
-.site-footer a:hover {
-    color: #fff;
-}
 
+.site-footer a { color: var(--clr-secondary); }
+.site-footer a:hover { color: #fff; }
 
-/* --- 7. IMAGEN DE LA TARJETA DE PRODUCTO --------------------- */
-/* La imagen va en un contenedor con overflow:hidden para que,
-   al hacer hover, la imagen pueda crecer un 5% (scale 1.05)
-   sin desbordar la tarjeta. Da efecto "zoom" suave. */
-.card-img-wrap {
-    width: 100%;
-    height: 180px;
-    overflow: hidden;
-    border-radius: var(--radius) var(--radius) 0 0;
-    background: #f3f6fa;     /* fondo gris claro mientras carga */
-}
-
-.card-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;       /* recorta para llenar el espacio */
-    transition: transform 0.4s ease;
-}
-
-/* Al pasar el ratón por la tarjeta, su imagen hace zoom */
-.card-product:hover .card-img-wrap img {
-    transform: scale(1.05);
-}
-
-
-/* --- 8. FRANJA SEPARADORA (entre hero y productos) ----------- */
-/* Banda horizontal naranja oscuro (#ea6c00) con dos líneas:
-     - .strip-main : mensaje principal grande
-     - .strip-sub  : subtexto secundario más pequeño y suave
-   El color se hardcodea aquí (no se reutiliza la variable
-   --clr-secondary) para que la franja se diferencie del
-   botón "Ver productos" del hero, que sigue siendo #f97316. */
+/* ============================================
+   FRANJA SEPARADORA
+   ============================================ */
 .strip-banner {
-    background: #ea6c00;         /* naranja más oscuro que el botón */
+    background: #ff9334;
     color: #fff;
     text-align: center;
     padding: 22px 16px;
@@ -741,8 +513,7 @@ a:hover {
 }
 
 .strip-banner .strip-sub {
-    margin: 4px 0 0;             /* pequeña separación con el principal */
+    margin: 4px 0 0;
     font-size: 0.9rem;
     opacity: 0.92;
 }
-
