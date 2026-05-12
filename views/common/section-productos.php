@@ -83,7 +83,9 @@ function imgProducto(object $item): string
                         </h3>
 
                         <p class="card-text"><?= htmlspecialchars($item->getDescripcion()) ?></p>
-                        <span>Precio: <?= number_format($item->getPrecio(), 2) ?>€</span>
+                        <div class="card-price">
+                        <span><?= number_format($item->getPrecio(), 2) ?></span><span>€</span>
+                        </div>
 
                         <!-- BOTONES -->
 
