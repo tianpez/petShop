@@ -78,6 +78,67 @@ class CarritoController
     }
 
     // ---------------------
+    // AGREGAR SERVICIO
+    // ---------------------
+    public function agregarServicio()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('HTTP/1.1 405 Method Not Allowed');
+            exit;
+        }
+
+        $userId = $_SESSION['usr_app']['usr_codigo'];
+        $servicioId = $_POST['id_servicio'] ?? null;
+        $quantity = $_POST['cantidad'] ?? 1;
+
+        if (!$servicioId || !is_numeric($servicioId) || !is_numeric($quantity) || $quantity < 1) {
+            $_SESSION['error'] = 'Datos inválidos para agregar el servicio';
+            header('Location: ' . $_SERVER['HTTP_REFERER']);
+            exit;
+        }
+
+        require_once "models/CarritoModel.php";
+        $carritoModel = new CarritoModel();
+
+        // Los servicios no tienen stock, asi que no hace falta comprobarlo
+        if ($carritoModel->addServicioToCart($userId, $servicioId, $quantity)) {
+            $_SESSION['carrito_toast'] = 'Servicio agregado al carrito';
+        } else {
+            $_SESSION['error'] = 'Error al agregar al carrito';
+        }
+
+        header('Location: ' . $_SERVER['HTTP_REFERER']);
+        exit;
+    }
+
+    // ---------------------
+    // QUITAR SERVICIO
+    // ---------------------
+    public function quitarServicio()
+    {
+        $userId = $_SESSION['usr_app']['usr_codigo'];
+        $servicioId = $_GET['id_servicio'] ?? null;
+
+        if (!$servicioId || !is_numeric($servicioId)) {
+            $_SESSION['error'] = 'Servicio inválido';
+            header('Location: index.php?controlador=Carrito&accion=listar');
+            exit;
+        }
+
+        require_once "models/CarritoModel.php";
+        $carritoModel = new CarritoModel();
+
+        if ($carritoModel->removeServicioFromCart($userId, $servicioId)) {
+            $_SESSION['success'] = 'Servicio eliminado del carrito';
+        } else {
+            $_SESSION['error'] = 'Error al eliminar del carrito';
+        }
+
+        header('Location: index.php?controlador=Carrito&accion=listar');
+        exit;
+    }
+
+    // ---------------------
     // QUITAR PRODUCTO
     // ---------------------
     public function quitar()

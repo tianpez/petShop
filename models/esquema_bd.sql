@@ -189,14 +189,18 @@ CREATE TABLE favoritos (
 CREATE TABLE carrito (
     id_carrito INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
-    id_producto INT NOT NULL,
+    id_producto INT NULL,
+    id_servicio INT NULL,
     cantidad INT NOT NULL DEFAULT 1,
     fecha_agregado DATETIME DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_carrito (id_usuario, id_producto),
+    UNIQUE KEY unique_carrito_prod (id_usuario, id_producto),
+    UNIQUE KEY unique_carrito_serv (id_usuario, id_servicio),
     CONSTRAINT fk_carrito_usuario FOREIGN KEY (id_usuario)
         REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
     CONSTRAINT fk_carrito_producto FOREIGN KEY (id_producto)
-        REFERENCES productos(id_producto) ON DELETE CASCADE
+        REFERENCES productos(id_producto) ON DELETE CASCADE,
+    CONSTRAINT fk_carrito_servicio FOREIGN KEY (id_servicio)
+        REFERENCES servicios(id_servicio) ON DELETE CASCADE
 );
 
 -- =====================================================
