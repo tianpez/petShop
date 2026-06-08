@@ -36,16 +36,18 @@
             <div class="servicio-card">
               <h6><?= htmlspecialchars($servicio->getNombre()) ?></h6>
               <p><?= htmlspecialchars($servicio->getDescripcion()) ?></p>
-              <strong><?= number_format($servicio->getPrecio(), 2) ?>€</strong>
 
-              <!-- Boton agregar al carrito, igual que en productos -->
-              <form method="post" action="index.php?controlador=Carrito&accion=agregarServicio" class="d-inline">
-                <input type="hidden" name="id_servicio" value="<?= $servicio->getId() ?>">
-                <input type="hidden" name="cantidad" value="1">
-                <button type="submit" class="btn btn-outline-primary btn-sm">
-                  <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
-                </button>
-              </form>
+              <!-- Precio y boton agrupados al pie de cada tarjeta -->
+              <div class="servicio-footer">
+                <span class="servicio-precio"><?= number_format($servicio->getPrecio(), 2) ?>€</span>
+                <form method="post" action="index.php?controlador=Carrito&accion=agregarServicio" class="d-inline">
+                  <input type="hidden" name="id_servicio" value="<?= $servicio->getId() ?>">
+                  <input type="hidden" name="cantidad" value="1">
+                  <button type="submit" class="btn btn-outline-primary btn-sm">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                  </button>
+                </form>
+              </div>
             </div>
           <?php endforeach; ?>
         </div>
