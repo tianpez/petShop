@@ -184,6 +184,10 @@ class PedidoController
         $pedidoId = $pedidoModel->crearPedido($userId, $total);
 
         foreach ($items as $item) {
+            // Los servicios no se guardan en pedido_detalle ni descuentan stock
+            if ($item['tipo'] === 'servicio') {
+                continue;
+            }
             $pedidoModel->agregarDetalle($pedidoId, $item['id_producto'], $item['cantidad'], $item['precio']);
             $pedidoModel->descontarStock($item['id_producto'], $item['cantidad']);
         }
