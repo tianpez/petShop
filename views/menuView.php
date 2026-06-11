@@ -11,6 +11,18 @@
 
 
     <li class="nav-item">
+        <a class="btn-menu" href="index.php?controlador=App&accion=home#productos">
+            <i class="fa-solid fa-bag-shopping"></i> Productos
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="btn-menu" href="index.php?controlador=App&accion=home#servicios">
+            <i class="fa-solid fa-paw"></i> Servicios
+        </a>
+    </li>
+
+    <li class="nav-item">
         <a class="btn-menu" href="index.php?controlador=Carrito&accion=listar">
             <i class="fa-solid fa-cart-shopping"></i> Carrito
         </a>

@@ -27,7 +27,7 @@
       <?php $idCat = $categoria->getId(); ?>
       <?php if (empty($agrupados[$idCat])) continue; ?>
 
-      <div class="categoria-bloque">
+      <div class="categoria-bloque" id="cat-<?= $idCat ?>">
         <h3 class="categoria-titulo"><?= htmlspecialchars($categoria->getNombre()) ?></h3>
         <p class="categoria-desc"><?= htmlspecialchars($categoria->getDescripcion()) ?></p>
 

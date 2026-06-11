@@ -21,7 +21,7 @@ function iconoServicio(string $nombre): string
     return 'fa-paw'; // genérico
 }
 ?>
-<section class="servicios">
+<section class="servicios" id="servicios">
     <h2>Nuestros Servicios</h2>
 
 
@@ -29,14 +29,16 @@ function iconoServicio(string $nombre): string
         <?php if (!empty($listadoCatServicios)): ?>
             <?php foreach ($listadoCatServicios as $item): ?>
 
-                    <div class="card-servicio">
-                        <div class="card-body">
-                            <i class="fa-solid <?= iconoServicio($item->getNombre()) ?> card-icon"></i>
-                            <h3 class="card-title"><?= htmlspecialchars($item->getNombre()) ?></h3>
-                            <p class="card-text"><?= htmlspecialchars($item->getDescripcion()) ?></p>
-
+                    <a class="card-servicio-link"
+                       href="index.php?controlador=CategoriaServicio&accion=listarServicios#cat-<?= $item->getId() ?>">
+                        <div class="card-servicio">
+                            <div class="card-body">
+                                <i class="fa-solid <?= iconoServicio($item->getNombre()) ?> card-icon"></i>
+                                <h3 class="card-title"><?= htmlspecialchars($item->getNombre()) ?></h3>
+                                <p class="card-text"><?= htmlspecialchars($item->getDescripcion()) ?></p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
 
             <?php endforeach; ?>
         <?php else: ?>

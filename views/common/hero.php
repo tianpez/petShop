@@ -9,6 +9,9 @@
         <p class="hero-subtitle">
             Productos, servicios y los mejores cuidados para que tu compañero viva feliz.
         </p>
-        <a href="#productos" class="hero-btn">Ver productos</a>
+        <div class="hero-actions">
+            <a href="#productos" class="hero-btn">Ver productos</a>
+            <a href="#servicios" class="hero-btn hero-btn--outline">Ver servicios</a>
+        </div>
     </div>
 </section>

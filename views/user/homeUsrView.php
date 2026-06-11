@@ -3,15 +3,18 @@
 require_once 'models/ProductoAutoModel.php';
 require_once 'models/FavoritoModel.php';
 require_once 'models/CategoriaModel.php';
+require_once 'models/CategoriaServicioModel.php';
 
 // Instancias de modelos
-$productos  = new ProductoAutoModel();
-$favoritos  = new FavoritoModel();
-$categoria  = new CategoriaModel();
+$productos    = new ProductoAutoModel();
+$favoritos    = new FavoritoModel();
+$categoria    = new CategoriaModel();
+$catServicios = new CategoriaServicioModel();
 
 // Obtener datos
-$listadoProd = $productos->getAll();
-$categorias  = $categoria->getAll();
+$listadoProd         = $productos->getAll();
+$categorias          = $categoria->getAll();
+$listadoCatServicios = $catServicios->getAll();
 ?>
 
 
@@ -34,6 +37,8 @@ $categorias  = $categoria->getAll();
 
     echo '<input type="hidden" id="id_usuario" value="' . $_SESSION['usr_app']['usr_codigo'] . '">';
     ?>
+
+<?php include_once __DIR__ . "/../common/section-servicios.php"; ?>
 
 <?php include_once __DIR__ . "/../common/strip-banner.php"; ?>
 
