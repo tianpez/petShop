@@ -204,21 +204,44 @@ Registra automáticamente cualquier modificación en el stock.
 
 ---
 
-# 🚀 Instalación
+# 🚀 Instalación (local / XAMPP)
 
 ## Requisitos
 
-- MySQL 8.0+
+- PHP 8.0+ con extensiones `pdo_mysql` y `mbstring`
+- MySQL 8.0+ (o MariaDB)
+- Composer
 - phpMyAdmin o cliente MySQL
 
-## Ejecución
+## Pasos
 
-1. Ejecutar el archivo `petshopdb2026.sql`
-2. El script:
-   - Elimina la base si existe
-   - Crea la base `petshopdb2026`
-   - Genera todas las tablas
-   - Inserta datos de prueba
+1. Importar la base de datos ejecutando `models/esquema_bd.sql` (crea la base
+   `petshopdb2026`, las tablas y los datos de prueba) y, a continuación,
+   `models/migracion_carrito_servicios.sql`.
+2. Instalar dependencias de PHP:
+
+   ```bash
+   composer install
+   ```
+
+3. ¡Listo! No hay que configurar nada más: `config/config.php` ya trae los
+   datos de XAMPP por defecto. Con hacer `git pull` la web funciona en local.
+
+---
+
+# 🌐 Despliegue en producción
+
+La configuración está en `config/config.php`, que **detecta automáticamente**
+si la web corre en local (`localhost`) o en el dominio real y usa los datos
+correspondientes. No hay variables de entorno ni archivos extra que crear.
+
+Pasos al desplegar:
+
+1. Subir el código y ejecutar `composer install --no-dev` en el servidor.
+2. Importar el esquema SQL en la base de datos del proveedor.
+3. En `config/config.php`, rellenar el bloque de **producción** con los datos
+   del hosting (nombre de BD, usuario, contraseña y vuestro dominio).
+4. Para cobros reales, cambiar la clave de Stripe `sk_test_...` por `sk_live_...`.
 
 ---
 

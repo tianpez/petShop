@@ -8,11 +8,17 @@ $config->set('controllersFolder', 'controllers/');
 $config->set('modelsFolder', 'models/');
 $config->set('viewsFolder', 'views/');
 
-$config = Config::singleton();
+// Configuración central (BD, Stripe, URL base) desde config/config.php
+$app = require __DIR__ . '/../config/config.php';
 
-$config->set('dbhost', '127.0.0.1:3306');
-$config->set('dbname', 'petshopdb2026');
-$config->set('dbuser', 'root');
-$config->set('dbpass', '');
+// SPDO espera "host:puerto" y separa internamente
+$config->set('dbhost', $app['db']['host'] . ':' . $app['db']['port']);
+$config->set('dbname', $app['db']['name']);
+$config->set('dbuser', $app['db']['user']);
+$config->set('dbpass', $app['db']['pass']);
+
+// Parámetros de pago / aplicación
+$config->set('stripeSecretKey', $app['stripe']['secret_key']);
+$config->set('appBaseUrl', $app['app']['base_url']);
 
 ?>

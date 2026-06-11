@@ -7,16 +7,19 @@ class PedidoController
     protected $view;
     protected $auth;
 
-    // Clave de Stripe (dashboard.stripe.com → Developers → API keys)
-    private $stripeSecretKey = 'sk_test_51TQ2T13sh71hwsnoucWPK00LOWtKFtZWJpkxJ29MJN2MypAdpgeRGj7zpuNHbY9hePZ0R1wy9UdMxauMTIAdpK6q00dicO0Nnj';
-
-    // URL base de la app
-    private $baseUrl = 'http://localhost/petShop';
+    // Clave de Stripe y URL base: se cargan desde la configuración central
+    // (config/config.php → variables de entorno o config/local.php).
+    private $stripeSecretKey;
+    private $baseUrl;
 
     public function __construct()
     {
         $this->view = new View();
         $this->auth = new Auth();
+
+        $config = Config::singleton();
+        $this->stripeSecretKey = $config->get('stripeSecretKey');
+        $this->baseUrl = $config->get('appBaseUrl');
 
         // Cualquier usuario logueado puede acceder (checkout, pagoExito, pagoCancelado)
         if (!isset($_SESSION['usr_app'])) {

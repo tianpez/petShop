@@ -1,2 +1,4 @@
 /vendor/
-composer.lock
+
+# Archivos del sistema
+.DS_Store

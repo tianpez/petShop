@@ -1,6 +1,11 @@
 <?php
-// Conectar a BD
-$db = new PDO('mysql:host=localhost;dbname=petshopdb2026', 'root', '');
+// Conectar a BD usando la configuración central
+$app = require __DIR__ . '/config/config.php';
+$db = new PDO(
+    "mysql:host={$app['db']['host']};port={$app['db']['port']};dbname={$app['db']['name']};charset=utf8mb4",
+    $app['db']['user'],
+    $app['db']['pass']
+);
 
 // Obtener productos
 $stmt = $db->query("SELECT id_producto, nombre, precio, imagen FROM productos WHERE activo = 1");
