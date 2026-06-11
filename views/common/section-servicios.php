@@ -21,7 +21,7 @@ function iconoServicio(string $nombre): string
     return 'fa-paw'; // genérico
 }
 ?>
-<section class="servicios">
+<section class="servicios" id="servicios">
     <h2>Nuestros Servicios</h2>
 
 

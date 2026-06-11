@@ -23,8 +23,13 @@ if (isset($_SESSION['usr_app']['usr_codigo']) && empty($_SESSION['usr_app']['usr
             </a>
             <ul class="nav navbar-nav menu-iconos">
                 <li class="nav-item">
-                    <a class="btn-menu" href="index.php?controlador=CategoriaServicio&accion=listarServiciosUsuario">
-                        <i class=""></i> Servicios
+                    <a class="btn-menu" href="index.php?controlador=App&accion=homeUser#productos">
+                        <i class="fa-solid fa-bag-shopping"></i> Productos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn-menu" href="index.php?controlador=App&accion=homeUser#servicios">
+                        <i class="fa-solid fa-paw"></i> Servicios
                     </a>
                 </li>
                 <li class="nav-item">
