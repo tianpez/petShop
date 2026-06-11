@@ -127,9 +127,11 @@ body {
     position: absolute;
     bottom: 0;
     left: 0;
+    right: 0;
     padding: 22px;
     color: var(--clr-white);
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.92));
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 .banner-text h2 {
@@ -292,36 +294,48 @@ body {
 /* ============================================
    SERVICIOS
    ============================================ */
+.servicios {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px;
+}
+
 .servicios-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    gap: 5px;
+    gap: 18px;
     padding: 10px;
 }
 
 .servicios h2 {
     text-align: center;
-    margin-bottom: 25px;
-    font-size: 2.2rem;
+    margin-bottom: 45px;
+    font-size: 2.8rem;
     font-weight: 700;
     color: var(--clr-primary);
 }
 
 .card-servicio {
-    font-size: 0.2rem;
     min-width: 100px;
     border: 1px solid #ddd;
-    border-radius: 10px 0 0 10px;
-    padding: 1rem;
+    border-radius: 10px;
+    padding: 1.5rem 1rem;
     cursor: pointer;
     background: #fff;
+    text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-servicio .card-icon {
+    font-size: 2rem;
+    color: var(--clr-primary);
+    margin-bottom: 12px;
 }
 
 .card-servicio h3 {
     font-size: 1rem;
-    margin: 0;
-    font-weight: 400;
+    margin: 0 0 6px;
+    font-weight: 600;
 }
 
 .card-servicio:hover {
