@@ -317,6 +317,13 @@ body {
     color: var(--clr-primary);
 }
 
+/* La tarjeta de categoría es un enlace: hereda color y sin subrayado */
+.card-servicio-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
 .card-servicio {
     min-width: 100px;
     border: 1px solid #ddd;
@@ -358,6 +365,7 @@ body {
    ============================================ */
 .categoria-bloque {
     margin-bottom: 2.5rem;
+    scroll-margin-top: 80px;
 }
 
 .categoria-titulo {
