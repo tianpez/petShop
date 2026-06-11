@@ -204,21 +204,51 @@ Registra automáticamente cualquier modificación en el stock.
 
 ---
 
-# 🚀 Instalación
+# 🚀 Instalación (local / XAMPP)
 
 ## Requisitos
 
-- MySQL 8.0+
+- PHP 8.0+ con extensiones `pdo_mysql` y `mbstring`
+- MySQL 8.0+ (o MariaDB)
+- Composer
 - phpMyAdmin o cliente MySQL
 
-## Ejecución
+## Pasos
 
-1. Ejecutar el archivo `petshopdb2026.sql`
-2. El script:
-   - Elimina la base si existe
-   - Crea la base `petshopdb2026`
-   - Genera todas las tablas
-   - Inserta datos de prueba
+1. Importar la base de datos ejecutando `models/esquema_bd.sql` (crea la base
+   `petshopdb2026`, las tablas y los datos de prueba) y, a continuación,
+   `models/migracion_carrito_servicios.sql`.
+2. Instalar dependencias de PHP:
+
+   ```bash
+   composer install
+   ```
+
+3. Configurar credenciales locales: copia `config/local.example.php` a
+   `config/local.php` y ajusta la BD y tu clave de Stripe de prueba.
+   Este archivo está ignorado por git, así que tus secretos no se suben.
+
+---
+
+# 🌐 Despliegue en producción
+
+La configuración (BD, Stripe, URL base) se centraliza en `config/config.php`,
+que lee **variables de entorno** y, si no, usa los valores por defecto locales.
+**No** edites `config/config.php` ni subas secretos al repositorio.
+
+1. Subir el código y ejecutar `composer install --no-dev` en el servidor.
+2. Importar el esquema SQL en la base de datos del proveedor.
+3. Definir las variables de entorno (panel del hosting o `SetEnv` en Apache).
+   Ver `.env.example`:
+   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`
+   - `STRIPE_SECRET_KEY` (usa `sk_live_...` en producción)
+   - `APP_BASE_URL` (URL pública, p.ej. `https://midominio.com`)
+4. Asegurar que el `DocumentRoot` apunta a la carpeta del proyecto y que
+   `index.php` es el front controller.
+
+> ⚠️ La clave de Stripe de prueba estuvo hardcodeada en versiones anteriores
+> del repositorio. Antes de pasar a producción, **rótala** desde el dashboard
+> de Stripe (Developers → API keys).
 
 ---
 
