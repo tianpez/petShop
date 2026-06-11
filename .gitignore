@@ -1,8 +1,4 @@
 /vendor/
 
-# Configuración local con secretos (no subir)
-/config/local.php
-.env
-
 # Archivos del sistema
 .DS_Store

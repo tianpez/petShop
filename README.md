@@ -224,31 +224,24 @@ Registra automáticamente cualquier modificación en el stock.
    composer install
    ```
 
-3. Configurar credenciales locales: copia `config/local.example.php` a
-   `config/local.php` y ajusta la BD y tu clave de Stripe de prueba.
-   Este archivo está ignorado por git, así que tus secretos no se suben.
+3. ¡Listo! No hay que configurar nada más: `config/config.php` ya trae los
+   datos de XAMPP por defecto. Con hacer `git pull` la web funciona en local.
 
 ---
 
 # 🌐 Despliegue en producción
 
-La configuración (BD, Stripe, URL base) se centraliza en `config/config.php`,
-que lee **variables de entorno** y, si no, usa los valores por defecto locales.
-**No** edites `config/config.php` ni subas secretos al repositorio.
+La configuración está en `config/config.php`, que **detecta automáticamente**
+si la web corre en local (`localhost`) o en el dominio real y usa los datos
+correspondientes. No hay variables de entorno ni archivos extra que crear.
+
+Pasos al desplegar:
 
 1. Subir el código y ejecutar `composer install --no-dev` en el servidor.
 2. Importar el esquema SQL en la base de datos del proveedor.
-3. Definir las variables de entorno (panel del hosting o `SetEnv` en Apache).
-   Ver `.env.example`:
-   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`
-   - `STRIPE_SECRET_KEY` (usa `sk_live_...` en producción)
-   - `APP_BASE_URL` (URL pública, p.ej. `https://midominio.com`)
-4. Asegurar que el `DocumentRoot` apunta a la carpeta del proyecto y que
-   `index.php` es el front controller.
-
-> ⚠️ La clave de Stripe de prueba estuvo hardcodeada en versiones anteriores
-> del repositorio. Antes de pasar a producción, **rótala** desde el dashboard
-> de Stripe (Developers → API keys).
+3. En `config/config.php`, rellenar el bloque de **producción** con los datos
+   del hosting (nombre de BD, usuario, contraseña y vuestro dominio).
+4. Para cobros reales, cambiar la clave de Stripe `sk_test_...` por `sk_live_...`.
 
 ---
 

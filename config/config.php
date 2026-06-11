@@ -1,60 +1,57 @@
 <?php
 /**
- * Configuración central de la aplicación.
+ * Configuración de la aplicación.
  *
- * Los valores por defecto corresponden al entorno LOCAL (XAMPP). En
- * producción NO edites este archivo: sobreescribe los valores mediante
+ * Detecta automáticamente si la web se está ejecutando en LOCAL (XAMPP) o en
+ * PRODUCCIÓN (el dominio real) y devuelve los datos correctos. Así basta con
+ * hacer "git pull": funciona en los dos sitios sin pasos manuales.
  *
- *   1) Variables de entorno (recomendado en hosting/VPS), p.ej. DB_HOST,
- *      DB_PASS, STRIPE_SECRET_KEY... Ver .env.example.
- *   2) Un archivo config/local.php (ignorado por git) que devuelva un
- *      array parcial. Útil para secretos en local. Ver config/local.example.php.
- *
- * El orden de prioridad es: local.php > variables de entorno > defaults.
+ * Proyecto académico (TFG): los datos van dentro del repositorio a propósito,
+ * para mantenerlo sencillo. La clave de Stripe es de PRUEBA (sk_test_...).
  */
 
-$config = [
+// ¿Estamos en local? (localhost / 127.0.0.1, o por consola)
+$host = $_SERVER['HTTP_HOST'] ?? 'cli';
+$esLocal = $host === 'cli'
+    || str_starts_with($host, 'localhost')
+    || str_starts_with($host, '127.0.0.1');
+
+if ($esLocal) {
+    // ---------- ENTORNO LOCAL (XAMPP) ----------
+    return [
+        'db' => [
+            'host' => '127.0.0.1',
+            'port' => '3306',
+            'name' => 'petshopdb2026',
+            'user' => 'root',
+            'pass' => '',
+        ],
+        'stripe' => [
+            'secret_key' => 'sk_test_51TQ2T13sh71hwsnoucWPK00LOWtKFtZWJpkxJ29MJN2MypAdpgeRGj7zpuNHbY9hePZ0R1wy9UdMxauMTIAdpK6q00dicO0Nnj',
+        ],
+        'app' => [
+            'base_url' => 'http://localhost/petShop',
+        ],
+    ];
+}
+
+// ---------- ENTORNO PRODUCCIÓN (hosting) ----------
+// TODO: rellenar cuando contratéis el alojamiento. Estos valores os los da
+// el panel del proveedor (usuario y contraseña de la base de datos) y vuestro
+// dominio. Hasta entonces, en producción no conectará (en local funciona ya).
+return [
     'db' => [
-        'host' => '127.0.0.1',
+        'host' => 'localhost',          // normalmente "localhost" en el hosting
         'port' => '3306',
-        'name' => 'petshopdb2026',
-        'user' => 'root',
-        'pass' => '',
+        'name' => 'NOMBRE_BD_HOSTING',
+        'user' => 'USUARIO_BD_HOSTING',
+        'pass' => 'PASSWORD_BD_HOSTING',
     ],
     'stripe' => [
-        // Nunca pongas la clave secreta aquí: usa env o config/local.php
-        'secret_key' => '',
+        // Para cobros reales, cambiar por la clave sk_live_... de Stripe
+        'secret_key' => 'sk_test_51TQ2T13sh71hwsnoucWPK00LOWtKFtZWJpkxJ29MJN2MypAdpgeRGj7zpuNHbY9hePZ0R1wy9UdMxauMTIAdpK6q00dicO0Nnj',
     ],
     'app' => [
-        'base_url' => 'http://localhost/petShop',
+        'base_url' => 'https://TU-DOMINIO.com',
     ],
 ];
-
-// 1) Overrides desde variables de entorno (recomendado en producción)
-$envMap = [
-    'db.host'           => 'DB_HOST',
-    'db.port'           => 'DB_PORT',
-    'db.name'           => 'DB_NAME',
-    'db.user'           => 'DB_USER',
-    'db.pass'           => 'DB_PASS',
-    'stripe.secret_key' => 'STRIPE_SECRET_KEY',
-    'app.base_url'      => 'APP_BASE_URL',
-];
-foreach ($envMap as $path => $var) {
-    $value = getenv($var);
-    if ($value !== false && $value !== '') {
-        [$group, $key] = explode('.', $path);
-        $config[$group][$key] = $value;
-    }
-}
-
-// 2) Overrides locales desde config/local.php (ignorado por git)
-$localFile = __DIR__ . '/local.php';
-if (is_file($localFile)) {
-    $local = require $localFile;
-    if (is_array($local)) {
-        $config = array_replace_recursive($config, $local);
-    }
-}
-
-return $config;
