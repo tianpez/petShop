@@ -87,6 +87,9 @@ class ProductoAutoModel
         return $this->activo;
     }
 
+
+
+
     // Setters
     public function setCodigo($id_producto)
     {
@@ -177,24 +180,22 @@ class ProductoAutoModel
     {
         if (!isset($this->id_producto)) {
             $consulta = $this->db->prepare(
-                "INSERT INTO productos(nombre, id_categoria_producto, marca, descripcion, precio, stock, activo) VALUES (?, ?, ?, ?, ?, ?, ?)"
+                "INSERT INTO productos(nombre, id_categoria_producto, marca, descripcion, precio, stock, imagen, activo)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
             );
+
             $consulta->bindParam(1, $this->nombre);
             $consulta->bindParam(2, $this->id_categoria_producto);
             $consulta->bindParam(3, $this->marca);
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
             $consulta->bindParam(6, $this->stock);
-            // $consulta->bindParam(7, $this->identificador);
-            // $consulta->bindParam(7, $this->imagen);
-            // Por defecto, al crear un nuevo producto, lo marcamos como activo (1)
-            $this->activo = 1;
-            $consulta->bindParam(7, $this->activo);
-
+            $consulta->bindParam(7, $this->imagen);
+            $consulta->bindParam(8, $this->activo);
             $consulta->execute();
         } else {
             $consulta = $this->db->prepare(
-                "UPDATE productos SET nombre=?, id_categoria_producto=?, marca=?, descripcion=?, precio=?, stock=?, identificador=?, activo=? WHERE id_producto=?"
+                "UPDATE productos SET nombre=?, id_categoria_producto=?, marca=?, descripcion=?, precio=?, stock=?, imagen=?, activo=? WHERE id_producto=?"
             );
             $consulta->bindParam(1, $this->nombre);
             $consulta->bindParam(2, $this->id_categoria_producto);
@@ -202,8 +203,7 @@ class ProductoAutoModel
             $consulta->bindParam(4, $this->descripcion);
             $consulta->bindParam(5, $this->precio);
             $consulta->bindParam(6, $this->stock);
-            $consulta->bindParam(7, $this->identificador);
-            // $consulta->bindParam(7, $this->imagen);
+            $consulta->bindParam(7, $this->imagen);
             $consulta->bindParam(8, $this->activo);
             $consulta->bindParam(9, $this->id_producto);
 
@@ -258,5 +258,54 @@ class ProductoAutoModel
         $resultado = $gsent->fetchAll(PDO::FETCH_CLASS, "ProductoAutoModel");
 
         return $resultado;
+    }
+
+
+    /* ============================================================
+   Devuelve la URL de una imagen Unsplash adecuada según el
+   nombre/descripción del producto. Si el producto ya tiene
+   imagen propia (campo BD `imagen`) se usa esa; si no, se
+   elige una imagen genérica por palabras clave.
+
+   Pensada para nivel Junior: simples ifs con strpos().
+
+   @param ProductoAutoModel $item  Objeto producto leído del modelo.
+   ============================================================ */
+    public function getImgProducto(): string
+    {
+        // Si el producto ya tiene imagen propia en BD, la usamos
+        $propia = trim((string) $this->imagen);
+        if ($propia !== '') {
+            return $propia;
+        }
+
+        // Texto donde buscar palabras clave (nombre + marca en minúsculas)
+        $texto = mb_strtolower($this->nombre . ' ' . $this->marca);
+
+        $base = 'https://images.unsplash.com/';
+        $sufijo = '?w=600&q=80&auto=format&fit=crop';
+
+        $mapa = [
+            'filtro'     => $base . 'photo-1535591273668-578e31182c4f' . $sufijo,
+            'pecera'     => $base . 'photo-1524704654690-b56c05c78a00' . $sufijo,
+            'acuario'    => $base . 'photo-1524704654690-b56c05c78a00' . $sufijo,
+            'mordedor'   => $base . 'photo-1583337130417-3346a1be7dee' . $sufijo,
+            'juguete'    => $base . 'photo-1583337130417-3346a1be7dee' . $sufijo,
+            'pienso'     => $base . 'photo-1601758228041-f3b2795255f1' . $sufijo,
+            'arena'      => $base . 'photo-1518791841217-8f162f1e1131' . $sufijo,
+            'rascador'   => $base . 'photo-1574144611937-0df059b5ef3e' . $sufijo,
+            'jaula'      => $base . 'photo-1452570053594-1b985d6ea890' . $sufijo,
+            'comedero'   => $base . 'photo-1450778869180-41d0601e046e' . $sufijo,
+            'ropa'       => $base . 'photo-1517849845537-4d257902454a' . $sufijo,
+            'transport'  => $base . 'photo-1543466835-00a7907e9de1' . $sufijo,
+        ];
+
+        foreach ($mapa as $palabra => $url) {
+            if (strpos($texto, $palabra) !== false) {
+                return $url;
+            }
+        }
+
+        return $base . 'photo-1444464666168-49d633b86797' . $sufijo;
     }
 }
