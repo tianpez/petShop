@@ -9,8 +9,8 @@ try {
                    SUM(dp.cantidad * dp.precio_unitario) AS ventas
             FROM pedido_detalle dp
             JOIN productos p ON dp.id_producto = p.id_producto
-            LEFT JOIN categorias_productos cp ON p.id_categoria = cp.id_categoria
-            GROUP BY cp.id_categoria, cp.nombre
+            LEFT JOIN categorias_productos cp ON p.id_categoria_producto = cp.id_categoria_producto
+            GROUP BY cp.id_categoria_producto, cp.nombre
             ORDER BY ventas DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();

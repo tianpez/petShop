@@ -27,7 +27,9 @@ CREATE TABLE usuarios (
     pais VARCHAR(100) DEFAULT 'España',
     rol ENUM('admin','cliente') DEFAULT 'cliente',
     activo TINYINT DEFAULT 1,
-    fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
+    fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP,
+    reset_token VARCHAR(64) DEFAULT NULL,
+    reset_expira DATETIME DEFAULT NULL
 );
 
 -- =====================================================
@@ -268,11 +270,13 @@ INSERT INTO categorias_especies (nombre) VALUES
 ('Accesorios');
 
 -- 2. Usuarios (sin dependencias)
+-- Contraseñas guardadas con bcrypt (password_hash). En claro son, por orden:
+-- admiN, 123456, mariaPass, carlosPass
 INSERT INTO usuarios (nombre, apellido, email, password, telefono, direccion, ciudad, provincia, codigo_postal, pais, rol, activo) VALUES
-('Admin', 'Petshop', 'admin@petshop.com', SHA2('admiN', 256), NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
-('Sebastian', 'Lopez', 'sebastian@petshop.com', SHA2('123456', 256), NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
-('Maria', 'Garcia', 'maria.garcia@example.com', SHA2('mariaPass', 256), '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España', 'cliente', 1),
-('Carlos', 'Martinez', 'carlos.martinez@example.com', SHA2('carlosPass', 256), '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España', 'cliente', 1);
+('Admin', 'Petshop', 'admin@petshop.com', '$2y$10$DNsnCbqOioIIFkw6ShETsOtEw0cEBfGdoK2CSOAVVocX9bzI.BR1W', NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
+('Sebastian', 'Lopez', 'sebastian@petshop.com', '$2y$10$5s0C3Ng4DOHiC6tdWuXhyOvZxWhFKUbC7AyVmFWV1MC80CVgMi4hy', NULL, NULL, NULL, NULL, NULL, 'España', 'admin', 1),
+('Maria', 'Garcia', 'maria.garcia@example.com', '$2y$10$xXrmRD5D0C28//NR7eVtDe03NJT9BGLGRs8ADI7ucflSB9SW3Qh7K', '687654321', 'Avenida Central 45', 'Madrid', 'Madrid', '28001', 'España', 'cliente', 1),
+('Carlos', 'Martinez', 'carlos.martinez@example.com', '$2y$10$VbaIXtfiofGvSTq0PO2tNOFUQau1Qv6YhpRUMwNd/FNHX8K6mTJ4u', '656789123', 'Calle del Sol 8', 'Barcelona', 'Barcelona', '08001', 'España', 'cliente', 1);
 
 -- 3. Mascotas (depende de usuarios y categorias_especies)
 INSERT INTO mascotas (id_usuario, nombre, id_categoria_especie, raza, fecha_nacimiento, activo) VALUES

@@ -101,14 +101,18 @@ class UsuarioModel
     // ---------------------
     public function autenticar($email, $password): bool
     {
-        $password_hash = hash("sha256", $password);
-
-        $q = $this->db->prepare("SELECT * FROM usuarios WHERE email = ? AND password = ?");
+        // Buscamos al usuario por email y comparamos la contraseña con
+        // password_verify, que sabe leer el hash bcrypt guardado.
+        $q = $this->db->prepare("SELECT password FROM usuarios WHERE email = ?");
         $q->bindParam(1, $email);
-        $q->bindParam(2, $password_hash);
         $q->execute();
+        $fila = $q->fetch(PDO::FETCH_ASSOC);
 
-        return $q->fetch() ? true : false;
+        if (!$fila) {
+            return false;
+        }
+
+        return password_verify($password, $fila['password']);
     }
 
     // ---------------------
@@ -128,7 +132,7 @@ class UsuarioModel
     // ---------------------
     public function save()
     {
-        $password_hash = hash("sha256", $this->password);
+        $password_hash = password_hash($this->password, PASSWORD_DEFAULT);
 
         if (isset($this->id_usuario)) {
             // UPDATE
@@ -171,6 +175,40 @@ class UsuarioModel
     {
         $q = $this->db->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
         $q->bindParam(1, $this->id_usuario);
+        return $q->execute();
+    }
+
+    // ---------------------
+    // RECUPERACIÓN DE CONTRASEÑA
+    // ---------------------
+
+    // Guarda un token de recuperación y su fecha de caducidad para un email
+    public function guardarToken($email, $token, $expira): bool
+    {
+        $q = $this->db->prepare("UPDATE usuarios SET reset_token = ?, reset_expira = ? WHERE email = ?");
+        $q->bindParam(1, $token);
+        $q->bindParam(2, $expira);
+        $q->bindParam(3, $email);
+        return $q->execute();
+    }
+
+    // Devuelve el usuario dueño de un token, solo si todavía no ha caducado
+    public function getByToken($token)
+    {
+        $q = $this->db->prepare("SELECT * FROM usuarios WHERE reset_token = ? AND reset_expira > NOW()");
+        $q->bindParam(1, $token);
+        $q->execute();
+        $q->setFetchMode(PDO::FETCH_CLASS, "UsuarioModel");
+        return $q->fetch();
+    }
+
+    // Cambia la contraseña y borra el token para que no se pueda reutilizar
+    public function actualizarPassword($id, $nuevaPassword): bool
+    {
+        $hash = password_hash($nuevaPassword, PASSWORD_DEFAULT);
+        $q = $this->db->prepare("UPDATE usuarios SET password = ?, reset_token = NULL, reset_expira = NULL WHERE id_usuario = ?");
+        $q->bindParam(1, $hash);
+        $q->bindParam(2, $id);
         return $q->execute();
     }
 }
