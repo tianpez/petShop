@@ -2,9 +2,10 @@
 require_once "libs/Auth.php";
 // Controlador para el modelo ProductoModel (puede haber más controladores en la aplicación)
 // Un controlador no tiene porque estar asociado a un objeto del modelo
-class ProductoAutoController {
+class ProductoAutoController
+{
     // Atributo con el motor de plantillas del microframework
-  protected $view;
+    protected $view;
     protected $auth;
 
     public function __construct()
@@ -17,7 +18,8 @@ class ProductoAutoController {
     }
 
     // Método del controlador para listar los items almacenados
-    public function listar() {
+    public function listar()
+    {
         //Incluye el modelo que corresponde
         require_once 'models/ProductoAutoModel.php';
         //Creamos una instancia de nuestro "modelo"
@@ -27,21 +29,21 @@ class ProductoAutoController {
         //Pasamos a la vista toda la información que se desea representar
         $data['productos'] = $listado;
         $this->view->show("admin/productoAutoListarView.php", $data);
-        
     }
 
 
     //realizar nueva funcion listar para ser utilizada con javascript mediante fetch
-    public function listarFetch() {
-        require 'models/ProductoAutoModel.php';
-        $productos = new ProductoAutoModel();
-        $listado = $productos->getAll();
-        header('Content-Type: application/json');
-        echo json_encode($listado);
-    }
+    // public function listarFetch() {
+    //     require 'models/ProductoAutoModel.php';
+    //     $productos = new ProductoAutoModel();
+    //     $listado = $productos->getAll();
+    //     header('Content-Type: application/json');
+    //     echo json_encode($listado);
+    // }
 
     // Método del controlador para crear un nuevo item
-    public function nuevo() {
+    public function nuevo()
+    {
         require 'models/ProductoAutoModel.php';
         require 'models/CategoriaModel.php';
         $productos = new ProductoAutoModel();
@@ -88,14 +90,12 @@ class ProductoAutoController {
         }
 
         // Si no recibe el item para añadir, devuelve la vista para añadir un nuevo item
-        $this->view->show("admin/productoAutoNuevoView.php", array('categorias' => $listadoCategorias,'errores' => $errores, ));
-
-
-
+        $this->view->show("admin/productoAutoNuevoView.php", array('categorias' => $listadoCategorias, 'errores' => $errores,));
     }
 
     // Método que procesa la petición para editar un item
-    public function editar() {
+    public function editar()
+    {
 
         require 'models/ProductoAutoModel.php';
         require 'models/CategoriaModel.php';
@@ -147,21 +147,19 @@ class ProductoAutoController {
 
                 // Reenvía a la aplicación a la lista de items
                 header("Location: index.php?controlador=ProductoAuto&accion=listar");
-               
+
                 exit;
             }
         }
 
         // Si no se ha pulsado el botón de actualizar se carga la vista para editar el item
         $this->view->show("admin/productoAutoEditarView.php", array('producto' => $producto, 'categorias' => $listadoCategorias, 'errores' => $errores));
-
-
-
     }
 
     // Método para borrar un item 
-    public function borrar() {
- 
+    public function borrar()
+    {
+
         //Incluye el modelo que corresponde
         require_once 'models/ProductoAutoModel.php';
 
@@ -180,16 +178,17 @@ class ProductoAutoController {
         }
     }
 
-    public function actualizar() {
-       
+    public function actualizar()
+    {
+
         require 'models/ProductoAutoModel.php';
         $productos = new ProductoAutoModel();
         $listado = $productos->getAll();
-// Para depuración, muestra los datos recibidos
+        // Para depuración, muestra los datos recibidos
         foreach ($listado as $item) {
             $codigo = $item->getCodigo();
             $activo = isset($_REQUEST[$codigo]) ? 1 : 0;
-        
+
             $item->setActivo($activo);
             $item->save();
         }
@@ -199,8 +198,4 @@ class ProductoAutoController {
         header("Location: index.php?controlador=ProductoAuto&accion=listar");
         exit;
     }
-
-
-
 }
-?>
