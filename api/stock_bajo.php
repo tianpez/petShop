@@ -11,17 +11,18 @@ try {
 //     Llamada con parámetro
 // api_stock_bajo.php?t=5
     
-    // $threshold = isset($_GET['t']) ? (int) $_GET['t'] : 10;
+    // Umbral mínimo de stock: por defecto 10, o el que llegue por ?t=
+    $threshold = isset($_GET['t']) ? (int) $_GET['t'] : 10;
 
     $sql = "
-        SELECT 
+        SELECT
             id_producto,
             nombre,
             marca,
             identificador,
             stock
         FROM productos
-        WHERE stock <= 10
+        WHERE stock <= :threshold
         ORDER BY stock ASC
     ";
 

@@ -46,7 +46,7 @@ class Auth
     ============================================================ */
     public function isUser(): bool
     {
-        return $this->role() === 'user';
+        return $this->role() === 'cliente';
     }
 
     /* ============================================================
@@ -54,6 +54,10 @@ class Auth
     ============================================================ */
     public function login(array $usuario)
     {
+        // Cambiamos el id de sesión al entrar para evitar el robo de sesión
+        // (session fixation): el atacante ya no conoce el nuevo id.
+        session_regenerate_id(true);
+
         $_SESSION['usr_app'] = [
             'usr_codigo' => $usuario['id'],
             'usr_email'  => $usuario['email'],
@@ -98,6 +102,30 @@ class Auth
         header('Content-Type: application/json');
 
         if (!$this->isAdmin()) {
+            http_response_code(401);
+            echo json_encode([
+                'error'   => 'Acceso denegado',
+                'mensaje' => 'Debes iniciar sesión como administrador para acceder a esta API.'
+            ]);
+            exit();
+        }
+    }
+
+    /* ============================================================
+       Igual que requireAdminApi pero estático, para usarlo
+       directamente desde los endpoints de /api sin crear el objeto:
+       Auth::checkAdminApi();
+    ============================================================ */
+    public static function checkAdminApi()
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        header('Content-Type: application/json');
+
+        $rol = $_SESSION['usr_app']['usr_rol'] ?? null;
+        if ($rol !== 'admin') {
             http_response_code(401);
             echo json_encode([
                 'error'   => 'Acceso denegado',

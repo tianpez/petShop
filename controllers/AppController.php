@@ -148,4 +148,81 @@ class AppController
         $this->auth->requireLogin();
         $this->view("user/homeUsrView.php");
     }
+
+    /* ============================================================
+       RECUPERAR CONTRASEÑA (paso 1: pedir el email)
+       El usuario escribe su email y, si existe, generamos un token
+       y le mostramos el enlace para restablecer la contraseña.
+       (En un proyecto real ese enlace se enviaría por correo.)
+    ============================================================ */
+    public function recuperarPassword()
+    {
+        $datos = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $email = trim($_POST['email'] ?? '');
+            $usuarioModel = new UsuarioModel();
+
+            if ($usuarioModel->comprobarEmail($email)) {
+                // Token aleatorio y caducidad a 1 hora
+                $token  = bin2hex(random_bytes(16));
+                $expira = date("Y-m-d H:i:s", time() + 3600);
+                $usuarioModel->guardarToken($email, $token, $expira);
+
+                // Enlace que normalmente iría en el correo
+                $datos['enlace'] = "index.php?controlador=App&accion=restablecerPassword&token=$token";
+            } else {
+                $datos['error'] = "No existe ninguna cuenta con ese email.";
+            }
+        }
+
+        $this->view("recuperarPasswordView.php", $datos);
+    }
+
+    /* ============================================================
+       RESTABLECER CONTRASEÑA (paso 2: nueva contraseña)
+       Se llega aquí desde el enlace con el token. Comprobamos que
+       el token es válido y guardamos la nueva contraseña.
+    ============================================================ */
+    public function restablecerPassword()
+    {
+        $token = $_REQUEST['token'] ?? '';
+        $usuarioModel = new UsuarioModel();
+        $usuario = $usuarioModel->getByToken($token);
+
+        // Token inexistente o caducado
+        if (!$usuario) {
+            return $this->view("restablecerPasswordView.php", [
+                "error" => "El enlace no es válido o ha caducado. Solicita uno nuevo."
+            ]);
+        }
+
+        $errores = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $password  = $_POST['password'] ?? '';
+            $password2 = $_POST['password2'] ?? '';
+
+            if (strlen($password) < 8) {
+                $errores['password'] = "La contraseña debe tener al menos 8 caracteres.";
+            }
+            if ($password !== $password2) {
+                $errores['password2'] = "Las contraseñas no coinciden.";
+            }
+
+            if (empty($errores)) {
+                $usuarioModel->actualizarPassword($usuario->getIdUsuario(), $password);
+                return $this->view("loginView.php", [
+                    "exito" => "Contraseña actualizada. Ya puedes iniciar sesión."
+                ]);
+            }
+        }
+
+        $this->view("restablecerPasswordView.php", [
+            "token"   => $token,
+            "errores" => $errores
+        ]);
+    }
 }
