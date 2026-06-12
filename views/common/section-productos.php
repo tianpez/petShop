@@ -1,7 +1,8 @@
 <section class="productos" id="productos">
     <h2>Nuestros Productos</h2>
 
-    <div class="productos-grid">
+    <div class="productos-grid" id="productos-grid">
+        <input type="text" id="busqueda" placeholder="Buscar productos...">
 
         <?php if (!empty($listadoProd)): ?>
             <?php foreach ($listadoProd as $item)
@@ -13,7 +14,7 @@
 
                     <!-- IMAGEN superior con efecto zoom en hover -->
                     <div class="card-img-wrap">
-                        <img src="<?= htmlspecialchars($item->getImagen()) ?>"
+                        <img src="<?= htmlspecialchars($item->getImgProducto()) ?>"
                             alt="<?= htmlspecialchars($item->getNombre()) ?>">
                     </div>
 
