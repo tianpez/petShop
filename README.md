@@ -316,4 +316,9 @@ FP Grado Superior DAW
 
 # 📄 Licencia
 
-Proyecto académico con fines educativos.
+Este proyecto se publica bajo la licencia **Creative Commons
+Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)**.
+Ver el archivo [LICENSE](LICENSE).
+
+Las atribuciones de los recursos externos utilizados (librerías, iconos,
+tipografías e imágenes) están en [CREDITS.md](CREDITS.md).
