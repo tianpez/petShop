@@ -16,11 +16,11 @@ function formatDate($date) {
 
 function colorEstado($estado) {
     $estado = strtolower($estado);
-    return match ($estado) {
+    $colores = [
         "pendiente" => "warning",
         "pagado" => "success",
         "enviado" => "primary",
         "cancelado" => "danger",
-        default => "secondary"
-    };
+    ];
+    return $colores[$estado] ?? "secondary";
 }
