@@ -29,7 +29,7 @@ class ProductoPublicController
                 "marca" => $item->getMarca(),
                 "descripcion" => $item->getDescripcion(),
                 "precio" => $item->getPrecio(),
-                "imagen" => $item->getImagen()
+                "imagen" => $item->getImgProducto()
             ];
         }
         // Descartamos cualquier salida accidental previa solo si hay buffer activo

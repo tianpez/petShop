@@ -1,9 +1,11 @@
 <section class="productos" id="productos">
     <h2>Nuestros Productos</h2>
 
-    <div class="productos-grid" id="productos-grid">
+    <div class="busqueda-wrap">
         <input type="text" id="busqueda" placeholder="Buscar productos...">
+    </div>
 
+    <div class="productos-grid" id="productos-grid">
         <?php if (!empty($listadoProd)): ?>
             <?php foreach ($listadoProd as $item)
 

@@ -662,3 +662,30 @@ body {
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
+/* ===== Buscador de productos ===== */
+.busqueda-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 24px;
+    padding: 0 16px;
+    max-width: 520px;
+}
+
+.busqueda-wrap #busqueda {
+    width: 100%;
+    padding: 12px 18px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: var(--clr-text);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-soft);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.busqueda-wrap #busqueda:focus {
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
+}

@@ -15,6 +15,7 @@
 <script src="assets/js/favoControl.js"></script>
 <script src="assets/js/serviciosControl.js"></script>
 <script src="assets/js/carrito.js"></script>
+<script src="assets/js/sectionProductos.js"></script>
 
 <?php if (isset($_SESSION['carrito_toast'])): ?>
 <script>
