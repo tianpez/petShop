@@ -632,3 +632,33 @@ body {
     font-size: 0.9rem;
     opacity: 0.92;
 }
+
+
+/* ============================================
+    SPINNER DE CARGA
+   ============================================ */
+
+
+.spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    color: var(--clr-secondary);
+    font-weight: bold;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 5px solid #ddd;
+    border-top-color: var(--clr-primary);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
