@@ -13,9 +13,14 @@ class ProductoAutoController
         $this->view = new View();
         $this->auth = new Auth();   // Instanciamos Auth
 
-        // Proteger todo el controlador: solo admin puede entrar
-        $this->auth->requireAdmin();
+        // Solo proteger algunas acciones, no todas
+        $accion = $_GET['accion'] ?? '';
+
+        if ($accion !== 'listarFiltroBusqueda') {
+            $this->auth->requireAdmin();
+        }
     }
+
 
     // Método del controlador para listar los items almacenados
     public function listar()
@@ -46,114 +51,113 @@ class ProductoAutoController
     {
         require 'models/ProductoAutoModel.php';
         require 'models/CategoriaModel.php';
+
         $productos = new ProductoAutoModel();
         $categorias = new CategoriaModel();
         $listadoCategorias = $categorias->getAll();
 
-        $errores = array();
+        $errores = [];
 
-        // Si recibe por GET o POST el objeto y lo guarda en la BG
-        if (isset($_REQUEST['submit'])) {
-            // Comprobamos si se ha recibido el nombre
-            if (!isset($_REQUEST['nombre']) || empty($_REQUEST['nombre']))
-                $errores['nombre'] = "* Nombre: debes indicar un nombre.";
-            if (!isset($_REQUEST['id_categoria']) || empty($_REQUEST['id_categoria']))
-                $errores['categoria'] = "* Categoria: es obligatorio la categoria.";
-            if (!isset($_REQUEST['marca']) || empty($_REQUEST['marca']))
-                $errores['marca'] = "* Marca: es obligatorio la marca.";
-            if (!isset($_REQUEST['descripcion']) || empty($_REQUEST['descripcion']))
-                $errores['descripcion'] = "* Descripcion: es obligatorio la descripcion.";
-            if (!isset($_REQUEST['precio']) || empty($_REQUEST['precio']))
-                $errores['precio'] = "* Precio: es obligatorio el precio.";
-            if (!isset($_REQUEST['stock']) || empty($_REQUEST['stock']))
-                $errores['stock'] = "* Stock: es obligatorio el stock.";
-            if (!isset($_REQUEST['imagen']) || empty($_REQUEST['imagen']))
-                $errores['imagen'] = "* Imagen: es obligatorio la imagen.";
+        if (isset($_POST['submit'])) {
 
+            if (empty($_POST['nombre']))        $errores['nombre'] = "* Nombre obligatorio.";
+            if (empty($_POST['id_categoria']))  $errores['categoria'] = "* Categoría obligatoria.";
+            if (empty($_POST['marca']))         $errores['marca'] = "* Marca obligatoria.";
+            if (empty($_POST['descripcion']))   $errores['descripcion'] = "* Descripción obligatoria.";
+            if (empty($_POST['precio']))        $errores['precio'] = "* Precio obligatorio.";
+            if (empty($_POST['stock']))         $errores['stock'] = "* Stock obligatorio.";
 
-            // Si no hay errores actualizamos en la BD
+            // Subida de imagen
+            $rutaImagen = $this->upLoadImg('imagen');
+            if ($rutaImagen === '') {
+                $errores['imagen'] = "* Debes subir una imagen.";
+            }
+
             if (empty($errores)) {
-                $productos->setNombre($_REQUEST['nombre']);
-                $productos->setIdCategoria($_REQUEST['id_categoria']);
-                $productos->setMarca($_REQUEST['marca']);
-                $productos->setDescripcion($_REQUEST['descripcion']);
-                $productos->setPrecio($_REQUEST['precio']);
-                $productos->setStock($_REQUEST['stock']);
-                $productos->setImagen($_REQUEST['imagen']);
-                $productos->setActivo(1); // Por defecto se crea activo
+
+                $productos->setNombre($_POST['nombre']);
+                $productos->setIdCategoria($_POST['id_categoria']);
+                $productos->setMarca($_POST['marca']);
+                $productos->setDescripcion($_POST['descripcion']);
+                $productos->setPrecio($_POST['precio']);
+                $productos->setStock($_POST['stock']);
+                $productos->setImagen($rutaImagen);
+                $productos->setActivo(1);
+
                 $productos->save();
 
-                // Finalmente llama al método listar para que devuelva vista con listado
                 header("Location: index.php?controlador=ProductoAuto&accion=listar");
                 exit;
             }
         }
 
-        // Si no recibe el item para añadir, devuelve la vista para añadir un nuevo item
-        $this->view->show("admin/productoAutoNuevoView.php", array('categorias' => $listadoCategorias, 'errores' => $errores,));
+        $this->view->show("admin/productoAutoNuevoView.php", [
+            'categorias' => $listadoCategorias,
+            'errores' => $errores
+        ]);
     }
+
 
     // Método que procesa la petición para editar un item
     public function editar()
     {
-
         require 'models/ProductoAutoModel.php';
         require 'models/CategoriaModel.php';
+
         $productos = new ProductoAutoModel();
         $categorias = new CategoriaModel();
         $listadoCategorias = $categorias->getAll();
 
-        // Recuperar el item con el código recibido
         $producto = $productos->getById($_REQUEST['codigo']);
 
-        if ($producto == null) {
-            $this->view->show("errorView.php", array('error' => 'No existe codigo'));
+        if (!$producto) {
+            $this->view->show("errorView.php", ['error' => 'No existe código']);
+            return;
         }
 
-        $errores = array();
+        $errores = [];
 
-        // Si se ha pulsado el botón de actualizar
-        if (isset($_REQUEST['submit'])) {
+        if (isset($_POST['submit'])) {
 
-            // Comprobamos si se ha recibido el nombre
-            if (!isset($_REQUEST['nombre']) || empty($_REQUEST['nombre']))
-                $errores['nombre'] = "* Nombre: es obligatorio el nombre.";
-            if (!isset($_REQUEST['id_categoria']) || empty($_REQUEST['id_categoria']))
-                $errores['categoria'] = "* Categoria: es obligatorio la categoria.";
-            if (!isset($_REQUEST['marca']) || empty($_REQUEST['marca']))
-                $errores['marca'] = "* Marca: es obligatorio la marca.";
-            if (!isset($_REQUEST['descripcion']) || empty($_REQUEST['descripcion']))
-                $errores['descripcion'] = "* Descripcion: es obligatorio la descripcion.";
-            if (!isset($_REQUEST['precio']) || empty($_REQUEST['precio']))
-                $errores['precio'] = "* Precio: es obligatorio el precio.";
-            if (!isset($_REQUEST['stock']) || empty($_REQUEST['stock']))
-                $errores['stock'] = "* Stock: es obligatorio el stock.";
-            if (!isset($_REQUEST['imagen']) || empty($_REQUEST['imagen']))
-                $errores['imagen'] = "* Imagen: es obligatorio la imagen.";
+            if (empty($_POST['nombre']))        $errores['nombre'] = "* Nombre obligatorio.";
+            if (empty($_POST['id_categoria']))  $errores['categoria'] = "* Categoría obligatoria.";
+            if (empty($_POST['marca']))         $errores['marca'] = "* Marca obligatoria.";
+            if (empty($_POST['descripcion']))   $errores['descripcion'] = "* Descripción obligatoria.";
+            if (empty($_POST['precio']))        $errores['precio'] = "* Precio obligatorio.";
+            if (empty($_POST['stock']))         $errores['stock'] = "* Stock obligatorio.";
 
+            // Subida de nueva imagen (opcional)
+            $nuevaImagen = $this->upLoadImg('imagen');
 
-
-            // Si no hay errores actualizamos en la BD
             if (empty($errores)) {
-                // Cambia el valor del item y lo guarda en BD
-                $producto->setNombre($_REQUEST['nombre']);
-                $producto->setIdCategoria($_REQUEST['id_categoria']);
-                $producto->setMarca($_REQUEST['marca']);
-                $producto->setDescripcion($_REQUEST['descripcion']);
-                $producto->setPrecio($_REQUEST['precio']);
-                $producto->setStock($_REQUEST['stock']);
-                $producto->setImagen($_REQUEST['imagen']);
+
+                // Si subió nueva imagen → borrar la anterior
+                if ($nuevaImagen !== '') {
+                    if ($producto->getImagen() !== '' && file_exists($producto->getImagen())) {
+                        unlink($producto->getImagen());
+                    }
+                    $producto->setImagen($nuevaImagen);
+                }
+
+                $producto->setNombre($_POST['nombre']);
+                $producto->setIdCategoria($_POST['id_categoria']);
+                $producto->setMarca($_POST['marca']);
+                $producto->setDescripcion($_POST['descripcion']);
+                $producto->setPrecio($_POST['precio']);
+                $producto->setStock($_POST['stock']);
+
                 $producto->save();
 
-                // Reenvía a la aplicación a la lista de items
                 header("Location: index.php?controlador=ProductoAuto&accion=listar");
-
                 exit;
             }
         }
 
-        // Si no se ha pulsado el botón de actualizar se carga la vista para editar el item
-        $this->view->show("admin/productoAutoEditarView.php", array('producto' => $producto, 'categorias' => $listadoCategorias, 'errores' => $errores));
+        $this->view->show("admin/productoAutoEditarView.php", [
+            'producto' => $producto,
+            'categorias' => $listadoCategorias,
+            'errores' => $errores
+        ]);
     }
 
     // Método para borrar un item 
@@ -197,5 +201,27 @@ class ProductoAutoController
 
         header("Location: index.php?controlador=ProductoAuto&accion=listar");
         exit;
+    }
+
+    public function upLoadImg($inputName = 'imagen')
+    {
+        if (!isset($_FILES[$inputName]) || $_FILES[$inputName]['error'] !== UPLOAD_ERR_OK) {
+            return '';
+        }
+
+        $carpeta = 'uploads/productos/';
+
+        if (!is_dir($carpeta)) {
+            mkdir($carpeta, 0777, true);
+        }
+
+        $extension = pathinfo($_FILES[$inputName]['name'], PATHINFO_EXTENSION);
+        $nombreArchivo = time() . '_' . uniqid() . '.' . $extension;
+
+        $rutaFinal = $carpeta . $nombreArchivo;
+
+        move_uploaded_file($_FILES[$inputName]['tmp_name'], $rutaFinal);
+
+        return $rutaFinal;
     }
 }

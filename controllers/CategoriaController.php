@@ -5,16 +5,16 @@ require_once "libs/Auth.php";
 class CategoriaController
 {
   protected $view;
-    protected $auth;
+  protected $auth;
 
-    public function __construct()
-    {
-        $this->view = new View();
-        $this->auth = new Auth();   // Instanciamos Auth
+  public function __construct()
+  {
+    $this->view = new View();
+    $this->auth = new Auth();   // Instanciamos Auth
 
-        // Proteger todo el controlador: solo admin puede entrar
-        $this->auth->requireAdmin();
-    }
+    // Proteger todo el controlador: solo admin puede entrar
+    $this->auth->requireAdmin();
+  }
 
   // Método del controlador para listar los items almacenados
   public function listar()
@@ -28,7 +28,7 @@ class CategoriaController
     //Le pedimos al modelo todos los items
     $listado = $categorias->getAll();
 
-    $data["categorias"] = $listado;
+    $data["listadoCategorias"] = $listado;
 
     $this->view->show("admin/categoriaListarView.php", $data);
   }
