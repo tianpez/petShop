@@ -2,17 +2,14 @@
 
 require_once 'models/ProductoAutoModel.php';
 require_once 'models/FavoritoModel.php';
-require_once 'models/CategoriaModel.php';
 require_once 'models/ServicioModel.php';
 require_once 'models/CategoriaServicioModel.php';
 
 $productos    = new ProductoAutoModel();
 $favoritos    = new FavoritoModel();
-$categoria    = new CategoriaModel();
 $catServicios = new CategoriaServicioModel();
 
 $listadoProd         = $productos->getAll();
-$categorias          = $categoria->getAll();
 $listadoCatServicios = $catServicios->getAll();
 
 // Redirigir a su home según el rol — cada vista es una página completa

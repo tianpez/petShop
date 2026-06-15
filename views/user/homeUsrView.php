@@ -2,18 +2,15 @@
 
 require_once 'models/ProductoAutoModel.php';
 require_once 'models/FavoritoModel.php';
-require_once 'models/CategoriaModel.php';
 require_once 'models/CategoriaServicioModel.php';
 
 // Instancias de modelos
 $productos    = new ProductoAutoModel();
 $favoritos    = new FavoritoModel();
-$categoria    = new CategoriaModel();
 $catServicios = new CategoriaServicioModel();
 
 // Obtener datos
 $listadoProd         = $productos->getAll();
-$categorias          = $categoria->getAll();
 $listadoCatServicios = $catServicios->getAll();
 ?>
 
