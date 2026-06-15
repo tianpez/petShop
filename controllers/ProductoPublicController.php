@@ -32,7 +32,11 @@ class ProductoPublicController
                 "imagen" => $item->getImagen()
             ];
         }
-        ob_clean();
+        // Descartamos cualquier salida accidental previa solo si hay buffer activo
+        // (en hostings sin output_buffering, ob_clean() lanzaria un warning).
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
         header('Content-Type: application/json');
         echo json_encode($resultado);
         exit;

@@ -342,20 +342,22 @@ class ProductoAutoModel
     {
         $resultado = [];
 
-        $sql = "SELECT * FROM productos 
+        $sql = "SELECT * FROM productos
             WHERE activo = 1
             AND (
-                nombre LIKE :busqueda
-                OR marca LIKE :busqueda
-                OR descripcion LIKE :busqueda
+                nombre LIKE :busqueda_nombre
+                OR marca LIKE :busqueda_marca
+                OR descripcion LIKE :busqueda_desc
             )";
 
         $consulta = $this->db->prepare($sql);
-        // var_dump($sql);
-        // var_dump([':busqueda' => '%' . $texto . '%']);
-        // die();
+        // Con prepares reales (EMULATE_PREPARES = false) un placesholder no se puede
+        // reutilizar; usamos uno por columna con el mismo valor de busqueda.
+        $patron = '%' . $texto . '%';
         $consulta->execute([
-            ':busqueda' => '%' . $texto . '%'
+            ':busqueda_nombre' => $patron,
+            ':busqueda_marca'  => $patron,
+            ':busqueda_desc'   => $patron,
         ]);
 
         while ($fila = $consulta->fetch(PDO::FETCH_ASSOC)) {
