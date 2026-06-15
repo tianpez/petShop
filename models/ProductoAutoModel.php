@@ -147,17 +147,34 @@ class ProductoAutoModel
     // Devuelve un array de objetos de la clase ProductoModel
     public function getAll()
     {
-        //realizamos la consulta de todos los Productos
         $consulta = $this->db->prepare("SELECT * FROM productos");
         $consulta->execute();
 
-        // OJO!! El fetchAll() funcionará correctamente siempre que el nombre
-        // de los atributos de la clase coincida con los campos de la tabla
-        $resultado = $consulta->fetchAll(PDO::FETCH_CLASS, "ProductoAutoModel");
+        $filas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
-        //devolvemos la colección para que la vista la presente.
+        $resultado = [];
+
+        foreach ($filas as $fila) {
+            $producto = new ProductoAutoModel();
+
+            $producto->setCodigo($fila['id_producto']);
+            $producto->setIdCategoria($fila['id_categoria_producto']);
+            $producto->setNombre($fila['nombre']);
+            $producto->setMarca($fila['marca']);
+            $producto->setDescripcion($fila['descripcion']);
+            $producto->setPrecio($fila['precio']);
+            $producto->setStock($fila['stock'] ?? 0);
+            $producto->setImagen($fila['imagen'] ?? '');
+            $producto->setActivo($fila['activo'] ?? 0);
+
+            $resultado[] = $producto;
+        }
+
         return $resultado;
     }
+
+
+
 
     // Método que devuelve (si existe en BD) un objeto ProductoModel con un código determinado
     public function getById($id_producto)
@@ -180,32 +197,44 @@ class ProductoAutoModel
     {
         if (!isset($this->id_producto)) {
             $consulta = $this->db->prepare(
-                "INSERT INTO productos(nombre, id_categoria_producto, marca, descripcion, precio, stock, imagen, activo)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                "INSERT INTO productos(nombre, id_categoria_producto,identificador, marca, descripcion, precio, stock, imagen, activo)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
             );
 
-            $consulta->bindParam(1, $this->nombre);
-            $consulta->bindParam(2, $this->id_categoria_producto);
-            $consulta->bindParam(3, $this->marca);
-            $consulta->bindParam(4, $this->descripcion);
-            $consulta->bindParam(5, $this->precio);
-            $consulta->bindParam(6, $this->stock);
-            $consulta->bindParam(7, $this->imagen);
-            $consulta->bindParam(8, $this->activo);
+            $nombre = $this->nombre ?? '';
+            $id_categoria = $this->id_categoria_producto ?? 0;
+            $identificador = $this->identificador ?? '';
+            $marca = $this->marca ?? '';
+            $descripcion = $this->descripcion ?? '';
+            $precio = $this->precio ?? 0;
+            $stock = $this->stock ?? 0;
+            $imagen = $this->imagen ?? '';
+            $activo = $this->activo ?? 1;
+
+            $consulta->bindParam(1, $nombre);
+            $consulta->bindParam(2, $id_categoria);
+            $consulta->bindParam(3, $identificador);
+            $consulta->bindParam(4, $marca);
+            $consulta->bindParam(5, $descripcion);
+            $consulta->bindParam(6, $precio);
+            $consulta->bindParam(7, $stock);
+            $consulta->bindParam(8, $imagen);
+            $consulta->bindParam(9, $activo);
             $consulta->execute();
         } else {
             $consulta = $this->db->prepare(
-                "UPDATE productos SET nombre=?, id_categoria_producto=?, marca=?, descripcion=?, precio=?, stock=?, imagen=?, activo=? WHERE id_producto=?"
+                "UPDATE productos SET nombre=?, id_categoria_producto=?, identificador=?, marca=?, descripcion=?, precio=?, stock=?, imagen=?, activo=? WHERE id_producto=?"
             );
             $consulta->bindParam(1, $this->nombre);
             $consulta->bindParam(2, $this->id_categoria_producto);
-            $consulta->bindParam(3, $this->marca);
-            $consulta->bindParam(4, $this->descripcion);
-            $consulta->bindParam(5, $this->precio);
-            $consulta->bindParam(6, $this->stock);
-            $consulta->bindParam(7, $this->imagen);
-            $consulta->bindParam(8, $this->activo);
-            $consulta->bindParam(9, $this->id_producto);
+            $consulta->bindParam(3, $this->identificador);
+            $consulta->bindParam(4, $this->marca);
+            $consulta->bindParam(5, $this->descripcion);
+            $consulta->bindParam(6, $this->precio);
+            $consulta->bindParam(7, $this->stock);
+            $consulta->bindParam(8, $this->imagen);
+            $consulta->bindParam(9, $this->activo);
+            $consulta->bindParam(10, $this->id_producto);
 
             $consulta->execute();
         }
@@ -307,5 +336,46 @@ class ProductoAutoModel
         }
 
         return $base . 'photo-1444464666168-49d633b86797' . $sufijo;
+    }
+
+    public function buscarPorTexto($texto)
+    {
+        $resultado = [];
+
+        $sql = "SELECT * FROM productos 
+            WHERE activo = 1
+            AND (
+                nombre LIKE :busqueda
+                OR marca LIKE :busqueda
+                OR descripcion LIKE :busqueda
+            )";
+
+        $consulta = $this->db->prepare($sql);
+        // var_dump($sql);
+        // var_dump([':busqueda' => '%' . $texto . '%']);
+        // die();
+        $consulta->execute([
+            ':busqueda' => '%' . $texto . '%'
+        ]);
+
+        while ($fila = $consulta->fetch(PDO::FETCH_ASSOC)) {
+
+            $producto = new ProductoAutoModel();
+
+            $producto->setCodigo($fila['id_producto']);
+            $producto->setNombre($fila['nombre']);
+            $producto->setMarca($fila['marca'] ?? ''); // Manejar caso de marca nula
+            $producto->setDescripcion($fila['descripcion'] ?? ''); // Manejar caso de descripcion nula
+            $producto->setImagen($fila['imagen'] ?? ''); // Manejar caso de imagen nula
+            $producto->setPrecio($fila['precio'] ?? 0); // Manejar caso de precio nulo
+            $producto->setStock($fila['stock'] ?? 0); // Manejar caso de stock nulo
+            $producto->setIdentificador($fila['identificador'] ?? ''); // Manejar caso de identificador nulo
+            $producto->setIdCategoria($fila['id_categoria_producto'] ?? null); // Manejar caso de id_categoria_producto nulo
+            $producto->setActivo($fila['activo'] ?? 0); // Manejar caso de activo nulo
+
+            $resultado[] = $producto;
+        }
+
+        return $resultado;
     }
 }
