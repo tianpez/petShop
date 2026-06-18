@@ -34,9 +34,14 @@
     --radius: 12px;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; 
+  height: 100%;
+  margin: 0;}
 
 body {
+     display: flex;
+  flex-direction: column;
+  min-height: 100vh;
     font-family: var(--font-main);
     margin: 0;
     padding: 0;
@@ -417,7 +422,7 @@ body {
     margin-bottom: 1rem;
 }
 
-.servicio-footer {
+/* .servicio-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -425,7 +430,7 @@ body {
     margin-top: auto;
     padding-top: 0.75rem;
     border-top: 1px solid var(--clr-border);
-}
+} */
 
 .servicio-precio {
     font-size: 1.25rem;
@@ -597,9 +602,10 @@ body {
     background: var(--clr-primary);
     color: #fff;
     text-align: center;
-    padding: 24px 16px;
-    margin-top: 40px;
+    padding: 1rem 0;
     font-size: 0.95rem;
+    margin-top: auto;
+    
 }
 
 .site-footer .brand {
