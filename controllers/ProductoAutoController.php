@@ -77,6 +77,8 @@ class ProductoAutoController
 
                 $productos->setNombre($_POST['nombre']);
                 $productos->setIdCategoria($_POST['id_categoria']);
+                
+                $productos->setIdentificador(substr($_POST['marca'], 0, 4) . '-' . uniqid());
                 $productos->setMarca($_POST['marca']);
                 $productos->setDescripcion($_POST['descripcion']);
                 $productos->setPrecio($_POST['precio']);
