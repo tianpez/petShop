@@ -39,9 +39,8 @@ html { scroll-behavior: smooth;
   margin: 0;}
 
 body {
-     display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+
+     min-height: 100vh;
     font-family: var(--font-main);
     margin: 0;
     padding: 0;
