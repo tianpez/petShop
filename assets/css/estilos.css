@@ -39,8 +39,9 @@ html { scroll-behavior: smooth;
   margin: 0;}
 
 body {
-
-     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: var(--font-main);
     margin: 0;
     padding: 0;
@@ -162,10 +163,12 @@ body {
    PRODUCTOS
    ============================================ */
 .productos {
+    width: 100%;
     padding: 70px 30px;
     max-width: 1200px;
     margin: auto;
     scroll-margin-top: 80px;
+    box-sizing: border-box;
 }
 
 .productos h2 {
@@ -300,10 +303,12 @@ body {
    SERVICIOS
    ============================================ */
 .servicios {
+    width: 100%;
     max-width: 1200px;
     margin: auto;
     padding: 60px 30px;
     scroll-margin-top: 80px;
+    box-sizing: border-box;
 }
 
 .servicios-grid {
@@ -597,6 +602,11 @@ body {
     background: rgba(255, 255, 255, 0.15);
 }
 
+body > .container-fluid,
+body > .container {
+    flex: 1;
+}
+
 .site-footer {
     background: var(--clr-primary);
     color: #fff;
@@ -604,7 +614,6 @@ body {
     padding: 1rem 0;
     font-size: 0.95rem;
     margin-top: auto;
-    
 }
 
 .site-footer .brand {
