@@ -17,7 +17,7 @@
 					</div>
 				<?php else: ?>
 				
-				// Mostramos errores si los hay
+		
 				<?php if (isset($errores) && !empty($errores)): ?>
 					<div class="alert alert-danger">
 						<?php foreach ($errores as $error): ?>

@@ -130,6 +130,7 @@ class ProductoAutoController
 
             // Subida de nueva imagen (opcional)
             $nuevaImagen = $this->upLoadImg('imagen');
+      
 
             if (empty($errores)) {
 
@@ -160,6 +161,9 @@ class ProductoAutoController
             'categorias' => $listadoCategorias,
             'errores' => $errores
         ]);
+
+        var_dump($producto);
+        var_dump($errores);
     }
 
     // Método para borrar un item 

@@ -28,7 +28,7 @@
         </div>
       </div>
       <div class="col-md-3">
-        <a href="index.php?controlador=Reserva&accion=listar" class="text-decoration-none">
+        <a href="index.php?controlador=ReservaServicio&accion=listarByDate" class="text-decoration-none">
           <div class="card p-3 div-dash">
             <div class="kpi" id="kpi-reservas">—</div>
             <div class="kpi-sub">Reservas próximas (30d)</div>

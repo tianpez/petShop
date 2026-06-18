@@ -11,7 +11,7 @@
                 <div class="card-body p-4">
 
 		<?php
-		// Mostramos errores si los hay
+		
 		if (isset($errores) && !empty($errores)): ?>
 			<div class="alert alert-danger">
 				<?php foreach ($errores as $error): ?>

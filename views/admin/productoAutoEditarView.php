@@ -100,7 +100,7 @@
                                     <label class="form-label fw-semibold">Imagen del producto</label>
                                     <input type="file"
                                         class="form-control form-control-lg"
-                                        name="imagen">
+                                        name="imagen" value="<?php echo $producto->getImagen(); ?>">
 
                                 </div>
                             </div>
@@ -114,7 +114,7 @@
                                 Cancelar
                             </a>
 
-                            <button type="submit" class="btn btn-primary btn-lg px-4">
+                            <button type="submit" name="submit" class="btn btn-primary btn-lg px-4">
                                 Guardar
                             </button>
 
