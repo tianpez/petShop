@@ -445,6 +445,10 @@ body {
 /* ============================================
    DASHBOARD
    ============================================ */
+
+
+
+
 .card { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
 .div-dash:hover {
     box-shadow: var(--shadow-hover);
@@ -454,10 +458,21 @@ body {
 .kpi { font-size: 1.6rem; font-weight: 700; }
 .kpi-sub { color: var(--clr-primary); }
 .chart-wrap { height: 320px; }
-
-/* ============================================
-   MOBILE
+   /* ============================================
+   PEIDIDOS
    ============================================ */
+   .list-group-item-action { text-decoration: none; color: inherit; }
+   .list-group-item-action:hover { background: rgba(20, 99, 227, 0.242); transform: translateY(-2px); transition: 0.25s ease; }
+
+
+
+ /* ============================================
+============================================
+============================================
+   MOBILE
+   ============================================ 
+      ============================================ 
+         ============================================ */
 @media (min-width: 350px) and (max-width: 600px) {
     .navbar .navbar-header {
         flex-direction: column;
