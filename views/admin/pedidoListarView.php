@@ -16,7 +16,7 @@ include_once __DIR__ . "/../common/functions.php"; ?>
                             $estado = strtolower($item->getEstado());
 
                     ?>  
-                        <a class="list-group-item-action" href="pedidoDetalleView.php?id=<?php echo $item->getId(); ?>">
+                        <a class="list-group-item-action" href="index.php?controlador=Pedido&accion=pedidoDetalle&id_pedido=<?php echo $item->getId(); ?>">
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <div>
                                     <strong>Pedido #<?php echo $item->getId(); ?></strong>

@@ -114,6 +114,29 @@ class PedidoController
         exit();
     }
 
+    // ===== DETALLE DE PEDIDO ===== 	listado de productos de un pedido
+    public function pedidoDetalle()
+    {
+        $this->auth->requireAdmin();
+        require_once "models/PedidoModel.php";
+        require_once "models/ProductoAutoModel.php";
+        $pedido     = new PedidoModel();
+        $productos   = new ProductoAutoModel();
+        $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
+    
+
+        if ($pedidoItem == null) {
+            $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
+            return;
+        }
+
+        $pedidoId = $pedidoItem->getId();
+        $detallePedido = $pedido->getDetalleByPedido($pedidoId);
+
+        // $detallePedido = $pedido->getDetalleByPedido($pedidoItem->getById());
+        $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedidoItem, "detalle" => $detallePedido]);
+    }
+
     // ===== MÉTODOS DE STRIPE =====
 
     public function checkout()
