@@ -21,6 +21,7 @@ function colorEstado($estado) {
         "pagado" => "success",
         "enviado" => "primary",
         "cancelado" => "danger",
+        "completado" => "black",
     ];
     return $colores[$estado] ?? "secondary";
 }

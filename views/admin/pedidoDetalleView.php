@@ -2,7 +2,7 @@
 
 
     <!-- $detallePedido = $pedido->getDetalleByPedido($pedido->getIdPedido());
-        $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedido, "detalle" => $detallePedido]); -->
+        $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedido, "detalle" => $detallePedido, "productos" => $productos]); -->
     
 
 <?php include_once __DIR__ . "/../common/header.php";?>
@@ -15,7 +15,7 @@
     include_once __DIR__ . "/../common/functions.php"; ?>
 
     <div class="container-fluid">
-      <h3 class="mb-4 text-center align-center" >Detalle del Pedido # <?php echo $pedido->getId(); ?></h3>
+      <h3 class="mb-4 text-center align-center" >Detalle del Pedido : <?php echo $pedido->getId(); ?></h3>
 
         <div class="card shadow-lg border-0 mb-4">
               
@@ -67,7 +67,7 @@
                         </td>
 
                         <td>
-                            <?php echo $item['nombre'] ?? 'Producto'; ?>
+                            <?php echo $productos[$item['id_producto']]->getNombre(); ?>
                         </td>
 
                         <td class="text-center">
@@ -95,6 +95,51 @@
         </tfoot>
     </table>
 </div>
+
+
+<div class="mt-4">
+   <?php
+$estadoActual = $pedido->getEstado();
+$id = $pedido->getId();
+
+// Mapa de transiciones permitidas
+$acciones = [
+    'pendiente' => [
+        'pagado'    => ['label' => 'Marcar como Pagado',    'class' => 'success'],
+        'enviado'   => ['label' => 'Marcar como Enviado',   'class' => 'primary'],
+        'cancelado' => ['label' => 'Cancelar Pedido',       'class' => 'danger'],
+    ],
+    'pagado' => [
+        'enviado'   => ['label' => 'Marcar como Enviado',   'class' => 'primary'],
+        'cancelado' => ['label' => 'Cancelar Pedido',       'class' => 'danger'],
+    ],
+    'enviado' => [
+        'completado' => ['label' => 'Marcar como Completado', 'class' => 'success'],
+        'cancelado'  => ['label' => 'Cancelar Pedido',        'class' => 'danger'],
+    ],
+    'completado' => [],
+    'cancelado'  => [],
+];
+?>
+
+<div class="d-flex gap-2">
+<?php if (!empty($acciones[$estadoActual])): ?>
+
+    <?php foreach ($acciones[$estadoActual] as $nuevoEstado => $info): ?>
+        <a href="index.php?controlador=Pedido&accion=cambiarEstado&id_pedido=<?= $id ?>&nuevo_estado=<?= $nuevoEstado ?>"
+           class="btn btn-<?= $info['class'] ?>">
+            <?= $info['label'] ?>
+        </a>
+    <?php endforeach; ?>
+
+<?php else: ?>
+
+    <span class="badge bg-success">Pedido Completado</span>
+
+<?php endif; ?>
+</div>
+
+
 
 
                 <!-- Botón volver -->

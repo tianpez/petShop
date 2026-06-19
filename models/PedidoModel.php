@@ -87,6 +87,14 @@ class PedidoModel
         }
     }
 
+    public function cambiarEstado($nuevoEstado)
+    {
+        $consulta = $this->db->prepare("UPDATE pedidos SET estado = ? WHERE id_pedido = ?");
+        $consulta->bindParam(1, $nuevoEstado);
+        $consulta->bindParam(2, $this->id_pedido);
+        $consulta->execute();
+    }
+
     public function delete()
     {
         $consulta = $this->db->prepare("DELETE FROM pedidos WHERE id_pedido = ?");

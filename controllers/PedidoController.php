@@ -69,6 +69,25 @@ class PedidoController
         }
     }
 
+    public function cambiarEstado()
+    {
+        $this->auth->requireAdmin();
+        require_once "models/PedidoModel.php";
+        $pedido = new PedidoModel();
+        $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
+
+        if ($pedidoItem == null) {
+            $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
+            return;
+        }
+
+        $nuevoEstado = $_REQUEST["nuevo_estado"];
+        $pedidoItem->cambiarEstado($nuevoEstado);
+
+        header("Location: index.php?controlador=Pedido&accion=pedidoDetalle&id_pedido=" . $_REQUEST["id_pedido"]);
+        exit();
+    }
+
     public function editar()
     {
         $this->auth->requireAdmin();
@@ -123,6 +142,8 @@ class PedidoController
         $pedido     = new PedidoModel();
         $productos   = new ProductoAutoModel();
         $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
+  
+        $productos = $productos->getAll();
     
 
         if ($pedidoItem == null) {
@@ -134,7 +155,7 @@ class PedidoController
         $detallePedido = $pedido->getDetalleByPedido($pedidoId);
 
         // $detallePedido = $pedido->getDetalleByPedido($pedidoItem->getById());
-        $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedidoItem, "detalle" => $detallePedido]);
+        $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedidoItem, "detalle" => $detallePedido, "productos" => $productos]);
     }
 
     // ===== MÉTODOS DE STRIPE =====
