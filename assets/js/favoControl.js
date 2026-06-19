@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (evento) {
 
         const btnElement = evento.target.closest('.add-to-favorite');
+       
         if (!btnElement) return;
 
         const id_producto = btnElement.dataset.id;
@@ -41,6 +42,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             return; // Detenemos aquí → No animaciones, no fetch
         }
+
+    
 
         // ********************************
         // 3. ANIMACIÓN DEL BOTÓN DE FAVORITO

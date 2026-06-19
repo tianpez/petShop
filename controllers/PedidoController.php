@@ -158,6 +158,19 @@ class PedidoController
         $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedidoItem, "detalle" => $detallePedido, "productos" => $productos]);
     }
 
+
+
+
+    ////METODOS PARA CLIENTES
+    public function listarPedidosUsuario()
+    {
+        $userId = $_SESSION['usr_app']['usr_codigo'];
+        require_once "models/PedidoModel.php";
+        $pedido = new PedidoModel();
+        $data["lstPedidos"] = $pedido->getbyUsuario($userId);
+        $this->view->show("user/pedidoListarView.php", $data);
+    }
+
     // ===== MÉTODOS DE STRIPE =====
 
     public function checkout()

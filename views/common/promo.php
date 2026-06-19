@@ -29,13 +29,6 @@
         </div>
 
     </div>
-    <!-- Fila 3: Banner grande -->
-    <!-- <div class="banner full" onclick="window.location.href='servicio.php?id=5'">
-        <img src="/public/img/banners/banner3.png" alt="Servicios de Peluquería">
-        <div class="banner-text">
-            <h2>Veterinario a Domicilio</h2>
-            <p>¡Reserva tu cita hoy mismo!</p>
-        </div>
-    </div> -->
+
 </section>
-<script defer src="assets/js/sectionPromo.js"></script>
+
