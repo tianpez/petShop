@@ -52,6 +52,26 @@ class PedidoModel
         return $consulta->fetchAll(PDO::FETCH_CLASS, "PedidoModel");
     }
 
+    public function getNombreUsuario($id_usuario)
+    {
+        $consulta = $this->db->prepare("SELECT nombre, apellido FROM usuarios WHERE id_usuario = ?");
+        $consulta->bindParam(1, $id_usuario);
+        $consulta->execute();
+        $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+        return $resultado ? $resultado['nombre'] . ' ' . $resultado['apellido'] : null;
+    }
+
+    //dar todo el detalle de un pedido por si id de pedido
+    public function getDetalleByPedido($id_pedido)
+    {
+        $consulta = $this->db->prepare("SELECT * FROM pedido_detalle WHERE id_pedido = ?");
+        $consulta->bindParam(1, $id_pedido);
+        $consulta->execute();
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+ 
+
     public function save()
     {
         if (!isset($this->id_pedido)) {

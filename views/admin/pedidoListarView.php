@@ -18,11 +18,18 @@ include_once __DIR__ . "/../common/functions.php"; ?>
                     ?>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <div>
-                                    <strong>Pedido #<?php echo $item->getId(); ?></strong><br>
+                                    <strong>Pedido #<?php echo $item->getId(); ?></strong>
                                     <small>
-                                        <?php echo formatDate($item->getFecha()); ?> —
-                                        Usuario <?php echo $item->getIdUsuario(); ?>
+                                        <?php echo formatDate($item->getFecha()); ?> 
                                     </small>
+                                    <div class="text-muted">
+                                        <?php echo $item->getNombreUsuario($item->getIdUsuario()); ?>
+                                        
+                                    </div>
+                                    <div class="text-muted">
+                                        Total: <?php echo number_format($item->getTotal(), 2) . '€'; ?>
+                                    </div>
+
                                 </div>
 
                                 <span class="badge bg-<?php echo colorEstado($item->getEstado()); ?>">
