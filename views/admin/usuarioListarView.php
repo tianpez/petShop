@@ -8,6 +8,7 @@ include_once __DIR__ . "/../common/functions.php"; ?>
          <div class="card shadow-lg border-0">
                 <div class="card-body p-4">
         <div class="d-flex justify-content-end gap-2">
+        <?php include_once __DIR__ . '/../common/section-busqueda.php'; ?>
                 <a class="btn-submenu" href="index.php?controlador=Usuario&accion=nuevo">
                     <i class="fa-solid fa-square-plus"></i>Nuevo</a>
                 <a class="btn-submenu" type="submit" >
