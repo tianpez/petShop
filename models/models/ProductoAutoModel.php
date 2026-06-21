@@ -351,9 +351,7 @@ class ProductoAutoModel
             )";
 
         $consulta = $this->db->prepare($sql);
-        // var_dump($sql);
-        // var_dump([':busqueda' => '%' . $texto . '%']);
-        // die();
+       
         $consulta->execute([
             ':busqueda' => '%' . $texto . '%'
         ]);

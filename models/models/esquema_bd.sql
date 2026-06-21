@@ -108,7 +108,7 @@ CREATE TABLE pedidos (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
     total DECIMAL(10,2) DEFAULT 0,
-    estado ENUM('pendiente','pagado','enviado','cancelado') DEFAULT 'pendiente',
+    estado ENUM('Pendiente','Pagado','Preparando','Enviado','Cancelado') DEFAULT 'Pendiente',
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_pedido_usuario FOREIGN KEY (id_usuario)
         REFERENCES usuarios(id_usuario) ON DELETE CASCADE

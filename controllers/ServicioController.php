@@ -21,6 +21,9 @@ class ServicioController
     public function nuevo()
     {
         require "models/ServicioModel.php";
+        require "models/CategoriaServicioModel.php";
+        $categorias = new CategoriaServicioModel();
+        $lstCategorias = $categorias->getAll();
         $servicios = new ServicioModel();
         $lstServicios = $servicios->getAll();
 
@@ -61,7 +64,8 @@ class ServicioController
             }
 
             $this->view->show("admin/servicioNuevoView.php", [
-                "categorias" => $lstServicios,
+                "servicios" => $lstServicios,
+                "categorias" => $lstCategorias,
                 "errores" => $errores,
             ]);
 

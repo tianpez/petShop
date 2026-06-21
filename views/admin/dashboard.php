@@ -14,7 +14,7 @@
         </a>
       </div>
       <div class="col-md-3">
-        <a href="index.php?controlador=Pedido&accion=listarAdmin" class="text-decoration-none">
+        <a href="index.php?controlador=Pedido&accion=listarPedidosAdmin" class="text-decoration-none">
           <div class="card p-3 div-dash">
             <div class="kpi" id="kpi-pedidos">—</div>
             <div class="kpi-sub">Total pedidos</div>

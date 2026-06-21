@@ -162,8 +162,7 @@ class ProductoAutoController
             'errores' => $errores
         ]);
 
-        var_dump($producto);
-        var_dump($errores);
+      
     }
 
     // Método para borrar un item 

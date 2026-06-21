@@ -37,7 +37,6 @@ $categorias  = $categoria->getAll();
 <!-- //fin SECTION DASHBOARD DE ADMINISTRADOR -->
 
 
-// //input hidden con el id del usuario logueado para usar en JS
 <?php  echo '<input type="hidden" id="id_usuario" value="' . $_SESSION['usr_app']['usr_codigo'] . '">';?>
 
 <!-- //incluimos el footer de la pagina -->

@@ -18,7 +18,6 @@ function colorEstado($estado) {
     $estado = strtolower($estado);
     $colores = [
         "pendiente" => "warning",
-        
         "pagado" => "success",
         "enviado" => "primary",
         "completado" => "dark",
