@@ -8,15 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // ===========================
     // BOTONES DE FAVORITO
     // ===========================
-    // Delegacion: un unico listener en el documento. Asi funciona tanto con
-    // las tarjetas iniciales como con las que pinta la busqueda dinamicamente.
-    document.addEventListener('click', function (evento) {
+    document.querySelectorAll('.add-to-favorite').forEach(btn => {
 
-        const btnElement = evento.target.closest('.add-to-favorite');
-       
-        if (!btnElement) return;
+    btn.addEventListener('click', function () {
 
-        const id_producto = btnElement.dataset.id;
+        const id_producto = this.dataset.id;
+        const btnElement = this;
 
         // ********************************
         // 2. VERIFICAR SESIÓN INICIADA
@@ -42,8 +39,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             return; // Detenemos aquí → No animaciones, no fetch
         }
-
-    
 
         // ********************************
         // 3. ANIMACIÓN DEL BOTÓN DE FAVORITO
@@ -105,6 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 btnElement.classList.remove('favorite-active');
             });
 
+    });
     });
 
 });

@@ -10,14 +10,6 @@
  * para mantenerlo sencillo. La clave de Stripe es de PRUEBA (sk_test_...).
  */
 
-// Compatibilidad: en hostings con PHP 7.x no existe str_starts_with (PHP 8.0+).
-// Definimos un equivalente solo si hace falta, para que el resto del código no cambie.
-if (!function_exists('str_starts_with')) {
-    function str_starts_with($haystack, $needle) {
-        return strncmp($haystack, $needle, strlen($needle)) === 0;
-    }
-}
-
 // ¿Estamos en local? (localhost / 127.0.0.1, o por consola)
 $host = $_SERVER['HTTP_HOST'] ?? 'cli';
 $esLocal = $host === 'cli'
