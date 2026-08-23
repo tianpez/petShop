@@ -8,11 +8,7 @@
 	<div class="container-fluid">
 		<input type="hidden" id="id_usuario" name="id_usuario" value="<?php echo $_SESSION['usr_app']['usr_codigo']; ?>">
 
-		<h2>Nuevo Servicio en : <?php 
-		
-		$id_categoria_servicio = $_REQUEST['id_categoria_servicio'];
-		
-		echo htmlspecialchars($categorias[$id_categoria_servicio-1]->getNombre()); ?></h2>
+		<h2>Nuevo Servicio</h2>
 		 <div class="card shadow-lg border-0">
                 <div class="card-body p-4">
 		<form action="index.php" method="post">

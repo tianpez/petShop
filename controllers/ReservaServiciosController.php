@@ -4,26 +4,43 @@ class ReservaServiciosController
 {
   // Atributo con el motor de plantillas del microframework
   protected $view;
-    protected $auth;
+  protected $auth;
 
-    public function __construct()
-    {
-        $this->view = new View();
-        $this->auth = new Auth();   // Instanciamos Auth
+  public function __construct()
+  {
+    $this->view = new View();
+    $this->auth = new Auth();   // Instanciamos Auth
 
-        // Proteger todo el controlador: solo admin puede entrar
-        $this->auth->requireAdmin();
-    }
+    // Proteger todo el controlador: solo admin puede entrar
+    $this->auth->requireAdmin();
+  }
 
 
-  public function listarByDate()
+  public function listar()
   {
     //Incluye el modelo que corresponde
     require "models/ReservaServiciosModel.php";
 
     //Creamos una instancia de nuestro "modelo"
     $reservas_servicios = new ReservaServiciosModel();
-    $fecha= $_GET["fecha"] ?? date("Y-m-d");
+
+    //Le pedimos al modelo todos los items
+    $listado = $reservas_servicios->getAll();
+
+    $data["reservas_servicios"] = $listado;
+
+    $this->view->show("admin/reservaListarView.php", $data);
+  }
+
+
+  public function listarByDateAdmin()
+  {
+    //Incluye el modelo que corresponde
+    require "models/ReservaServiciosModel.php";
+
+    //Creamos una instancia de nuestro "modelo"
+    $reservas_servicios = new ReservaServiciosModel();
+    $fecha = $_GET["fecha"] ?? date("Y-m-d");
 
     //Le pedimos al modelo todos los items por fecha
     $listado = $reservas_servicios->getAllOrderbyDate($fecha);
@@ -76,7 +93,7 @@ class ReservaServiciosController
           $servicios->setNombre($_REQUEST["nombre"]);
           $servicios->setDescripcion($_REQUEST["descripcion"]);
           $servicios->setPrecio($_REQUEST["precio"]);
-            $servicios->setActivo(
+          $servicios->setActivo(
             isset($_REQUEST["activo"]) ? 1 : 0
           );
           $servicios->setIdCategoriaServicio(
@@ -125,30 +142,27 @@ class ReservaServiciosController
         $errores["nombre"] = "* Nombre: es obligatorio el nombre.";
       }
       if (!isset($_REQUEST["descripcion"]) || empty($_REQUEST["descripcion"])) {
-        $errores["descripcion"] ="* Descripcion: es obligatorio la descripcion.";
+        $errores["descripcion"] = "* Descripcion: es obligatorio la descripcion.";
       }
       if (!isset($_REQUEST["precio"]) || empty($_REQUEST["precio"])) {
         $errores["precio"] = "* Precio: es obligatorio el precio.";
       }
 
-      if (!isset($_REQUEST["duracion"]) || empty($_REQUEST["duracion"])) 
-        {
+      if (!isset($_REQUEST["duracion"]) || empty($_REQUEST["duracion"])) {
         $errores["duracion"] = "* Duracion: es obligatorio la duracion.";
-          $errores["duracion"] = "* Duracion: debe ser un numero mayor o igual a 30 y un multiplo de 30.";
+        $errores["duracion"] = "* Duracion: debe ser un numero mayor o igual a 30 y un multiplo de 30.";
       }
 
-      if(!isset($_REQUEST["id_categoria_servicio"]) && (!is_numeric($_REQUEST["id_categoria_servicio"]))) 
-        {
-          $errores["id_categoria_servicio"] = "* No existe id de categoria servicio.";
+      if (!isset($_REQUEST["id_categoria_servicio"]) && (!is_numeric($_REQUEST["id_categoria_servicio"]))) {
+        $errores["id_categoria_servicio"] = "* No existe id de categoria servicio.";
       }
 
-       //si existe un nombre en la base de datos igual no lo dejamos insertar de nuevo
-        //usar el metodo comprobarName y trim para evitar espacios asi como mayusculas y minusculas
-        if ($servicio->comprobarName(trim($_REQUEST["nombre"]), $_REQUEST["id_servicio"])) 
-        {
-          $errores["nombre"] =
-            "* Nombre: ya existe ese nombre en la base de datos.";
-        }
+      //si existe un nombre en la base de datos igual no lo dejamos insertar de nuevo
+      //usar el metodo comprobarName y trim para evitar espacios asi como mayusculas y minusculas
+      if ($servicio->comprobarName(trim($_REQUEST["nombre"]), $_REQUEST["id_servicio"])) {
+        $errores["nombre"] =
+          "* Nombre: ya existe ese nombre en la base de datos.";
+      }
       // Si no hay errores actualizamos en la BD
       if (empty($errores)) {
 
@@ -164,7 +178,7 @@ class ReservaServiciosController
           isset($_REQUEST["activo"]) ? 1 : 0
         );
         $servicio->save();
-      
+
         // Reenvía a la aplicación a la lista de items
         header("Location: index.php?controlador=CategoriaServicio&accion=listarServiciosAdmin");
 
@@ -200,6 +214,4 @@ class ReservaServiciosController
       exit();
     }
   }
-
-
 }

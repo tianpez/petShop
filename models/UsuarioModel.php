@@ -24,41 +24,127 @@ class UsuarioModel
         $this->db = SPDO::singleton();
     }
 
+
+
     // ---------------------
     // GETTERS
     // ---------------------
-    public function getIdUsuario() { return $this->id_usuario; }
-    public function getNombre() { return $this->nombre; }
-    public function getApellido() { return $this->apellido; }
-    public function getEmail() { return $this->email; }
-    public function getPassword() { return $this->password; }
-    public function getTelefono() { return $this->telefono; }
-    public function getDireccion() { return $this->direccion; }
-    public function getCiudad() { return $this->ciudad; }
-    public function getProvincia() { return $this->provincia; }
-    public function getCodigoPostal() { return $this->codigo_postal; }
-    public function getPais() { return $this->pais; }
-    public function getRol() { return $this->rol; }
-    public function getActivo() { return $this->activo; }
-    public function getFechaRegistro() { return $this->fecha_registro; }
+    public function getIdUsuario()
+    {
+        return $this->id_usuario;
+    }
+    public function getNombre()
+    {
+        return $this->nombre;
+    }
+    public function getApellido()
+    {
+        return $this->apellido;
+    }
+    public function getEmail()
+    {
+        return $this->email;
+    }
+    public function getPassword()
+    {
+        return $this->password;
+    }
+    public function getTelefono()
+    {
+        return $this->telefono;
+    }
+    public function getDireccion()
+    {
+        return $this->direccion;
+    }
+    public function getCiudad()
+    {
+        return $this->ciudad;
+    }
+    public function getProvincia()
+    {
+        return $this->provincia;
+    }
+    public function getCodigoPostal()
+    {
+        return $this->codigo_postal;
+    }
+    public function getPais()
+    {
+        return $this->pais;
+    }
+    public function getRol()
+    {
+        return $this->rol;
+    }
+    public function getActivo()
+    {
+        return $this->activo;
+    }
+    public function getFechaRegistro()
+    {
+        return $this->fecha_registro;
+    }
 
     // ---------------------
     // SETTERS
     // ---------------------
-    public function setIdUsuario($v) { $this->id_usuario = $v; }
-    public function setNombre($v) { $this->nombre = $v; }
-    public function setApellido($v) { $this->apellido = $v; }
-    public function setEmail($v) { $this->email = $v; }
-    public function setPassword($v) { $this->password = $v; }
-    public function setTelefono($v) { $this->telefono = $v; }
-    public function setDireccion($v) { $this->direccion = $v; }
-    public function setCiudad($v) { $this->ciudad = $v; }
-    public function setProvincia($v) { $this->provincia = $v; }
-    public function setCodigoPostal($v) { $this->codigo_postal = $v; }
-    public function setPais($v) { $this->pais = $v; }
-    public function setActivo($v) { $this->activo = $v; }
-    public function setRol($v) { $this->rol = $v; }
-    public function setFechaRegistro($v) { $this->fecha_registro = $v; }
+    public function setIdUsuario($v)
+    {
+        $this->id_usuario = $v;
+    }
+    public function setNombre($v)
+    {
+        $this->nombre = $v;
+    }
+    public function setApellido($v)
+    {
+        $this->apellido = $v;
+    }
+    public function setEmail($v)
+    {
+        $this->email = $v;
+    }
+    public function setPassword($v)
+    {
+        $this->password = $v;
+    }
+    public function setTelefono($v)
+    {
+        $this->telefono = $v;
+    }
+    public function setDireccion($v)
+    {
+        $this->direccion = $v;
+    }
+    public function setCiudad($v)
+    {
+        $this->ciudad = $v;
+    }
+    public function setProvincia($v)
+    {
+        $this->provincia = $v;
+    }
+    public function setCodigoPostal($v)
+    {
+        $this->codigo_postal = $v;
+    }
+    public function setPais($v)
+    {
+        $this->pais = $v;
+    }
+    public function setActivo($v)
+    {
+        $this->activo = $v;
+    }
+    public function setRol($v)
+    {
+        $this->rol = $v;
+    }
+    public function setFechaRegistro($v)
+    {
+        $this->fecha_registro = $v;
+    }
 
     // ---------------------
     // OBTENER TODOS
@@ -94,6 +180,24 @@ class UsuarioModel
 
         $q->setFetchMode(PDO::FETCH_CLASS, "UsuarioModel");
         return $q->fetch();
+    }
+
+    public function getAllSorted($order, $dir)
+    {
+        $allowedOrders = ['id_usuario', 'nombre', 'apellido', 'email', 'rol', 'activo', 'fecha_registro'];
+        $allowedDirs = ['ASC', 'DESC'];
+
+        if (!in_array($order, $allowedOrders)) {
+            $order = 'id_usuario'; // Default order
+        }
+
+        if (!in_array(strtoupper($dir), $allowedDirs)) {
+            $dir = 'ASC'; // Default direction
+        }
+
+        $q = $this->db->prepare("SELECT * FROM usuarios ORDER BY $order $dir");
+        $q->execute();
+        return $q->fetchAll(PDO::FETCH_CLASS, "UsuarioModel");
     }
 
     // ---------------------

@@ -30,13 +30,30 @@ class PedidoController
 
     // ===== MÉTODOS DE ADMIN =====
 
-    public function listarPedidosAdmin()
+    public function listarAdmin()
     {
         $this->auth->requireAdmin();
         require_once "models/PedidoModel.php";
         $pedido = new PedidoModel();
         $data["lstPedidos"] = $pedido->getAll();
         $this->view->show("admin/pedidoListarView.php", $data);
+    }
+
+    public function listarPedidosAdmin()
+    {
+        $this->listarAdmin();
+    }
+
+    public function listarPedidosUsuario()
+    {
+        $this->auth->requireLogin();
+        require_once "models/PedidoModel.php";
+
+        $pedidoModel = new PedidoModel();
+        $userId = $_SESSION['usr_app']['usr_codigo'];
+
+        $data["lstPedidos"] = $pedidoModel->getbyUsuario($userId);
+        $this->view->show("user/pedidoListarView.php", $data);
     }
 
     public function nuevo()
@@ -67,25 +84,6 @@ class PedidoController
         } catch (Exception $e) {
             echo "Error: " . $e->getMessage();
         }
-    }
-
-    public function cambiarEstado()
-    {
-        $this->auth->requireAdmin();
-        require_once "models/PedidoModel.php";
-        $pedido = new PedidoModel();
-        $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
-
-        if ($pedidoItem == null) {
-            $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
-            return;
-        }
-
-        $nuevoEstado = $_REQUEST["nuevo_estado"];
-        $pedidoItem->cambiarEstado($nuevoEstado);
-
-        header("Location: index.php?controlador=Pedido&accion=pedidoDetalle&id_pedido=" . $_REQUEST["id_pedido"]);
-        exit();
     }
 
     public function editar()
@@ -133,42 +131,80 @@ class PedidoController
         exit();
     }
 
-    // ===== DETALLE DE PEDIDO ===== 	listado de productos de un pedido
     public function pedidoDetalle()
     {
-        $this->auth->requireAdmin();
+        $this->auth->requireLogin();
         require_once "models/PedidoModel.php";
         require_once "models/ProductoAutoModel.php";
-        $pedido     = new PedidoModel();
-        $productos   = new ProductoAutoModel();
-        $pedidoItem = $pedido->getById($_REQUEST["id_pedido"]);
-  
-        $productos = $productos->getAll();
-    
+
+        $pedidoModel = new PedidoModel();
+        $idPedido = $_GET['id_pedido'] ?? $_POST['id_pedido'] ?? null;
+        $pedidoItem = $pedidoModel->getById($idPedido);
 
         if ($pedidoItem == null) {
             $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
             return;
         }
 
-        $pedidoId = $pedidoItem->getId();
-        $detallePedido = $pedido->getDetalleByPedido($pedidoId);
+        if (!$this->auth->isAdmin() && (int) $pedidoItem->getIdUsuario() !== (int) ($_SESSION['usr_app']['usr_codigo'] ?? 0)) {
+            header('Location: index.php?controlador=App&accion=homeUser');
+            exit;
+        }
 
-        // $detallePedido = $pedido->getDetalleByPedido($pedidoItem->getById());
-        $this->view->show("admin/pedidoDetalleView.php", ["pedido" => $pedidoItem, "detalle" => $detallePedido, "productos" => $productos]);
+        $detalle = $pedidoModel->getDetalleByPedido($pedidoItem->getId());
+        $productos = [];
+        $productoModel = new ProductoAutoModel();
+        foreach ($productoModel->getAll() as $producto) {
+            $productos[$producto->getCodigo()] = $producto;
+        }
+
+        $this->view->show("admin/pedidoDetalleView.php", [
+            "pedido" => $pedidoItem,
+            "pedidoItem" => $pedidoItem,
+            "detalle" => $detalle,
+            "productos" => $productos
+        ]);
     }
 
-
-
-
-    ////METODOS PARA CLIENTES
-    public function listarPedidosUsuario()
+    public function cambiarEstado()
     {
-        $userId = $_SESSION['usr_app']['usr_codigo'];
-        require_once "models/PedidoModel.php";
-        $pedido = new PedidoModel();
-        $data["lstPedidos"] = $pedido->getbyUsuario($userId);
-        $this->view->show("user/pedidoListarView.php", $data);
+        $this->auth->requireAdmin();
+
+        $idPedido = $_GET['id_pedido'] ?? null;
+        $nuevoEstado = strtolower(trim((string) ($_GET['nuevo_estado'] ?? '')));
+
+        if (!$idPedido) {
+            header('Location: index.php?controlador=Pedido&accion=listarPedidosAdmin');
+            exit;
+        }
+
+        $pedidoModel = new PedidoModel();
+        $pedido = $pedidoModel->getById($idPedido);
+
+        if (!$pedido) {
+            $this->view->show("errorView.php", ["error" => "No existe el pedido solicitado."]);
+            return;
+        }
+
+        $transiciones = [
+            'pendiente' => ['pagado', 'enviado', 'cancelado'],
+            'pagado' => ['enviado', 'cancelado'],
+            'enviado' => ['cancelado'],
+            'cancelado' => []
+        ];
+
+        $estadoActual = strtolower((string) $pedido->getEstado());
+        if (!isset($transiciones[$estadoActual]) || !in_array($nuevoEstado, $transiciones[$estadoActual], true)) {
+            $_SESSION['error'] = 'No es posible cambiar el estado del pedido a la opción seleccionada.';
+            header('Location: index.php?controlador=Pedido&accion=pedidoDetalle&id_pedido=' . $idPedido);
+            exit;
+        }
+
+        $pedido->setEstado($nuevoEstado);
+        $pedido->save();
+
+        header('Location: index.php?controlador=Pedido&accion=pedidoDetalle&id_pedido=' . $idPedido);
+        exit;
     }
 
     // ===== MÉTODOS DE STRIPE =====
@@ -264,4 +300,3 @@ class PedidoController
         $this->view->show('user/pagoCanceladoView.php', []);
     }
 }
-?>

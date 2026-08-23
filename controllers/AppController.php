@@ -132,6 +132,69 @@ class AppController
     }
 
     /* ============================================================
+       REGISTRO PÚBLICO (nuevos clientes)
+    ============================================================ */
+    public function registro()
+    {
+        require_once "models/UsuarioModel.php";
+        $errores = [];
+        $datos = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $nombre = trim($_POST['nombre'] ?? '');
+            $apellido = trim($_POST['apellido'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $password = $_POST['password'] ?? '';
+            $password2 = $_POST['password2'] ?? '';
+
+            $datos = [
+                'nombre' => $nombre,
+                'apellido' => $apellido,
+                'email' => $email,
+                'telefono' => trim($_POST['telefono'] ?? ''),
+                'direccion' => trim($_POST['direccion'] ?? ''),
+                'ciudad' => trim($_POST['ciudad'] ?? ''),
+                'provincia' => trim($_POST['provincia'] ?? ''),
+                'codigo_postal' => trim($_POST['codigo_postal'] ?? ''),
+            ];
+
+            // Validaciones básicas
+            if ($nombre === '') $errores['nombre'] = 'El nombre es obligatorio.';
+            if ($apellido === '') $errores['apellido'] = 'El apellido es obligatorio.';
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errores['email'] = 'Email no válido.';
+            if (strlen($password) < 8) $errores['password'] = 'La contraseña debe tener al menos 8 caracteres.';
+            if ($password !== $password2) $errores['password2'] = 'Las contraseñas no coinciden.';
+
+            $usuarioModel = new UsuarioModel();
+            if ($usuarioModel->comprobarEmail($email)) {
+                $errores['email'] = 'El email ya está registrado.';
+            }
+
+            if (empty($errores)) {
+                $usuarioModel->setNombre($nombre);
+                $usuarioModel->setApellido($apellido);
+                $usuarioModel->setEmail($email);
+                $usuarioModel->setPassword($password);
+                $usuarioModel->setTelefono($datos['telefono']);
+                $usuarioModel->setDireccion($datos['direccion']);
+                $usuarioModel->setCiudad($datos['ciudad']);
+                $usuarioModel->setProvincia($datos['provincia']);
+                $usuarioModel->setCodigoPostal($datos['codigo_postal']);
+                $usuarioModel->setPais('España');
+                $usuarioModel->setRol('cliente');
+                $usuarioModel->setActivo(1);
+
+                $usuarioModel->save();
+
+                // Redirigir al login con mensaje de éxito (usando vista de login)
+                return $this->view("loginView.php", ["exito" => "Registro completado. Ya puedes iniciar sesión."]);
+            }
+        }
+
+        $this->view("user/registroView.php", ["errores" => $errores, "datos" => $datos]);
+    }
+
+    /* ============================================================
        MENÚ ADMIN
     ============================================================ */
     public function homeAdmin()

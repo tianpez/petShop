@@ -12,25 +12,34 @@ class FavoritoController
     {
         $this->view = new View();
         $this->auth = new Auth();   // Instanciamos Auth
-
-        // Proteger todo el controlador: solo admin puede entrar
-        $this->auth->requireAdmin();
+        // No requerimos admin globalmente — los favoritos son por usuario
     }
     // Método del controlador para listar los items almacenados
     public function listar()
     {
-        //Incluye el modelo que corresponde
+        // Mantener compatibilidad: listar todos (admin)
         require 'models/FavoritoModel.php';
-
-
-        //Creamos una instancia de nuestro "modelo"
         $favoritos = new FavoritoModel();
-
-        //Le pedimos al modelo todos los items
         $listadoFavo = $favoritos->getAll();
         $data['favoritos'] = $listadoFavo;
-
         $this->view->show("favoritoListarView.php", $data);
+    }
+
+    // Listar favoritos del usuario logueado
+    public function listarFavoritos()
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+        if (!isset($_SESSION['usr_app'])) {
+            header('Location: index.php?controlador=App&accion=login');
+            exit;
+        }
+
+        require 'models/FavoritoModel.php';
+        $favorito = new FavoritoModel();
+        $userId = $_SESSION['usr_app']['usr_codigo'];
+        $lista = $favorito->getByUser($userId);
+
+        $this->view->show("user/favoritosListarView.php", ["favoritos" => $lista]);
     }
 
 
@@ -38,77 +47,95 @@ class FavoritoController
     {
         require 'models/FavoritoModel.php';
         header('Content-Type: application/json');
-        $favorito = new FavoritoModel();
 
+        // Obtener user desde sesión (más seguro que confiar en cliente)
+        if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+        $userId = $_SESSION['usr_app']['usr_codigo'] ?? null;
 
-        $_REQUEST['id_producto'] = $jsonData['id_producto'];
-        $_REQUEST['id_usuario'] = $jsonData['id_usuario'];
+        $data = json_decode(file_get_contents('php://input'), true);
+        $id_producto = $data['id_producto'] ?? $_POST['id_producto'] ?? null;
 
-        //Comprobar que favorito no existe ya para el usuario y producto
-        if ($favorito->existeFavorito($_REQUEST['id_usuario'], $_REQUEST['id_producto'])) {
-            $this->view->show("errorView.php", array('error' => 'El producto ya está en favoritos'));
+        if (!$userId) {
+            echo json_encode(['success' => false, 'message' => 'Debes iniciar sesión para añadir favoritos.']);
+            return;
+        }
+        if (!$id_producto) {
+            echo json_encode(['success' => false, 'message' => 'ID de producto no proporcionado.']);
             return;
         }
 
-        if (isset($_REQUEST['id_producto']) && isset($_REQUEST['id_usuario'])) {
-            $favorito->setIdProducto($_REQUEST['id_producto']);
-            $favorito->setIdUsuario($_REQUEST['id_usuario']);
+        $favorito = new FavoritoModel();
 
+        // Comprobar duplicado
+        if ($favorito->existeFavorito($userId, $id_producto)) {
+            echo json_encode(['success' => false, 'message' => 'El producto ya está en tus favoritos.']);
+            return;
+        }
+
+        $favorito->setIdUsuario($userId);
+        $favorito->setIdProducto($id_producto);
+        $favorito->setFecha(date('Y-m-d H:i:s'));
+
+        try {
             $favorito->save();
-
-            // header("Location: index.php?controlador=Favorito&accion=listar");
-            exit;
-        } else {
-            $this->view->show("errorView.php", array('error' => 'Datos incompletos'));
+            echo json_encode(['success' => true, 'message' => 'Favorito añadido']);
+        } catch (Exception $e) {
+            echo json_encode(['success' => false, 'message' => 'Error al guardar favorito.']);
         }
     }
 
 public function gregarFavorito(){
 
+        // Deprecated / placeholder — use AgregarFavorito which returns JSON and uses session user
         header('Content-Type: application/json');
-
-        $data = json_decode(file_get_contents("php://input"), true);
-
-        if (!$data) {
-            echo json_encode([
-                "success" => false,
-                "message" => "JSON inválido"
-            ]);
-            return;
-        }
-
-        $id_producto = $data["id_producto"] ?? null;
-        $id_usuario = $data["id_usuario"] ?? null;
-
-        if (!$id_producto || !$id_usuario) {
-            echo json_encode([
-                "success" => false,
-                "message" => "Faltan datos"
-            ]);
-            return;
-        }
-
-        // AQUÍ GUARDAS EN BD...
         echo json_encode([
-            "success" => true,
-            "message" => "Favorito agregado"
+            "success" => false,
+            "message" => "Use AgregarFavorito"
         ]);
     }
     
     public function eliminarFavorito()
     {
-
+        // Eliminar favorito (puede venir por AJAX o por GET)
         require 'models/FavoritoModel.php';
-        $favorito = new FavoritoModel();
         if (isset($_REQUEST['id_favorito'])) {
-            $favorito->setIdFavorito($_REQUEST['id_favorito']);
+            $id_fav = $_REQUEST['id_favorito'];
+            $favorito = new FavoritoModel();
+            $favorito->setIdFavorito($id_fav);
             $favorito->delete();
-            header("Location: index.php?controlador=Favoritos&accion=listar");
+            header("Location: index.php?controlador=Favorito&accion=listarFavoritos");
             exit;
-        } else {
-            $this->view->show("errorView.php", array('error' => 'ID de favorito no proporcionado'));
         }
-        // Lógica para eliminar un favorito de la base de datos
+
+        // AJAX JSON delete endpoint
+        $data = json_decode(file_get_contents('php://input'), true);
+        if ($data && isset($data['id_favorito'])) {
+            header('Content-Type: application/json');
+            if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+            $userId = $_SESSION['usr_app']['usr_codigo'] ?? null;
+            if (!$userId) {
+                echo json_encode(['success' => false, 'message' => 'Debes iniciar sesión']);
+                return;
+            }
+            $id_fav = $data['id_favorito'];
+            $dbFav = new FavoritoModel();
+            $ownerId = $dbFav->getOwnerByFavoritoId($id_fav);
+            if (!$ownerId) {
+                echo json_encode(['success' => false, 'message' => 'Favorito no encontrado']);
+                return;
+            }
+            if ($ownerId != $userId) {
+                echo json_encode(['success' => false, 'message' => 'No autorizado']);
+                return;
+            }
+
+            $dbFav->setIdFavorito($id_fav);
+            $dbFav->delete();
+            echo json_encode(['success' => true, 'message' => 'Favorito eliminado']);
+            return;
+        }
+
+        $this->view->show("errorView.php", array('error' => 'ID de favorito no proporcionado'));
     }
 
     public function borrar()

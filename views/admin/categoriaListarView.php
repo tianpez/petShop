@@ -7,7 +7,8 @@
         <div class="card shadow-lg border-0">
             <div class="card-body p-4">
                 <ul class="list-group mt-4">
-                    <?php
+
+                    <?php $listadoCategorias = $categorias ?? [];
                     foreach ($listadoCategorias as $item) { ?>
                         <li class="list-group-item">
 

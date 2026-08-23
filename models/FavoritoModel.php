@@ -12,6 +12,12 @@ class FavoritoModel
     private $id_producto;
     private $fecha;
 
+    public function __construct()
+    {
+        // Traemos la única instancia de PDO
+        $this->db = SPDO::singleton();
+    }
+
     public function getIdFavorito()
     {
         return $this->id_favorito;
@@ -58,16 +64,34 @@ class FavoritoModel
 
     public function getAll()
     {
-        //realizamos la consulta de todos las 
+        //realizamos la consulta de todos los favoritos (no recomendado en prod si es grande)
         $consulta = $this->db->prepare('SELECT * FROM FAVORITOS');
         $consulta->execute();
 
-        // OJO!! El fetchAll() funcionará correctamente siempre que el nombre
-        // de los atributos de la clase coincida con los campos de la tabla
         $resultado = $consulta->fetchAll(PDO::FETCH_CLASS, "FavoritoModel");
 
-        //devolvemos la colección para que la vista la presente.
         return $resultado;
+    }
+
+    // Obtener favoritos de un usuario con información del producto
+    public function getByUser($id_usuario)
+    {
+        $sql = "SELECT f.id_favorito, f.fecha_agregado, p.* FROM FAVORITOS f JOIN productos p ON f.id_producto = p.id_producto WHERE f.id_usuario = ? ORDER BY f.fecha_agregado DESC";
+        $consulta = $this->db->prepare($sql);
+        $consulta->bindParam(1, $id_usuario);
+        $consulta->execute();
+
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Devuelve el id_usuario propietario de un favorito
+    public function getOwnerByFavoritoId($id_favorito)
+    {
+        $consulta = $this->db->prepare('SELECT id_usuario FROM FAVORITOS WHERE id_favorito = ?');
+        $consulta->bindParam(1, $id_favorito);
+        $consulta->execute();
+        $row = $consulta->fetch(PDO::FETCH_ASSOC);
+        return $row ? $row['id_usuario'] : null;
     }
 
 

@@ -29,10 +29,24 @@ class ProductoAutoController
         require_once 'models/ProductoAutoModel.php';
         //Creamos una instancia de nuestro "modelo"
         $productos = new ProductoAutoModel();
-        //Le pedimos al modelo todos los items
-        $listado = $productos->getAll();
+
+        // Leer parámetros de ordenación
+        $order = $_GET['order'] ?? null;
+        $dir = $_GET['dir'] ?? null;
+
+        if ($order) {
+            $listado = $productos->getAllSorted($order, $dir);
+        } else {
+            //Le pedimos al modelo todos los items
+            $listado = $productos->getAll();
+        }
+
         //Pasamos a la vista toda la información que se desea representar
         $data['productos'] = $listado;
+        // Pasar info de orden actual para destacar en la vista
+        $data['order'] = $order;
+        $data['dir'] = $dir;
+
         $this->view->show("admin/productoAutoListarView.php", $data);
     }
 
@@ -77,8 +91,6 @@ class ProductoAutoController
 
                 $productos->setNombre($_POST['nombre']);
                 $productos->setIdCategoria($_POST['id_categoria']);
-                
-                $productos->setIdentificador(substr($_POST['marca'], 0, 4) . '-' . uniqid());
                 $productos->setMarca($_POST['marca']);
                 $productos->setDescripcion($_POST['descripcion']);
                 $productos->setPrecio($_POST['precio']);
@@ -130,7 +142,6 @@ class ProductoAutoController
 
             // Subida de nueva imagen (opcional)
             $nuevaImagen = $this->upLoadImg('imagen');
-      
 
             if (empty($errores)) {
 
@@ -161,8 +172,6 @@ class ProductoAutoController
             'categorias' => $listadoCategorias,
             'errores' => $errores
         ]);
-
-      
     }
 
     // Método para borrar un item 

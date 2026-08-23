@@ -173,6 +173,50 @@ class ProductoAutoModel
         return $resultado;
     }
 
+    // Obtener todos con orden dinámico (campos permitidos)
+    public function getAllSorted($orderBy = 'nombre', $direction = 'ASC')
+    {
+        // Lista blanca de columnas permitidas
+        $allowed = [
+            'nombre' => 'p.nombre',
+            'categoria' => 'c.nombre',
+            'marca' => 'p.marca',
+            'precio' => 'p.precio',
+            'stock' => 'p.stock',
+            'activo' => 'p.activo'
+        ];
+
+        $direction = strtoupper($direction) === 'DESC' ? 'DESC' : 'ASC';
+        $orderByKey = array_key_exists($orderBy, $allowed) ? $orderBy : 'nombre';
+        $orderExpr = $allowed[$orderByKey];
+
+        $sql = "SELECT p.* FROM productos p LEFT JOIN categorias_productos c ON p.id_categoria_producto = c.id_categoria_producto ORDER BY $orderExpr $direction";
+
+        $consulta = $this->db->prepare($sql);
+        $consulta->execute();
+
+        $filas = $consulta->fetchAll(PDO::FETCH_ASSOC);
+        $resultado = [];
+
+        foreach ($filas as $fila) {
+            $producto = new ProductoAutoModel();
+
+            $producto->setCodigo($fila['id_producto']);
+            $producto->setIdCategoria($fila['id_categoria_producto']);
+            $producto->setNombre($fila['nombre']);
+            $producto->setMarca($fila['marca'] ?? '');
+            $producto->setDescripcion($fila['descripcion'] ?? '');
+            $producto->setPrecio($fila['precio'] ?? 0);
+            $producto->setStock($fila['stock'] ?? 0);
+            $producto->setImagen($fila['imagen'] ?? '');
+            $producto->setActivo($fila['activo'] ?? 0);
+
+            $resultado[] = $producto;
+        }
+
+        return $resultado;
+    }
+
 
 
 
@@ -342,22 +386,20 @@ class ProductoAutoModel
     {
         $resultado = [];
 
-        $sql = "SELECT * FROM productos
+        $sql = "SELECT * FROM productos 
             WHERE activo = 1
             AND (
-                nombre LIKE :busqueda_nombre
-                OR marca LIKE :busqueda_marca
-                OR descripcion LIKE :busqueda_desc
+                nombre LIKE :busqueda
+                OR marca LIKE :busqueda
+                OR descripcion LIKE :busqueda
             )";
 
         $consulta = $this->db->prepare($sql);
-        // Con prepares reales (EMULATE_PREPARES = false) un placesholder no se puede
-        // reutilizar; usamos uno por columna con el mismo valor de busqueda.
-        $patron = '%' . $texto . '%';
+        // var_dump($sql);
+        // var_dump([':busqueda' => '%' . $texto . '%']);
+        // die();
         $consulta->execute([
-            ':busqueda_nombre' => $patron,
-            ':busqueda_marca'  => $patron,
-            ':busqueda_desc'   => $patron,
+            ':busqueda' => '%' . $texto . '%'
         ]);
 
         while ($fila = $consulta->fetch(PDO::FETCH_ASSOC)) {
@@ -374,6 +416,58 @@ class ProductoAutoModel
             $producto->setIdentificador($fila['identificador'] ?? ''); // Manejar caso de identificador nulo
             $producto->setIdCategoria($fila['id_categoria_producto'] ?? null); // Manejar caso de id_categoria_producto nulo
             $producto->setActivo($fila['activo'] ?? 0); // Manejar caso de activo nulo
+
+            $resultado[] = $producto;
+        }
+
+        return $resultado;
+    }
+
+    public function buscarConFiltros($texto, $idCategoria = null, $marca = "", $precioMax = null)
+    {
+        $resultado = [];
+
+        $sql = "SELECT p.* FROM productos p LEFT JOIN categorias_productos c ON p.id_categoria_producto = c.id_categoria_producto WHERE p.activo = 1";
+
+        $params = [];
+
+        if ($texto !== "") {
+            $sql .= " AND (p.nombre LIKE :busqueda OR p.marca LIKE :busqueda OR p.descripcion LIKE :busqueda)";
+            $params[':busqueda'] = '%' . $texto . '%';
+        }
+
+        if ($idCategoria !== null && is_numeric($idCategoria)) {
+            $sql .= " AND p.id_categoria_producto = :idcategoria";
+            $params[':idcategoria'] = intval($idCategoria);
+        }
+
+        if ($marca !== null && $marca !== "") {
+            // Coincidencia exacta para marca (puede ajustarse a LIKE si se desea)
+            $sql .= " AND p.marca = :marca";
+            $params[':marca'] = $marca;
+        }
+
+        if ($precioMax !== null && is_numeric($precioMax)) {
+            $sql .= " AND p.precio <= :precioMax";
+            $params[':precioMax'] = floatval($precioMax);
+        }
+
+        $consulta = $this->db->prepare($sql);
+        $consulta->execute($params);
+
+        while ($fila = $consulta->fetch(PDO::FETCH_ASSOC)) {
+            $producto = new ProductoAutoModel();
+
+            $producto->setCodigo($fila['id_producto']);
+            $producto->setNombre($fila['nombre'] ?? '');
+            $producto->setMarca($fila['marca'] ?? '');
+            $producto->setDescripcion($fila['descripcion'] ?? '');
+            $producto->setImagen($fila['imagen'] ?? '');
+            $producto->setPrecio($fila['precio'] ?? 0);
+            $producto->setStock($fila['stock'] ?? 0);
+            $producto->setIdentificador($fila['identificador'] ?? '');
+            $producto->setIdCategoria($fila['id_categoria_producto'] ?? null);
+            $producto->setActivo($fila['activo'] ?? 0);
 
             $resultado[] = $producto;
         }

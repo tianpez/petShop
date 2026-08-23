@@ -20,6 +20,7 @@
                 <div class="card-body p-4">
 
                     <form action="index.php" method="post" enctype="multipart/form-data">
+
                         <div class="row">
                             <input type="hidden" name="controlador" value="ProductoAuto">
                             <input type="hidden" name="accion" value="editar">
@@ -47,8 +48,8 @@
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Categoría</label>
                                     <select class="form-select form-select-lg" name="id_categoria">
-                                        <?php if (isset($categorias) && !empty($categorias)): ?>
-                                            <?php foreach ($categorias as $categoria): ?>
+                                        <?php if (isset($listadoCategorias) && !empty($listadoCategorias)): ?>
+                                            <?php foreach ($listadoCategorias as $categoria): ?>
                                                 <?php $selected = ($categoria->getIdCategoria() == $producto->getIdCategoria()) ? 'selected' : ''; ?>
                                                 <option value="<?= $categoria->getIdCategoria(); ?>" <?= $selected; ?>>
                                                     <?= $categoria->getNombre(); ?>
@@ -100,7 +101,7 @@
                                     <label class="form-label fw-semibold">Imagen del producto</label>
                                     <input type="file"
                                         class="form-control form-control-lg"
-                                        name="imagen" value="<?php echo $producto->getImagen(); ?>">
+                                        name="imagen">
 
                                 </div>
                             </div>
@@ -114,7 +115,7 @@
                                 Cancelar
                             </a>
 
-                            <button type="submit" name="submit" class="btn btn-primary btn-lg px-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-4">
                                 Guardar
                             </button>
 

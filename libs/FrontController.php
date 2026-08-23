@@ -10,6 +10,11 @@ class FrontController
         require_once 'libs/View.php';
         require_once 'setup.php';
 
+        // Cargar sistema de autorización y helpers globales
+        if (file_exists(__DIR__ . '/Authorization.php')) {
+            require_once __DIR__ . '/Authorization.php';
+        }
+
         // Obtener instancia de configuración
         $config = Config::singleton();
 
@@ -53,15 +58,36 @@ class FrontController
 
     private static function getControllerName(): string
     {
-        $ctrl = $_GET['controlador'] ?? $_POST['controlador'] ?? 'App';
-        $ctrl = trim(filter_var($ctrl, FILTER_SANITIZE_FULL_SPECIAL_CHARS));
-        return $ctrl . 'Controller';
+        // Tomar el parámetro bruto y limitarlo a caracteres seguros
+        $raw = $_GET['controlador'] ?? $_POST['controlador'] ?? 'App';
+        $raw = trim((string)$raw);
+
+        // Permitir solo letras, números y guión bajo. Eliminar cualquier otro carácter
+        // para evitar paths con ../ u otros vectores de inclusión.
+        $safe = preg_replace('/[^a-zA-Z0-9_]/', '', $raw);
+        if ($safe === '') {
+            $safe = 'App';
+        }
+
+        // Normalizar la primera letra en mayúscula para coincidir con la convención de clase
+        $safe = ucfirst($safe);
+
+        return $safe . 'Controller';
     }
 
     private static function getActionName(): string
     {
-        $action = $_GET['accion'] ?? $_POST['accion'] ?? 'home';
-        return trim(filter_var($action, FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        // Tomar el parámetro bruto y limitarlo a caracteres seguros
+        $raw = $_GET['accion'] ?? $_POST['accion'] ?? 'home';
+        $raw = trim((string)$raw);
+
+        // Permitir solo letters, numbers y guión bajo. Evitar caracteres especiales.
+        $safe = preg_replace('/[^a-zA-Z0-9_]/', '', $raw);
+        if ($safe === '') {
+            $safe = 'home';
+        }
+
+        return $safe;
     }
 
     private static function error404(string $msg)

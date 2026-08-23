@@ -15,9 +15,10 @@ class CategoriaServicioController
   //funcion para saber si el usuario es admin o cliente y mostrarle la vista correspondiente de lo contrario mostrarle la vista general
 public function listarServicios()
   {
-    if (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'admin') {
+    // Usar la nueva clase Authorization para centralizar comprobaciones de rol
+    if (class_exists('Authorization') && Authorization::hasRole(['admin'])) {
       $this->listarServiciosAdmin();
-    } elseif (isset($_SESSION['usr_app']) && $_SESSION['usr_app']['usr_rol'] === 'cliente') {
+    } elseif (class_exists('Authorization') && Authorization::hasRole(['user'])) {
       $this->listarServiciosUsuario();
     } else {
       // Usuario no logueado - mostrar home general o redirigir a login
@@ -82,6 +83,31 @@ public function listarServicios()
     ]);
   }
 
+  public function listarServiciosPorCategoria()
+  {
+    require_once "models/CategoriaServicioModel.php";
+    require_once "models/ServicioModel.php";
+
+    $categoriaServicios = new CategoriaServicioModel();
+    $servicioslistado = new ServicioModel();
+   
+    if (isset($_REQUEST["id"])) {
+      $idCategoria = $_REQUEST["id"];
+      $categoria = $categoriaServicios->getById($idCategoria);
+      $serviciosPorCategoria = $servicioslistado->getByIdCategoriaServicio($idCategoria);
+
+      if ($categoria) {
+        $this->view->show("user/categoriaServicioDetalleView.php", [
+          "categoria" => $categoria,
+          "servicios" => $serviciosPorCategoria,
+        ]);
+      } else {
+        $this->view->show("errorView.php", ["error" => "No existe la categoría solicitada."]);
+      }
+    } else {
+      $this->view->show("errorView.php", ["error" => "No se proporcionó un ID de categoría válido."]);
+    }
+  }
 
 
   
@@ -139,8 +165,8 @@ public function listarServicios()
     $errores = [];
 
     $categoriaServicios = new CategoriaServicioModel();
-    $categoriaServicioItem = $categoriaServicios->getById($_REQUEST["id_categoria_servicio"]);
-    $servicios = (new ServicioModel())->getByIdCategoriaServicio($_REQUEST["id_categoria_servicio"]);
+    $categoriaServicioItem = $categoriaServicios->getById($_REQUEST["id"]);
+    $servicios = (new ServicioModel())->getByIdCategoriaServicio($_REQUEST["id"]);
 
     if ($categoriaServicioItem == null) {
       $this->view->show("errorView.php", ["error" => "No existe la categoría solicitada."]);
@@ -166,7 +192,7 @@ public function listarServicios()
       }
 
       if (empty($errores)) {
-        $categoriaServicios->setId($_REQUEST["id_categoria_servicio"]);
+        $categoriaServicios->setId($_REQUEST["id"]);
         $categoriaServicios->setNombre(trim($_REQUEST["nombre"]));
         $categoriaServicios->setDescripcion(trim($_REQUEST["descripcion"]));
         $categoriaServicios->save();

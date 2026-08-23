@@ -39,8 +39,22 @@ class UsuarioController
 
         $usuarios = new UsuarioModel();
         $listado = $usuarios->getAll();
+        // Leer parámetros de ordenación
+        $order = $_GET['order'] ?? null;
+        $dir = $_GET['dir'] ?? null;
+
+        if ($order) {
+            $listado = $usuarios->getAllSorted($order, $dir);
+        } else {
+            //Le pedimos al modelo todos los items
+            $listado = $usuarios->getAll();
+        }
+
+
 
         $data["usuarios"] = $listado;
+        $data['order'] = $order;
+        $data['dir'] = $dir;
 
         $this->view->show("admin/usuarioListarView.php", $data);
     }
@@ -114,7 +128,6 @@ class UsuarioController
             $this->view->show("admin/usuarioNuevoView.php", [
                 "errores" => $errores,
             ]);
-
         } catch (Exception $e) {
             echo "Error: " . $e->getMessage();
         }

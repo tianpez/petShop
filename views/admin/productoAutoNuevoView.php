@@ -35,8 +35,8 @@
 
 									//select de categorias sin seleccionar la que tiene el producto
 
-									if (isset($categorias)) {
-										foreach ($categorias as $categoria) {
+									if (isset($listadoCategorias) && !empty($listadoCategorias)) {
+										foreach ($listadoCategorias as $categoria) {
 
 											$selected = ($categoria->getIdCategoria()) ? 'selected' : '';
 											echo "<option class=\"form-select\" value='" . $categoria->getIdCategoria() . "'>" . $categoria->getNombre() . "</option>";

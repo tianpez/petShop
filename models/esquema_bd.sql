@@ -25,7 +25,7 @@ CREATE TABLE usuarios (
     provincia VARCHAR(100),
     codigo_postal VARCHAR(10),
     pais VARCHAR(100) DEFAULT 'España',
-    rol ENUM('admin','cliente') DEFAULT 'cliente',
+    rol ENUM('admin','empleado','cliente') DEFAULT 'cliente',
     activo TINYINT DEFAULT 1,
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP,
     reset_token VARCHAR(64) DEFAULT NULL,
@@ -108,7 +108,7 @@ CREATE TABLE pedidos (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
     id_usuario INT NOT NULL,
     total DECIMAL(10,2) DEFAULT 0,
-    estado ENUM('Pendiente','Pagado','Preparando','Enviado','Completado','Cancelado') DEFAULT 'Pendiente',
+    estado ENUM('pendiente','pagado','enviado','cancelado') DEFAULT 'pendiente',
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_pedido_usuario FOREIGN KEY (id_usuario)
         REFERENCES usuarios(id_usuario) ON DELETE CASCADE
@@ -161,7 +161,7 @@ CREATE TABLE reservas_servicios (
     id_servicio INT NOT NULL,
     fecha_inicio DATETIME NOT NULL,
     fecha_fin DATETIME,
-    estado ENUM('Pendiente','Confirmada','Completada','Cancelada') DEFAULT 'Pendiente',
+    estado ENUM('pendiente','confirmada','completada','cancelada') DEFAULT 'pendiente',
     notas TEXT,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
     FOREIGN KEY (id_mascota) REFERENCES mascotas(id_mascota) ON DELETE SET NULL,
@@ -306,15 +306,7 @@ INSERT INTO productos (nombre, marca, descripcion, precio, stock, identificador,
 ('Comedero Automático para Mascotas', 'PetFeeder', 'Comedero programable para mascotas.', 29.99, 40, 'ACC-001', 7, 1),
 ('Ropa para Perros', 'DogStyle', 'Ropa de moda para perros pequeños.', 19.99, 60, 'DOG-003', 5, 1),
 ('Transportín para Gatos', 'CatCarrier', 'Transportín cómodo y seguro para gatos.', 34.99, 25, 'CAT-003', 5, 1),
-('Filtro de Repuesto para Acuario', 'AquaLife', 'Filtro de repuesto compatible con acuarios AquaLife.', 14.99, 50, 'FISH-002', 6, 1),
-('Snacks Dentales para Perro', 'Petfree', 'Premios dentales que cuidan la higiene bucal del perro.', 7.99, 120, 'DOG-004', 1, 1),
-('Cama Acolchada para Perro', 'DogStyle', 'Cama suave y lavable para perros de tamaño mediano.', 24.99, 35, 'DOG-005', 5, 1),
-('Correa Extensible para Perro', 'MascotPlay', 'Correa extensible de 5 metros con freno de seguridad.', 15.99, 70, 'DOG-006', 5, 1),
-('Pienso para Gato Esterilizado 4kg', 'MuyOn', 'Alimento equilibrado para gatos esterilizados.', 27.99, 45, 'CAT-004', 1, 1),
-('Juguete con Plumas para Gato', 'Miau', 'Juguete interactivo con plumas para estimular al gato.', 5.99, 90, 'CAT-005', 2, 1),
-('Comedero de Acero para Gato', 'PetFeeder', 'Comedero antideslizante de acero inoxidable.', 11.99, 55, 'CAT-006', 7, 1),
-('Alpiste Mixto para Aves 2kg', 'Eureka', 'Mezcla de semillas seleccionadas para aves.', 8.50, 60, 'BIRD-002', 3, 1),
-('Bomba de Aire para Acuario', 'AquaLife', 'Bomba de aire silenciosa para oxigenar el acuario.', 18.99, 40, 'FISH-003', 6, 1);
+('Filtro de Repuesto para Acuario', 'AquaLife', 'Filtro de repuesto compatible con acuarios AquaLife.', 14.99, 50, 'FISH-002', 6, 1);
 
 -- 6. Categorias servicios (sin dependencias)
 INSERT INTO categorias_servicios (nombre, activo, descripcion) VALUES
